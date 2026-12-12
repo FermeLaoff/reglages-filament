@@ -117,6 +117,16 @@ export interface MaterialData {
   brim?: { type: string; width: number };
   hardnessProfiles?: Record<string, HardnessProfile | string>;
   defaultHardness?: string;
+  /** Réglages complémentaires de l'onglet Filament (lot 3), avec leur source. */
+  filamentExtra: {
+    vitrification: number;
+    overhangFanThreshold: string;
+    fullFanSpeedLayer: number;
+    reduceFanStopStart: boolean;
+    exhaustDuring: number;
+    exhaustComplete: number;
+    source: string;
+  };
 }
 
 export interface ManufacturerData {
@@ -171,6 +181,8 @@ export interface PrinterData {
   };
   /** Processus Standard de référence, par diamètre de buse (fichiers de src/data/reference/). */
   reference?: Record<string, string>;
+  /** Rétraction du profil imprimante système (sert à expliquer les réglages non forcés par le filament). */
+  machineRetraction?: Record<string, string>;
   source: string;
   confidence: Confidence;
 }

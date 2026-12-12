@@ -3,7 +3,7 @@
  */
 import { SettingsBuilder } from './builder';
 import { resolveContext } from './resolve';
-import { filamentRules } from './rules/filament';
+import { filamentCompleteRules, filamentRules } from './rules/filament';
 import { otherRules } from './rules/others';
 import { qualityRules } from './rules/quality';
 import { speedRules } from './rules/speed';
@@ -32,6 +32,7 @@ export function generate(input: GenerationInput): GenerationResult {
   speedRules(ctx, b);
   supportRules(ctx, b);
   otherRules(ctx, b);
+  filamentCompleteRules(ctx, b);
   const settings = b.list();
   const w = Number(settings.find((s) => s.key === 'inner_wall_line_width')?.value);
   return {

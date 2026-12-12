@@ -50,5 +50,18 @@
   "confidence": "haute",
   "reference": {
     "0.4": "standard-anycubic-kobra-s1-0.4.json"
+  },
+  "machineRetraction": {
+    "z_hop_types": "Slope Lift",
+    "retract_lift_above": "0.3",
+    "retract_lift_below": "249",
+    "retract_lift_enforce": "All Surfaces",
+    "retract_restart_extra": "0",
+    "retract_when_changing_layer": "1",
+    "wipe": "1",
+    "wipe_distance": "1",
+    "retract_before_wipe": "0%",
+    "long_retractions_when_cut": "0",
+    "retraction_distances_when_cut": "18"
   }
 }

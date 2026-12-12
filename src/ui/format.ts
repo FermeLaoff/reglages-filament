@@ -26,6 +26,7 @@ export const frNum = (v: number, digits = 3) => v.toLocaleString('fr-FR', { maxi
 
 export function formatValue(s: Pick<Setting, 'type' | 'options' | 'unit'>, v: SettingValue | undefined): string {
   if (v === undefined || v === '') return '—';
+  if (v === 'nil') return 'Valeur de l’imprimante';
   if (s.type === 'bool') return v === true || v === 1 || v === '1' ? 'Oui' : 'Non';
   if (s.type === 'enum') return s.options?.[String(v)] ?? String(v);
   if (typeof v === 'number') return `${frNum(v)}${s.unit ? (s.unit === '%' ? ' %' : ` ${s.unit}`) : ''}`;

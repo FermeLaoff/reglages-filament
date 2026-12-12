@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { paramByKey } from '../../data';
 import type { Setting, SettingValue, Warning } from '../../engine';
 import { CONFIDENCE_LEVEL, formatValue, SOURCE_HELP, SOURCE_LABEL } from '../format';
 
@@ -25,6 +26,21 @@ function ValueInput({ s, onChange }: { s: Setting; onChange: (v: SettingValue) =
   const [text, setText] = useState(String(s.value));
   useEffect(() => setText(String(s.value)), [s.value]);
   const id = `in-${s.key}`;
+
+  // Réglage non forcé (« nil ») : on l'affiche comme la case décochée du slicer.
+  if (s.value === 'nil') {
+    const fallback = paramByKey[s.key]?.slicerDefault;
+    const start: SettingValue = s.type === 'bool' ? fallback === '1'
+      : s.type === 'enum' ? String(Object.keys(s.options ?? {})[0] ?? '')
+      : s.type === 'percent' ? parseFloat(String(fallback ?? '0')) || 0
+      : s.type === 'number' ? Number(fallback ?? 0) || 0 : String(fallback ?? '');
+    return (
+      <span className="printer-value">
+        <span>Valeur de l’imprimante</span>
+        <button id={id} type="button" className="link" onClick={() => onChange(start)}>Forcer</button>
+      </span>
+    );
+  }
 
   if (s.type === 'bool') {
     return (

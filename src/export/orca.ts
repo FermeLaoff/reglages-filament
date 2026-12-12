@@ -23,14 +23,18 @@ function numberToString(v: number): string {
   return String(Number(v.toFixed(4)));
 }
 
-export function formatValue(s: Pick<Setting, 'type' | 'kind' | 'value'>): string {
+export function formatValue(s: Pick<Setting, 'type' | 'kind' | 'value'> & { key?: string }): string {
   const v = s.value;
+  // « nil » : réglage non forcé, le slicer reprend la valeur de l'imprimante.
+  if (v === 'nil') return 'nil';
   if (typeof v === 'string' && s.type === 'floatOrPercent') return v.trim();
   if (s.type === 'bool') return v === true || v === 1 || v === '1' ? '1' : '0';
   if (typeof v === 'number') {
     const n = numberToString(v);
-    // Les pourcentages des presets processus portent le signe % ; ceux des presets filament (ventilateurs) non.
-    return s.type === 'percent' && s.kind === 'process' ? `${n}%` : n;
+    // Les pourcentages des presets processus portent le signe % ; côté filament, seuls ceux que le slicer
+    // écrit avec % (retrait « 100% », rétraction avant essuyage « 70% ») le portent, pas les ventilateurs.
+    const filamentPct = s.kind === 'filament' && String(paramByKey[s.key ?? '']?.slicerDefault ?? '').trim().endsWith('%');
+    return s.type === 'percent' && (s.kind === 'process' || filamentPct) ? `${n}%` : n;
   }
   return String(v);
 }

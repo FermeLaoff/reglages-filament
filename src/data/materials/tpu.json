@@ -5,9 +5,18 @@
   "abrasive": false,
   "orcaType": "TPU",
   "_source": "Valeurs génériques de l'outil (synthèse de fiches fabricants courantes et du profil système Anycubic TPU @ Kobra S1). Toujours privilégier la fiche du fabricant.",
-  "nozzleTemp": { "min": 210, "max": 235 },
-  "bedTemp": { "min": 30, "max": 60 },
-  "printSpeed": { "min": 15, "max": 40 },
+  "nozzleTemp": {
+    "min": 210,
+    "max": 235
+  },
+  "bedTemp": {
+    "min": 30,
+    "max": 60
+  },
+  "printSpeed": {
+    "min": 15,
+    "max": 40
+  },
   "maxVolumetricSpeed": 3.5,
   "density": 1.21,
   "flowRatio": 1.0,
@@ -16,26 +25,110 @@
   "firstLayerNozzleDelta": 5,
   "firstLayerBedDelta": 5,
   "firstLayerSpeed": 20,
-  "speedFractions": { "outer": 0.625, "inner": 0.75, "infill": 0.875, "solid": 0.75, "top": 0.625, "gap": 0.625, "support": 0.75, "supportInterface": 0.625, "bridge": 0.5 },
-  "travelSpeed": 200,
-  "acceleration": { "default": 1000, "outer": 800, "inner": 1000, "top": 800, "infill": 1000, "solid": 1000, "initial": 300, "bridge": 500, "travel": 1000 },
-  "jerk": 6,
-  "fan": { "min": 80, "max": 100, "noFanFirstLayers": 1, "auxiliary": 50, "overhang": 100, "layerTimeForMax": 100, "minLayerTime": 8, "slowDownMinSpeed": 10 },
-  "retraction": {
-    "direct": { "length": 0.6, "speed": 25, "deretractSpeed": 20, "zHop": 0, "minTravel": 2 },
-    "bowden": { "length": 2.0, "speed": 20, "deretractSpeed": 15, "zHop": 0, "minTravel": 3 }
+  "speedFractions": {
+    "outer": 0.625,
+    "inner": 0.75,
+    "infill": 0.875,
+    "solid": 0.75,
+    "top": 0.625,
+    "gap": 0.625,
+    "support": 0.75,
+    "supportInterface": 0.625,
+    "bridge": 0.5
   },
-  "pressureAdvance": { "enable": false, "value": 0.02 },
-  "drying": { "tempC": "50-55", "hours": "4-8" },
+  "travelSpeed": 200,
+  "acceleration": {
+    "default": 1000,
+    "outer": 800,
+    "inner": 1000,
+    "top": 800,
+    "infill": 1000,
+    "solid": 1000,
+    "initial": 300,
+    "bridge": 500,
+    "travel": 1000
+  },
+  "jerk": 6,
+  "fan": {
+    "min": 80,
+    "max": 100,
+    "noFanFirstLayers": 1,
+    "auxiliary": 50,
+    "overhang": 100,
+    "layerTimeForMax": 100,
+    "minLayerTime": 8,
+    "slowDownMinSpeed": 10
+  },
+  "retraction": {
+    "direct": {
+      "length": 0.6,
+      "speed": 25,
+      "deretractSpeed": 20,
+      "zHop": 0,
+      "minTravel": 2
+    },
+    "bowden": {
+      "length": 2.0,
+      "speed": 20,
+      "deretractSpeed": 15,
+      "zHop": 0,
+      "minTravel": 3
+    }
+  },
+  "pressureAdvance": {
+    "enable": false,
+    "value": 0.02
+  },
+  "drying": {
+    "tempC": "50-55",
+    "hours": "4-8"
+  },
   "enclosure": "inutile",
   "bedRelease": "colle",
   "elephantFoot": 0.15,
   "hardnessProfiles": {
     "_note": "Plus le TPU est souple, plus il flambe dans l'extrudeur : débit et vitesse réduits.",
-    "98A": { "maxVolumetricSpeed": 5.0, "printSpeed": { "min": 20, "max": 50 }, "retractionFactor": 1.2 },
-    "95A": { "maxVolumetricSpeed": 3.5, "printSpeed": { "min": 15, "max": 40 }, "retractionFactor": 1.0 },
-    "90A": { "maxVolumetricSpeed": 2.5, "printSpeed": { "min": 10, "max": 30 }, "retractionFactor": 0.7 },
-    "85A": { "maxVolumetricSpeed": 2.0, "printSpeed": { "min": 10, "max": 25 }, "retractionFactor": 0.5 }
+    "98A": {
+      "maxVolumetricSpeed": 5.0,
+      "printSpeed": {
+        "min": 20,
+        "max": 50
+      },
+      "retractionFactor": 1.2
+    },
+    "95A": {
+      "maxVolumetricSpeed": 3.5,
+      "printSpeed": {
+        "min": 15,
+        "max": 40
+      },
+      "retractionFactor": 1.0
+    },
+    "90A": {
+      "maxVolumetricSpeed": 2.5,
+      "printSpeed": {
+        "min": 10,
+        "max": 30
+      },
+      "retractionFactor": 0.7
+    },
+    "85A": {
+      "maxVolumetricSpeed": 2.0,
+      "printSpeed": {
+        "min": 10,
+        "max": 25
+      },
+      "retractionFactor": 0.5
+    }
   },
-  "defaultHardness": "95A"
+  "defaultHardness": "95A",
+  "filamentExtra": {
+    "vitrification": 30,
+    "overhangFanThreshold": "95%",
+    "fullFanSpeedLayer": 0,
+    "reduceFanStopStart": true,
+    "exhaustDuring": 70,
+    "exhaustComplete": 70,
+    "source": "profil système Anycubic TPU @Kobra S1"
+  }
 }

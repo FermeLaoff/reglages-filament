@@ -22,6 +22,12 @@ export class SettingsBuilder {
     this.put(key, value, justification, 'reference', confidence, 'defaut');
   }
 
+  /** Ajoute une phrase à la justification d'un réglage déjà posé. */
+  note(key: string, text: string): void {
+    const s = this.map.get(key);
+    if (s) this.map.set(key, { ...s, reason: `${s.reason} ${text}` });
+  }
+
   has(key: string): boolean {
     return this.map.has(key);
   }
@@ -29,7 +35,7 @@ export class SettingsBuilder {
   private put(key: string, value: SettingValue, reason: string, source: Source, confidence: Confidence, basis: 'regle' | 'defaut'): void {
     const meta = paramByKey[key];
     if (!meta) throw new Error(`Paramètre absent du catalogue : ${key}`);
-    if (meta.type === 'enum' && meta.options && !(String(value) in meta.options)) {
+    if (meta.type === 'enum' && meta.options && value !== 'nil' && !(String(value) in meta.options)) {
       throw new Error(`Valeur « ${value} » invalide pour ${key}`);
     }
     this.map.set(key, {

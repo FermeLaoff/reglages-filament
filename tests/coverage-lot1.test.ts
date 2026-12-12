@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { params } from '../src/data';
 import { generate } from '../src/engine';
-import { exportProcessPreset } from '../src/export/orca';
+import { exportFilamentPreset, exportProcessPreset } from '../src/export/orca';
 import { kobraS1, MATERIALS, OBJECTIVES, tpu95Input } from './helpers';
 
 const LOT1 = params.filter((p) => p.kind === 'process' && (p.tab === 'Qualité' || p.tab === 'Solidité'));
@@ -106,5 +106,65 @@ describe('lot 2 : Supports', () => {
     expect(label('support_remove_small_overhang')).toBe('Ignorer les petits surplombs');
     expect(label('support_object_first_layer_gap')).toBe('Écart de première couche support/objet');
     expect(params.find((p) => p.key === 'support_ironing')!.section).toBe('Lissage de support');
+  });
+});
+
+describe('lot 3 : Filament, Refroidissement, Forçage des réglages, Avancé', () => {
+  // Hors lot 3 : pages Multi-matériaux, Dépendances et Notes (lot 5), et les paramètres de pilonnage.
+  const LOT3 = params.filter((p) => p.kind === 'filament'
+    && /^(Filament|Refroidissement|Forçage des réglages|Avancé) ›/.test(p.section)
+    && p.key !== 'filament_ramming_parameters');
+
+  for (const { id, filamentId } of MATERIALS) {
+    it(`${filamentId} : chaque paramètre est généré, justifié et exporté`, () => {
+      const r = generate({ printer: kobraS1(), filament: { filamentId, material: id }, objective: 'equilibre', layerHeight: 0.2 });
+      const json = exportFilamentPreset(r).json;
+      const aliases = new Set(params.flatMap((p) => p.exportAliases ?? []));
+      for (const p of LOT3) {
+        // Les variantes de plateau et de buse sont exportées avec la valeur de leur réglage principal.
+        if (aliases.has(p.key)) { expect(json[p.key], `export ${p.key}`).toBeDefined(); continue; }
+        const s = r.settings.find((x) => x.key === p.key);
+        expect(s, p.key).toBeDefined();
+        expect(s!.reason.length, p.key).toBeGreaterThan(20);
+        expect(s!.reason, p.key).not.toMatch(/^Valeur Standard/);
+        expect(json[p.key], `export ${p.key}`).toBeDefined();
+        if (p.type === 'enum' && s!.value !== 'nil') expect(Object.keys(p.options!), p.key).toContain(String(s!.value));
+      }
+    });
+  }
+
+  it('les clés 2.0.0.7 hors Multi-matériaux sont toutes couvertes', () => {
+    const r = generate(tpu95Input());
+    for (const k of ['fan_speed_after_x_layers', 'fan_p2_speed_before_x_layers', 'fan_p3_speed', 'fan_p4_speed', 'filament_long_retractions_when_cut', 'filament_retraction_distances_when_cut']) {
+      expect(r.settings.find((s) => s.key === k), k).toBeDefined();
+    }
+  });
+
+  it('TPU95 : rétraction courte et lente, pas de saut en Z, le reste suit l’imprimante', () => {
+    const j = exportFilamentPreset(generate(tpu95Input())).json;
+    expect(Number((j.filament_retraction_length as string[])[0])).toBeLessThanOrEqual(1);
+    expect((j.filament_z_hop as string[])[0]).toBe('0');
+    for (const k of ['filament_z_hop_types', 'filament_wipe', 'filament_retract_before_wipe', 'filament_retract_lift_enforce']) {
+      expect(j[k], k).toEqual(['nil']);
+    }
+    expect(j.temperature_vitrification).toEqual(['30']);
+    expect(j.overhang_fan_threshold).toEqual(['95%']);
+    expect(j.eng_plate_temp).toEqual(j.textured_plate_temp);
+  });
+
+  it('les pourcentages du filament gardent le format du slicer', () => {
+    const j = exportFilamentPreset(generate(tpu95Input())).json;
+    expect(j.filament_shrink).toEqual(['100%']);
+    expect(j.filament_shrinkage_compensation_z).toEqual(['100%']);
+    expect(j.fan_max_speed).toEqual(['100']);
+    expect(j.adaptive_pressure_advance_model).toEqual(['0,0,0', '\n0,0,0']);
+  });
+
+  it('ABS : montée progressive du ventilateur et seuil de surplomb du profil Anycubic', () => {
+    const r = generate({ printer: kobraS1(), filament: { filamentId: 'generic-abs', material: 'ABS' }, objective: 'equilibre', layerHeight: 0.2 });
+    const v = (k: string) => r.settings.find((s) => s.key === k)!.value;
+    expect(v('full_fan_speed_layer')).toBe(100);
+    expect(v('overhang_fan_threshold')).toBe('25%');
+    expect(v('temperature_vitrification')).toBe(100);
   });
 });

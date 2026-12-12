@@ -25,10 +25,10 @@ export function filamentRules(ctx: ResolvedContext, b: SettingsBuilder): void {
   const bt = ctx.bedTemp.value;
 
   // --- Informations de base
-  b.set('filament_type', m.orcaType, `Matière ${m.label}.`, 'base', 'haute');
+  b.set('filament_type', m.orcaType, `Matière ${m.label} : le slicer s’en sert pour ses alertes et pour proposer les profils compatibles.`, 'base', 'haute');
   const vendor = ctx.input.filament.brand || ctx.filamentLabel.split(' ')[0];
-  b.set('filament_vendor', vendor, 'Marque du filament.', vendor === 'Générique' ? 'base' : 'fabricant', 'haute');
-  b.set('filament_diameter', ctx.diameter.value, ctx.diameter.note ?? '', ctx.diameter.source, ctx.diameter.confidence);
+  b.set('filament_vendor', vendor, 'Marque du filament, affichée dans la liste des filaments du slicer.', vendor === 'Générique' ? 'base' : 'fabricant', 'haute');
+  b.set('filament_diameter', ctx.diameter.value, `${ctx.diameter.note ?? 'Diamètre standard'}. Le slicer calcule le débit à partir de ce diamètre.`, ctx.diameter.source, ctx.diameter.confidence);
   b.set('filament_density', ctx.density.value, `${ctx.density.note}. Sert uniquement au calcul du poids et du coût.`, ctx.density.source, ctx.density.confidence);
   b.set('filament_flow_ratio', m.flowRatio,
     `Valeur de départ typique pour le ${m.id}. À affiner avec la calibration « Rapport de débit » du slicer pour chaque bobine.`,
@@ -141,4 +141,138 @@ export function filamentRules(ctx: ResolvedContext, b: SettingsBuilder): void {
     'reference', 'moyenne');
   b.set('pressure_advance', m.pressureAdvance.value,
     'Valeur de départ seulement : chaque filament demande sa propre calibration (menu Calibration du slicer).', 'reference', 'faible');
+}
+
+/** Valeur exportée « nil » : case décochée dans le slicer, c'est le réglage de l'imprimante qui s'applique. */
+export const PRINTER_VALUE = 'nil';
+
+const ENFORCE_FR: Record<string, string> = {
+  'All Surfaces': 'toutes les surfaces', 'Top Only': 'surfaces supérieures', 'Bottom Only': 'surfaces inférieures', 'Top and Bottom': 'dessus et dessous',
+};
+const ZHOP_FR: Record<string, string> = { 'Auto Lift': 'auto', 'Normal Lift': 'normal', 'Slope Lift': 'en pente', 'Spiral Lift': 'en spirale' };
+
+/**
+ * Lot 3 : tout le reste des onglets Filament, Refroidissement, Forçage des réglages et Avancé.
+ * Chaque paramètre est soit calculé par une règle (matière, objectif, imprimante),
+ * soit exporté avec une valeur par défaut justifiée.
+ */
+export function filamentCompleteRules(ctx: ResolvedContext, b: SettingsBuilder): void {
+  const { material: m, printer: p } = ctx;
+  const x = m.filamentExtra;
+  const fanMax = Number(b.get('fan_max_speed') ?? 0);
+  const bed = Number(b.get('textured_plate_temp') ?? 0);
+  const bedFirst = Number(b.get('textured_plate_temp_initial_layer') ?? bed);
+  const printerName = `${p.brand} ${p.model}`;
+
+  // --- Filament › Informations de base
+  b.def('filament_soluble', false, 'Aucune des matières gérées par l’outil ne se dissout dans l’eau (le PVA et le BVOH ne sont pas pris en charge).');
+  b.def('filament_is_support', false, 'Filament destiné aux pièces : il n’est pas réservé à l’impression des supports.');
+  b.def('default_filament_colour', '', 'Laissée vide : le slicer reprend la couleur de l’emplacement ou de la bobine choisie.');
+  b.def('filament_shrink', 100,
+    m.enclosure === 'recommandee'
+      ? `Pas de compensation du retrait en XY par défaut. Le ${m.id} se rétracte un peu en refroidissant : mesure une pièce test avant de régler, car le retrait varie d’une marque à l’autre.`
+      : 'Pas de compensation du retrait en XY : cette matière se rétracte très peu.', 'haute');
+  b.def('filament_shrinkage_compensation_z', 100, 'Pas de compensation du retrait en hauteur : à régler seulement après la mesure d’une pièce test.');
+  if (!b.has('filament_cost')) {
+    b.def('filament_cost', 0, 'Aucun prix saisi : renseigne le prix de la bobine à l’étape Filament pour que le slicer estime le coût des pièces.', 'moyenne');
+  }
+  b.set('temperature_vitrification', x.vitrification,
+    `Le ${m.id} commence à ramollir vers ${x.vitrification} °C (${x.source}). Le slicer s’en sert pour signaler un plateau ou un caisson trop chaud.`,
+    'reference', 'moyenne');
+  b.def('idle_temperature', 0, 'Température d’attente utilisée seulement par les imprimantes à plusieurs têtes : 0 la désactive.');
+
+  // --- Filament › Rapport de débit et avance de pression
+  b.def('pellet_flow_coefficient', 0.4157, 'Réservé aux imprimantes à granulés : sans effet avec du filament. Valeur d’origine du slicer.');
+  b.def('adaptive_pressure_advance', false, 'Demande une série de calibrations à plusieurs vitesses et accélérations : sans ces mesures, une valeur fixe est plus sûre.', 'haute');
+  b.def('adaptive_pressure_advance_overhangs', false, 'Dépend de l’avance de pression adaptative, laissée désactivée.');
+  b.def('adaptive_pressure_advance_bridges', 0, 'Dépend de l’avance de pression adaptative, laissée désactivée.');
+  b.def('adaptive_pressure_advance_model', '0,0,0\n0,0,0', 'Tableau de mesures vide : il se remplit après les calibrations de l’avance de pression adaptative.');
+
+  // --- Filament › Température du caisson
+  b.def('chamber_temperature', 0,
+    m.enclosure === 'recommandee'
+      ? `Pas de consigne de chauffe du caisson : la ${printerName} ne le chauffe pas activement. Ferme le capot pour que la chaleur du plateau garde le ${m.id} au chaud.`
+      : 'Pas de chauffe du caisson : cette matière n’en a pas besoin.', 'moyenne');
+  b.def('activate_chamber_temp_control', false, 'Pas de chauffe active du caisson, donc rien à attendre ou à piloter au démarrage.', 'moyenne');
+
+  // --- Filament › Température du plateau (plaque Engineering)
+  b.set('eng_plate_temp', bed,
+    'Même consigne que les autres plateaux : à 0 °C, le slicer refuserait ce filament sur une plaque Engineering.', 'calcul', 'moyenne');
+  b.set('eng_plate_temp_initial_layer', bedFirst, 'Même consigne de première couche que les autres plateaux.', 'calcul', 'moyenne');
+
+  // --- Refroidissement
+  b.set('full_fan_speed_layer', x.fullFanSpeedLayer,
+    x.fullFanSpeedLayer > 0
+      ? `Le ventilateur monte progressivement jusqu’à la couche ${x.fullFanSpeedLayer} : le bas de la pièce en ${m.id} reste chaud et gauchit moins (${x.source}).`
+      : 'Pas de montée progressive : le ventilateur passe à sa vitesse normale dès la fin des premières couches sans ventilation.',
+    'reference', 'moyenne');
+  b.set('reduce_fan_stop_start_freq', x.reduceFanStopStart,
+    x.reduceFanStopStart
+      ? 'Le ventilateur reste à sa vitesse minimale au lieu de s’arrêter et repartir à chaque couche : refroidissement plus régulier.'
+      : `Le ventilateur peut s’arrêter entre deux couches : le ${m.id} supporte mal un flux d’air permanent (${x.source}).`,
+    'reference', 'moyenne');
+  b.def('dont_slow_down_outer_wall', false,
+    'Les parois extérieures ralentissent aussi pour le temps de couche minimal. À activer seulement si des bandes de brillance apparaissent sur les petites pièces.', 'moyenne');
+  b.set('overhang_fan_threshold', x.overhangFanThreshold,
+    fanMax === 0
+      ? 'Sans effet tant que le ventilateur reste coupé. Valeur de la matière conservée.'
+      : `Ventilation des surplombs à partir de ${x.overhangFanThreshold} de surplomb (${x.source}).`,
+    'reference', 'moyenne');
+  b.def('internal_bridge_fan_speed', -1, '−1 : les ponts internes reprennent la vitesse du ventilateur des surplombs, déjà réglée pour la matière.');
+  b.def('support_material_interface_fan_speed', -1, '−1 : l’interface des supports garde la vitesse de ventilation normale de la matière.');
+  b.def('ironing_fan_speed', -1, '−1 : le lissage garde la vitesse de ventilation normale de la matière.');
+  b.set('during_print_exhaust_fan_speed', x.exhaustDuring,
+    `Ventilateur d’extraction pendant l’impression (${x.source}). Il ne tourne que si la filtration de l’air est activée.`, 'reference', 'moyenne');
+  b.set('complete_print_exhaust_fan_speed', x.exhaustComplete,
+    `Ventilateur d’extraction en fin d’impression, pour évacuer la chaleur et les émanations (${x.source}).`, 'reference', 'moyenne');
+
+  // Ventilateurs propres à Anycubic Slicer Next 2.0.0.7 : clés absentes du code public, libellés non relevés.
+  const anycubicFans: [string, string][] = [
+    ['fan_speed_before_x_layers', '0'], ['fan_speed_after_x_layers', '100'],
+    ['fan_p2_before_x_layers', '0'], ['fan_p2_after_x_layers', '0'], ['fan_p2_speed_before_x_layers', '0'],
+    ['fan_p3_speed', '0'], ['fan_p4_speed', '0'],
+  ];
+  for (const [key, value] of anycubicFans) {
+    b.def(key, value,
+      'Ventilateur propre à Anycubic Slicer Next 2.0.0.7, absent du code public : valeur reprise telle quelle du profil système Anycubic (ton export Polymaker). Rôle exact à confirmer sur une capture.',
+      'faible');
+  }
+
+  // --- Forçage des réglages › Rétraction : ce que la matière n'impose pas reste celui de l'imprimante
+  const mr = p.machineRetraction ?? {};
+  const printerSays = (k: string, fmt: (v: string) => string = (v) => v) =>
+    mr[k] !== undefined ? ` (${printerName} : ${fmt(mr[k])})` : '';
+  const zHop = Number(b.get('filament_z_hop') ?? 0);
+  const notForced = 'Non forcé : la valeur de l’imprimante s’applique';
+  b.def('filament_z_hop_types', PRINTER_VALUE,
+    zHop === 0 ? `${notForced}. Sans effet ici : la hauteur du saut en Z est à 0.` : `${notForced}${printerSays('z_hop_types', (v) => ZHOP_FR[v] ?? v)}.`);
+  b.def('filament_retract_lift_above', PRINTER_VALUE, `${notForced}${printerSays('retract_lift_above', (v) => `${v} mm`)}.${zHop === 0 ? ' Sans effet sans saut en Z.' : ''}`);
+  b.def('filament_retract_lift_below', PRINTER_VALUE, `${notForced}${printerSays('retract_lift_below', (v) => `${v} mm`)}.${zHop === 0 ? ' Sans effet sans saut en Z.' : ''}`);
+  b.def('filament_retract_lift_enforce', PRINTER_VALUE, `${notForced}${printerSays('retract_lift_enforce', (v) => ENFORCE_FR[v] ?? v)}.${zHop === 0 ? ' Sans effet sans saut en Z.' : ''}`);
+  b.def('filament_retract_restart_extra', PRINTER_VALUE,
+    `${notForced}${printerSays('retract_restart_extra', (v) => `${v} mm`)}. À augmenter seulement si les débuts de ligne manquent de matière.`);
+  b.def('filament_retract_when_changing_layer', PRINTER_VALUE,
+    `${notForced}${printerSays('retract_when_changing_layer', (v) => (v === '1' ? 'oui' : 'non'))}. La longueur, elle, est réglée pour la matière.`);
+  b.def('filament_wipe', PRINTER_VALUE,
+    `${notForced}${printerSays('wipe', (v) => (v === '1' ? 'activé' : 'désactivé'))}. L’essuyage limite les fils sans rétracter davantage.`);
+  b.def('filament_wipe_distance', PRINTER_VALUE, `${notForced}${printerSays('wipe_distance', (v) => `${v} mm`)}.`);
+  b.def('filament_retract_before_wipe', PRINTER_VALUE, `${notForced}${printerSays('retract_before_wipe')}.`);
+  b.def('filament_long_retractions_when_cut', PRINTER_VALUE,
+    `${notForced}${printerSays('long_retractions_when_cut', (v) => (v === '1' ? 'activé' : 'désactivé'))}. Ne concerne que la coupe du filament lors d’un changement de couleur.`);
+  b.def('filament_retraction_distances_when_cut', PRINTER_VALUE,
+    `${notForced}${printerSays('retraction_distances_when_cut', (v) => `${v} mm`)}. Ne concerne que la coupe du filament lors d’un changement de couleur.`);
+
+  // --- Variantes par type de buse (Anycubic : _BRASS laiton, _HS acier trempé)
+  const variants = p.orca.nozzleVariants ?? [];
+  if (variants.includes('BRASS') && variants.includes('HS')) {
+    for (const key of ['nozzle_temperature', 'nozzle_temperature_initial_layer', 'fan_min_speed', 'fan_max_speed', 'fan_cooling_layer_time', 'slow_down_layer_time']) {
+      b.note(key, 'Exportée aussi pour la buse laiton et la buse acier trempé, avec la même valeur, comme le fait le profil système Anycubic 2.0.0.7.');
+    }
+  }
+
+  // --- Avancé › G-code
+  b.def('filament_start_gcode', '; filament start gcode',
+    'Aucune commande propre à la matière : le G-code de l’imprimante gère déjà la chauffe et la purge. Commentaire identique au profil système.');
+  b.def('filament_end_gcode', '; filament end gcode',
+    'Aucune commande propre à la matière en fin de filament. Commentaire identique au profil système.');
 }

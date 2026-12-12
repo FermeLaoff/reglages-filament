@@ -40,7 +40,7 @@ describe.each(MATERIALS)('$filamentId', ({ id, filamentId }) => {
         // 5. Toutes les valeurs « enum » sont des options valides du slicer
         for (const s of r.settings) {
           const meta = paramByKey[s.key];
-          if (meta.type === 'enum') expect(Object.keys(meta.options!), s.key).toContain(String(s.value));
+          if (meta.type === 'enum' && s.value !== 'nil') expect(Object.keys(meta.options!), s.key).toContain(String(s.value));
         }
       });
     }
