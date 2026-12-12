@@ -1,0 +1,10 @@
+{
+  "id": "generic-petg",
+  "brand": "Générique",
+  "model": "PETG générique",
+  "material": "PETG",
+  "abrasive": false,
+  "manufacturer": {},
+  "source": "Aucune donnée fabricant : valeurs de la base générique de l'outil.",
+  "confidence": "moyenne"
+}

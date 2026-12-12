@@ -1,0 +1,33 @@
+{
+  "id": "PLA",
+  "label": "PLA",
+  "flexible": false,
+  "abrasive": false,
+  "orcaType": "PLA",
+  "_source": "Valeurs génériques de l'outil (fiches fabricants courantes, profil Standard Anycubic Kobra S1).",
+  "nozzleTemp": { "min": 190, "max": 230 },
+  "bedTemp": { "min": 50, "max": 65 },
+  "printSpeed": { "min": 30, "max": 300 },
+  "maxVolumetricSpeed": 15,
+  "density": 1.24,
+  "flowRatio": 0.98,
+  "tempPosition": 0.55,
+  "bedPosition": 0.5,
+  "firstLayerNozzleDelta": 5,
+  "firstLayerBedDelta": 5,
+  "firstLayerSpeed": 50,
+  "speedFractions": { "outer": 0.6, "inner": 0.85, "infill": 1.0, "solid": 0.85, "top": 0.6, "gap": 0.8, "support": 0.6, "supportInterface": 0.3, "bridge": 0.15 },
+  "travelSpeed": 300,
+  "acceleration": { "default": 10000, "outer": 5000, "inner": 5000, "top": 2000, "infill": 10000, "solid": 5000, "initial": 500, "bridge": 5000, "travel": 10000 },
+  "jerk": 9,
+  "fan": { "min": 100, "max": 100, "noFanFirstLayers": 1, "auxiliary": 70, "overhang": 100, "layerTimeForMax": 100, "minLayerTime": 6, "slowDownMinSpeed": 20 },
+  "retraction": {
+    "direct": { "length": 0.8, "speed": 40, "deretractSpeed": 40, "zHop": 0.4, "minTravel": 1 },
+    "bowden": { "length": 5.0, "speed": 45, "deretractSpeed": 40, "zHop": 0.2, "minTravel": 2 }
+  },
+  "pressureAdvance": { "enable": false, "value": 0.03 },
+  "drying": null,
+  "enclosure": "deconseillee",
+  "bedRelease": null,
+  "elephantFoot": 0.075
+}

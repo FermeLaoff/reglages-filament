@@ -1,0 +1,50 @@
+{
+  "id": "creality-k1c",
+  "brand": "Creality",
+  "model": "K1C",
+  "nozzleDiameters": [
+    0.4
+  ],
+  "defaultNozzle": 0.4,
+  "extruder": "direct",
+  "enclosure": "fermee",
+  "multiMaterial": {
+    "name": "CFS",
+    "optional": true
+  },
+  "nozzleMaterial": "acier_trempe",
+  "buildPlate": "PEI",
+  "limits": {
+    "maxNozzleTemp": 300,
+    "maxBedTemp": 100,
+    "maxSpeed": 600,
+    "maxAcceleration": 20000,
+    "minLayerHeight": 0.08,
+    "maxLayerHeight": 0.3
+  },
+  "orca": {
+    "slicer": "OrcaSlicer",
+    "printerName": {
+      "0.4": "Creality K1C 0.4 nozzle"
+    },
+    "processInherits": {
+      "0.4": "0.20mm Standard @Creality K1C"
+    },
+    "nozzleVariants": [],
+    "presetVersion": "02.03.02.92",
+    "filamentInherits": {
+      "PLA": "Generic PLA @K1C-all",
+      "PETG": "Generic PETG @K1C-all",
+      "TPU": "Generic TPU @K1C-all",
+      "ABS": "Generic ABS @K1C-all",
+      "ASA": "Generic ASA @K1C-all",
+      "PA": "Generic PA @K1C-all",
+      "PC": "Generic PC @K1C-all"
+    }
+  },
+  "reference": {
+    "0.4": "standard-creality-k1c-0.4.json"
+  },
+  "source": "Profils OrcaSlicer (Creality, version 02.03.02.92) pour les limites machine et le processus Standard ; enceinte, multi-matériaux, températures max et matière de buse d'après la fiche constructeur (à confirmer).",
+  "confidence": "moyenne"
+}

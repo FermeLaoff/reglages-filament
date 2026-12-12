@@ -1,0 +1,50 @@
+{
+  "id": "prusa-mk4",
+  "brand": "Prusa",
+  "model": "MK4",
+  "nozzleDiameters": [
+    0.4
+  ],
+  "defaultNozzle": 0.4,
+  "extruder": "direct",
+  "enclosure": "ouverte",
+  "multiMaterial": {
+    "name": "MMU3",
+    "optional": true
+  },
+  "nozzleMaterial": "laiton",
+  "buildPlate": "PEI",
+  "limits": {
+    "maxNozzleTemp": 290,
+    "maxBedTemp": 120,
+    "maxSpeed": 300,
+    "maxAcceleration": 4000,
+    "minLayerHeight": 0.08,
+    "maxLayerHeight": 0.3
+  },
+  "orca": {
+    "slicer": "OrcaSlicer",
+    "printerName": {
+      "0.4": "Prusa MK4 0.4 nozzle"
+    },
+    "processInherits": {
+      "0.4": "0.20mm Standard @MK4"
+    },
+    "nozzleVariants": [],
+    "presetVersion": "02.04.00.24",
+    "filamentInherits": {
+      "PLA": "Generic PLA @Prusa MK4",
+      "PETG": "Generic PETG @Prusa MK4",
+      "TPU": "Generic TPU @Prusa MK4",
+      "ABS": "Generic ABS @Prusa MK4",
+      "ASA": "Generic ASA @Prusa MK4",
+      "PA": "Generic PA @Prusa",
+      "PC": "Generic PC @Prusa"
+    }
+  },
+  "reference": {
+    "0.4": "standard-prusa-mk4-0.4.json"
+  },
+  "source": "Profils OrcaSlicer (Prusa, version 02.04.00.24) pour les limites machine et le processus Standard ; enceinte, multi-matériaux, températures max et matière de buse d'après la fiche constructeur (à confirmer).",
+  "confidence": "moyenne"
+}

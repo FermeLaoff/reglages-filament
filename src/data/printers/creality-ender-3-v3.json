@@ -1,0 +1,46 @@
+{
+  "id": "creality-ender-3-v3",
+  "brand": "Creality",
+  "model": "Ender-3 V3",
+  "nozzleDiameters": [
+    0.4
+  ],
+  "defaultNozzle": 0.4,
+  "extruder": "direct",
+  "enclosure": "ouverte",
+  "nozzleMaterial": "acier_trempe",
+  "buildPlate": "PEI",
+  "limits": {
+    "maxNozzleTemp": 300,
+    "maxBedTemp": 110,
+    "maxSpeed": 600,
+    "maxAcceleration": 20000,
+    "minLayerHeight": 0.1,
+    "maxLayerHeight": 0.35
+  },
+  "orca": {
+    "slicer": "OrcaSlicer",
+    "printerName": {
+      "0.4": "Creality Ender-3 V3 0.4 nozzle"
+    },
+    "processInherits": {
+      "0.4": "0.20mm Standard @Creality Ender-3 V3"
+    },
+    "nozzleVariants": [],
+    "presetVersion": "02.03.02.92",
+    "filamentInherits": {
+      "PLA": "Generic PLA @Ender-3 V3-all",
+      "PETG": "Generic PETG @Ender-3 V3-all",
+      "TPU": "Generic TPU @Ender-3 V3-all",
+      "ABS": "Generic ABS @Creality Ender-3V3-all",
+      "ASA": "Generic ASA @Creality Ender-3V3-all",
+      "PA": "Generic PA @System",
+      "PC": "Generic PC @System"
+    }
+  },
+  "reference": {
+    "0.4": "standard-creality-ender-3-v3-0.4.json"
+  },
+  "source": "Profils OrcaSlicer (Creality, version 02.03.02.92) pour les limites machine et le processus Standard ; enceinte, multi-matériaux, températures max et matière de buse d'après la fiche constructeur (à confirmer).",
+  "confidence": "moyenne"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "elegoo-centauri-carbon",
+  "brand": "Elegoo",
+  "model": "Centauri Carbon",
+  "nozzleDiameters": [
+    0.4
+  ],
+  "defaultNozzle": 0.4,
+  "extruder": "direct",
+  "enclosure": "fermee",
+  "nozzleMaterial": "acier_trempe",
+  "buildPlate": "PEI texturé",
+  "limits": {
+    "maxNozzleTemp": 320,
+    "maxBedTemp": 110,
+    "maxSpeed": 500,
+    "maxAcceleration": 20000,
+    "minLayerHeight": 0.08,
+    "maxLayerHeight": 0.28
+  },
+  "orca": {
+    "slicer": "OrcaSlicer",
+    "printerName": {
+      "0.4": "Elegoo Centauri Carbon 0.4 nozzle"
+    },
+    "processInherits": {
+      "0.4": "0.20mm Standard @Elegoo CC 0.4 nozzle"
+    },
+    "nozzleVariants": [],
+    "presetVersion": "02.04.00.16",
+    "filamentInherits": {
+      "PLA": "Generic PLA @Elegoo Centauri",
+      "PETG": "Generic PETG @System",
+      "TPU": "Generic TPU @System",
+      "ABS": "Generic ABS @Elegoo Centauri",
+      "ASA": "Generic ASA @System",
+      "PA": "Generic PA @Elegoo",
+      "PC": "Generic PC @Elegoo"
+    }
+  },
+  "reference": {
+    "0.4": "standard-elegoo-centauri-carbon-0.4.json"
+  },
+  "source": "Profils OrcaSlicer (Elegoo, version 02.04.00.16) pour les limites machine et le processus Standard ; enceinte, multi-matériaux, températures max et matière de buse d'après la fiche constructeur (à confirmer).",
+  "confidence": "moyenne"
+}

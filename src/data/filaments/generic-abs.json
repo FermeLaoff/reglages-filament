@@ -1,0 +1,10 @@
+{
+  "id": "generic-abs",
+  "brand": "Générique",
+  "model": "ABS générique",
+  "material": "ABS",
+  "abrasive": false,
+  "manufacturer": {},
+  "source": "Aucune donnée fabricant : valeurs de la base générique de l'outil.",
+  "confidence": "moyenne"
+}

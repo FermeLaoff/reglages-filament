@@ -1,0 +1,10 @@
+{
+  "id": "generic-pc",
+  "brand": "Générique",
+  "model": "PC générique",
+  "material": "PC",
+  "abrasive": false,
+  "manufacturer": {},
+  "source": "Aucune donnée fabricant : valeurs de la base générique de l'outil.",
+  "confidence": "moyenne"
+}

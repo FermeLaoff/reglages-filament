@@ -1,0 +1,37 @@
+name: Rapport de test d'impression
+description: Dites-nous si un preset généré a bien fonctionné sur votre imprimante
+labels: [test]
+body:
+  - type: dropdown
+    id: resultat
+    attributes:
+      label: Résultat
+      options: [Impression réussie, Réussie avec des défauts, Échec]
+    validations: { required: true }
+  - type: input
+    id: imprimante
+    attributes:
+      label: Imprimante et slicer
+      placeholder: ex. Bambu Lab A1, OrcaSlicer 2.3
+    validations: { required: true }
+  - type: input
+    id: filament
+    attributes:
+      label: Filament
+      placeholder: ex. Polymaker PolyFlex TPU95
+    validations: { required: true }
+  - type: input
+    id: objectif
+    attributes:
+      label: Objectif et hauteur de couche
+      placeholder: ex. Équilibré, 0,20 mm
+  - type: dropdown
+    id: import
+    attributes:
+      label: L'import dans le slicer a-t-il fonctionné ?
+      options: [Oui, Non (message d'erreur ci-dessous), Partiellement]
+  - type: textarea
+    id: details
+    attributes:
+      label: Détails
+      description: Défauts constatés, réglages modifiés, message d'erreur, photos.

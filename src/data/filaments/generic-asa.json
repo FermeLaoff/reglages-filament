@@ -1,0 +1,10 @@
+{
+  "id": "generic-asa",
+  "brand": "Générique",
+  "model": "ASA générique",
+  "material": "ASA",
+  "abrasive": false,
+  "manufacturer": {},
+  "source": "Aucune donnée fabricant : valeurs de la base générique de l'outil.",
+  "confidence": "moyenne"
+}

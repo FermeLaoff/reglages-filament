@@ -1,0 +1,10 @@
+{
+  "id": "generic-pla",
+  "brand": "Générique",
+  "model": "PLA générique",
+  "material": "PLA",
+  "abrasive": false,
+  "manufacturer": {},
+  "source": "Aucune donnée fabricant : valeurs de la base générique de l'outil.",
+  "confidence": "moyenne"
+}

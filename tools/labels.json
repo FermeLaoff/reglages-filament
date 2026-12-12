@@ -1,0 +1,6942 @@
+{
+ "printer_technology": {
+  "opts": null,
+  "en": "Printer technology",
+  "fr": "Technologie de l'imprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printable_area": {
+  "opts": null,
+  "en": "Printable area",
+  "fr": "Zone imprimable",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bed_exclude_area": {
+  "opts": null,
+  "en": "Bed exclude area",
+  "fr": "Zone d'exclusion de plateau",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bed_custom_texture": {
+  "opts": null,
+  "en": "Bed custom texture",
+  "fr": "Texture personnalisée du plateau",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bed_custom_model": {
+  "opts": null,
+  "en": "Bed custom model",
+  "fr": "Modèle de plateau personnalisé",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "elefant_foot_compensation": {
+  "opts": null,
+  "en": "Elephant foot compensation",
+  "fr": "Compensation de l'effet patte d'éléphant",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "elefant_foot_compensation_layers": {
+  "opts": null,
+  "en": "Elephant foot compensation layers",
+  "fr": "Couches de compensation de la patte d'éléphant",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "couches"
+ },
+ "layer_height": {
+  "opts": null,
+  "en": "Layer height",
+  "fr": "Hauteur de couche",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "printable_height": {
+  "opts": null,
+  "en": "Printable height",
+  "fr": "Hauteur imprimable",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "preferred_orientation": {
+  "opts": null,
+  "en": "Preferred orientation",
+  "fr": "Orientation préférée",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "preset_names": {
+  "opts": null,
+  "en": "Printer preset names",
+  "fr": "Noms des préréglages de l'imprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bbl_use_printhost": {
+  "opts": null,
+  "en": "Use 3rd-party print host",
+  "fr": "Utiliser un hôte d’impression tiers",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_host": {
+  "opts": null,
+  "en": "Hostname, IP or URL",
+  "fr": "Nom d'hôte, adresse IP ou URL",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_host_webui": {
+  "opts": null,
+  "en": "Device UI",
+  "fr": "Interface utilisateur de l’appareil",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printhost_apikey": {
+  "opts": null,
+  "en": "API Key / Password",
+  "fr": "Clé API / Mot de passe",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printhost_port": {
+  "opts": null,
+  "en": "Printer",
+  "fr": "Imprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printhost_cafile": {
+  "opts": null,
+  "en": "HTTPS CA File",
+  "fr": "Fichier HTTPS CA",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printhost_user": {
+  "opts": null,
+  "en": "User",
+  "fr": "Utilisateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printhost_password": {
+  "opts": null,
+  "en": "Password",
+  "fr": "Mot de passe",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printhost_ssl_ignore_revoke": {
+  "opts": null,
+  "en": "Ignore HTTPS certificate revocation checks",
+  "fr": "Ignorer les contrôles de révocation des certificats HTTPS",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printhost_authorization_type": {
+  "opts": {
+   "key": "Clé API",
+   "user": "Résumé HTTP"
+  },
+  "en": "Authorization Type",
+  "fr": "Type d'Autorisation",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "preset_name": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "reduce_crossing_wall": {
+  "opts": null,
+  "en": "Avoid crossing walls",
+  "fr": "Évitez de traverser les parois",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "max_travel_detour_distance": {
+  "opts": null,
+  "en": "Avoid crossing walls - Max detour length",
+  "fr": "Évitez de traverser les parois - Longueur maximale du détour",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "supertack_plate_temp": {
+  "opts": null,
+  "en": "Other layers",
+  "fr": "Autres couches",
+  "fullFr": "Température du plateau",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cool_plate_temp": {
+  "opts": null,
+  "en": "Other layers",
+  "fr": "Autres couches",
+  "fullFr": "Température du plateau",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "textured_cool_plate_temp": {
+  "opts": null,
+  "en": "Other layers",
+  "fr": "Autres couches",
+  "fullFr": "Température du plateau",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "eng_plate_temp": {
+  "opts": null,
+  "en": "Other layers",
+  "fr": "Autres couches",
+  "fullFr": "Température du plateau",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "hot_plate_temp": {
+  "opts": null,
+  "en": "Other layers",
+  "fr": "Autres couches",
+  "fullFr": "Température du plateau",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "textured_plate_temp": {
+  "opts": null,
+  "en": "Other layers",
+  "fr": "Autres couches",
+  "fullFr": "Température du plateau",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "supertack_plate_temp_initial_layer": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": "Température du plateau lors de la couche initiale",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cool_plate_temp_initial_layer": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": "Température du plateau lors de la couche initiale",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "textured_cool_plate_temp_initial_layer": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": "Température du plateau lors de la couche initiale",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "eng_plate_temp_initial_layer": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": "Température du plateau lors de la couche initiale",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "hot_plate_temp_initial_layer": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": "Température du plateau lors de la couche initiale",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "textured_plate_temp_initial_layer": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": "Température du plateau lors de la couche initiale",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "curr_bed_type": {
+  "opts": null,
+  "en": "Bed type",
+  "fr": "Type de plaque",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_bed_type": {
+  "opts": null,
+  "en": "Default bed type",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "first_layer_print_sequence": {
+  "opts": null,
+  "en": "First layer print sequence",
+  "fr": "Séquence d’impression de la première couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "other_layers_print_sequence": {
+  "opts": null,
+  "en": "Other layers print sequence",
+  "fr": "Séquence d’impression des autres couches",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "other_layers_print_sequence_nums": {
+  "opts": null,
+  "en": "The number of other layers print sequence",
+  "fr": "Le nombre d’autres couches de la séquence d’impression",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "first_layer_sequence_choice": {
+  "opts": {
+   "Auto": "Auto",
+   "Customize": "Personnaliser"
+  },
+  "en": "First layer filament sequence",
+  "fr": "Séquence d’impression de la première couche",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "other_layers_sequence_choice": {
+  "opts": {
+   "Auto": "Auto",
+   "Customize": "Personnaliser"
+  },
+  "en": "Other layers filament sequence",
+  "fr": "Séquence de filament des autres couches",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "before_layer_change_gcode": {
+  "opts": null,
+  "en": "Before layer change G-code",
+  "fr": "G-Code avant changement de couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bottom_shell_layers": {
+  "opts": null,
+  "en": "Bottom shell layers",
+  "fr": "Couches inférieures de la coque",
+  "fullFr": "Couches inférieures de la coque",
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "couches"
+ },
+ "bottom_shell_thickness": {
+  "opts": null,
+  "en": "Bottom shell thickness",
+  "fr": "Épaisseur de la coque inférieure",
+  "fullFr": "Épaisseur de la coque inférieure",
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "gap_fill_target": {
+  "opts": {
+   "everywhere": "Partout",
+   "topbottom": "Surfaces supérieure et inférieure",
+   "nowhere": "Nulle part"
+  },
+  "en": "Apply gap fill",
+  "fr": "Remplissage des trous",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "enable_overhang_bridge_fan": {
+  "opts": null,
+  "en": "Force cooling for overhangs and bridges",
+  "fr": "Refroidissement forcé pour les surplombs et les ponts",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "overhang_fan_speed": {
+  "opts": null,
+  "en": "Overhangs and external bridges fan speed",
+  "fr": "Vitesse du ventilateur pour les ponts extérieurs et les surplombs",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "overhang_fan_threshold": {
+  "opts": null,
+  "en": "Overhang cooling activation threshold",
+  "fr": "Seuil d’activation du refroidissement en surplomb",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bridge_angle": {
+  "opts": null,
+  "en": "External bridge infill direction",
+  "fr": "Direction du remplissage du pont extérieur",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "internal_bridge_angle": {
+  "opts": null,
+  "en": "Internal bridge infill direction",
+  "fr": "Direction du remplissage du pont interne",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "bridge_density": {
+  "opts": null,
+  "en": "External bridge density",
+  "fr": "Densité du pont externe",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "internal_bridge_density": {
+  "opts": null,
+  "en": "Internal bridge density",
+  "fr": "Densité du pont interne",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "bridge_flow": {
+  "opts": null,
+  "en": "Bridge flow ratio",
+  "fr": "Débit des ponts",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "internal_bridge_flow": {
+  "opts": null,
+  "en": "Internal bridge flow ratio",
+  "fr": "Ratio de débit du pont interne",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "top_solid_infill_flow_ratio": {
+  "opts": null,
+  "en": "Top surface flow ratio",
+  "fr": "Ratio du débit des surfaces supérieures",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "bottom_solid_infill_flow_ratio": {
+  "opts": null,
+  "en": "Bottom surface flow ratio",
+  "fr": "Ratio du débit des surfaces inférieures",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "precise_outer_wall": {
+  "opts": null,
+  "en": "Precise wall",
+  "fr": "Parois précises",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "only_one_wall_top": {
+  "opts": null,
+  "en": "Only one wall on top surfaces",
+  "fr": "Une seule paroi sur les surfaces supérieures",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "min_width_top_surface": {
+  "opts": null,
+  "en": "One wall threshold",
+  "fr": "Seuil de paroi unique",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "only_one_wall_first_layer": {
+  "opts": null,
+  "en": "Only one wall on first layer",
+  "fr": "Une seule paroi sur la première couche",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "extra_perimeters_on_overhangs": {
+  "opts": null,
+  "en": "Extra perimeters on overhangs",
+  "fr": "Parois supplémentaires sur les surplombs",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "overhang_reverse": {
+  "opts": null,
+  "en": "Reverse on even",
+  "fr": "Inverser lors du passage pair",
+  "fullFr": "Inversion du surplomb",
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "overhang_reverse_internal_only": {
+  "opts": null,
+  "en": "Reverse only internal perimeters",
+  "fr": "Inverser uniquement les périmètres internes",
+  "fullFr": "Inverser uniquement les périmètres internes",
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "counterbore_hole_bridging": {
+  "opts": null,
+  "en": "Bridge counterbore holes",
+  "fr": "Trous d'alésage pour le pont",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "overhang_reverse_threshold": {
+  "opts": null,
+  "en": "Reverse threshold",
+  "fr": "Seuil d’inversion",
+  "fullFr": "Seuil d’inversion des surplombs",
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "enable_overhang_speed": {
+  "opts": null,
+  "en": "Slow down for overhang",
+  "fr": "Ralentir pour le surplomb",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "slowdown_for_curled_perimeters": {
+  "opts": null,
+  "en": "Slow down for curled perimeters",
+  "fr": "Ralentir lors des périmètres courbés",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "overhang_1_4_speed": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "mm/s ou %"
+ },
+ "overhang_2_4_speed": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "mm/s ou %"
+ },
+ "overhang_3_4_speed": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "mm/s ou %"
+ },
+ "overhang_4_4_speed": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "mm/s ou %"
+ },
+ "bridge_speed": {
+  "opts": null,
+  "en": "External",
+  "fr": "Externe",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "internal_bridge_speed": {
+  "opts": null,
+  "en": "Internal",
+  "fr": "Interne",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "mm/s ou %"
+ },
+ "brim_width": {
+  "opts": null,
+  "en": "Brim width",
+  "fr": "Largeur de la bordure",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "brim_type": {
+  "opts": null,
+  "en": "Brim type",
+  "fr": "Type de bordure",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "brim_object_gap": {
+  "opts": null,
+  "en": "Brim-object gap",
+  "fr": "Écart bord-objet",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "brim_ears": {
+  "opts": null,
+  "en": "Brim ears",
+  "fr": "Bordures à oreilles",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "brim_ears_max_angle": {
+  "opts": null,
+  "en": "Brim ear max angle",
+  "fr": "Angle maximum de la bordure à oreilles",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "brim_ears_detection_length": {
+  "opts": null,
+  "en": "Brim ear detection radius",
+  "fr": "Rayon de détection de la bordure à oreilles",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "compatible_printers": {
+  "opts": null,
+  "en": "Select printers",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "upward_compatible_machine": {
+  "opts": null,
+  "en": "upward compatible machine",
+  "fr": "machine à compatibilité ascendante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "compatible_printers_condition": {
+  "opts": null,
+  "en": "Condition",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "compatible_prints": {
+  "opts": null,
+  "en": "Select profiles",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "compatible_prints_condition": {
+  "opts": null,
+  "en": "Condition",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "compatible_machine_expression_group": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "compatible_process_expression_group": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "different_settings_to_system": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_compatible_printers": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_sequence": {
+  "opts": {
+   "by layer": "Par couche",
+   "by object": "Par objet"
+  },
+  "en": "Print sequence",
+  "fr": "Séquence d'impression",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_order": {
+  "opts": {
+   "default": "Défaut",
+   "as_obj_list": "En tant que liste d’objets"
+  },
+  "en": "Intra-layer order",
+  "fr": "Ordre intra-couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "slow_down_for_layer_cooling": {
+  "opts": null,
+  "en": "Slow printing down for better layer cooling",
+  "fr": "Impression lente pour un meilleur refroidissement des couches",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_acceleration": {
+  "opts": null,
+  "en": "Normal printing",
+  "fr": "Impression normale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_filament_profile": {
+  "opts": null,
+  "en": "Default filament profile",
+  "fr": "Profil de filament par défaut",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_print_profile": {
+  "opts": null,
+  "en": "Default process profile",
+  "fr": "Profil de traitement par défaut",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "activate_air_filtration": {
+  "opts": null,
+  "en": "Activate air filtration",
+  "fr": "Activer la filtration de l’air",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "during_print_exhaust_fan_speed": {
+  "opts": null,
+  "en": "Fan speed",
+  "fr": "Vitesse du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "complete_print_exhaust_fan_speed": {
+  "opts": null,
+  "en": "Fan speed",
+  "fr": "Vitesse du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "close_fan_the_first_x_layers": {
+  "opts": null,
+  "en": "No cooling for the first",
+  "fr": "Pas de refroidissement pour",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "couches"
+ },
+ "bridge_no_support": {
+  "opts": null,
+  "en": "Don't support bridges",
+  "fr": "Ne pas supporter les ponts",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "thick_bridges": {
+  "opts": null,
+  "en": "Thick external bridges",
+  "fr": "Ponts extérieurs épais",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "thick_internal_bridges": {
+  "opts": null,
+  "en": "Thick internal bridges",
+  "fr": "Ponts internes épais",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "enable_extra_bridge_layer": {
+  "opts": {
+   "disabled": "Désactivé",
+   "external_bridge_only": "Pont externe uniquement",
+   "internal_bridge_only": "Pont interne uniquement",
+   "apply_to_all": "Appliquer à tous"
+  },
+  "en": "Extra bridge layers (beta)",
+  "fr": "Couches de pont supplémentaires (beta)",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "dont_filter_internal_bridges": {
+  "opts": {
+   "disabled": "Filtrer",
+   "limited": "Filtrage limité",
+   "nofilter": "Pas de filtrage"
+  },
+  "en": "Filter out small internal bridges",
+  "fr": "Filtrer les petits ponts internes",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "max_bridge_length": {
+  "opts": null,
+  "en": "Max bridge length",
+  "fr": "Longueur max des ponts",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "machine_end_gcode": {
+  "opts": null,
+  "en": "End G-code",
+  "fr": "G-code de fin",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printing_by_object_gcode": {
+  "opts": null,
+  "en": "Between Object G-code",
+  "fr": "G-code entre objet",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_end_gcode": {
+  "opts": null,
+  "en": "End G-code",
+  "fr": "G-code de fin",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "ensure_vertical_shell_thickness": {
+  "opts": {
+   "none": "Aucun",
+   "ensure_critical_only": "Critique seulement",
+   "ensure_moderate": "Modéré",
+   "ensure_all": "Tous"
+  },
+  "en": "Ensure vertical shell thickness",
+  "fr": "Assurer l’épaisseur de la coque verticale",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "top_surface_pattern": {
+  "opts": {
+   "monotonic": "Monotone",
+   "monotonicline": "Ligne monotone",
+   "rectilinear": "Rectiligne",
+   "alignedrectilinear": "Rectiligne Aligné",
+   "concentric": "Concentrique",
+   "hilbertcurve": "Courbe de Hilbert",
+   "archimedeanchords": "Spirale d'Archimède",
+   "octagramspiral": "Spirale Octagramme"
+  },
+  "en": "Top surface pattern",
+  "fr": "Motif de surface supérieure",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "bottom_surface_pattern": {
+  "opts": null,
+  "en": "Bottom surface pattern",
+  "fr": "Motif de surface inférieure",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "internal_solid_infill_pattern": {
+  "opts": null,
+  "en": "Internal solid infill pattern",
+  "fr": "Motif de remplissage plein interne",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "outer_wall_line_width": {
+  "opts": null,
+  "en": "Outer wall",
+  "fr": "Paroi extérieure",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "outer_wall_speed": {
+  "opts": null,
+  "en": "Outer wall",
+  "fr": "Paroi extérieure",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "small_perimeter_speed": {
+  "opts": null,
+  "en": "Small perimeters",
+  "fr": "Petits périmètres",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "mm/s ou %"
+ },
+ "small_perimeter_threshold": {
+  "opts": null,
+  "en": "Small perimeters threshold",
+  "fr": "Seuil des petits périmètres",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "wall_sequence": {
+  "opts": {
+   "inner wall/outer wall": "Intérieur/Extérieur",
+   "outer wall/inner wall": "Extérieur/intérieur",
+   "inner-outer-inner wall": "Intérieur/Extérieur/Intérieur"
+  },
+  "en": "Walls printing order",
+  "fr": "Ordre d’impression des parois",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "is_infill_first": {
+  "opts": null,
+  "en": "Print infill first",
+  "fr": "Imprimer d’abord le remplissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "wall_direction": {
+  "opts": {
+   "auto": "Auto",
+   "ccw": "Sens inverse des aiguilles d’une montre",
+   "cw": "Dans le sens des aiguilles d’une montre"
+  },
+  "en": "Wall loop direction",
+  "fr": "Direction de la paroi",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "extruder": {
+  "opts": null,
+  "en": "Extruder",
+  "fr": "Extrudeur",
+  "fullFr": null,
+  "cat": "Extruders",
+  "catFr": "Extrudeurs",
+  "unit": null
+ },
+ "extruder_clearance_height_to_rod": {
+  "opts": null,
+  "en": "Height to rod",
+  "fr": "Hauteur jusqu’à la tige",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruder_clearance_height_to_lid": {
+  "opts": null,
+  "en": "Height to lid",
+  "fr": "Hauteur au couvercle",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruder_clearance_radius": {
+  "opts": null,
+  "en": "Radius",
+  "fr": "Rayon",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_height": {
+  "opts": null,
+  "en": "Nozzle height",
+  "fr": "Hauteur de la buse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bed_mesh_min": {
+  "opts": null,
+  "en": "Bed mesh min",
+  "fr": "Maillage du plateau min",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bed_mesh_max": {
+  "opts": null,
+  "en": "Bed mesh max",
+  "fr": "Maillage du plateau max",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bed_mesh_probe_distance": {
+  "opts": null,
+  "en": "Probe point distance",
+  "fr": "Distance entre les points de mesure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "adaptive_bed_mesh_margin": {
+  "opts": null,
+  "en": "Mesh margin",
+  "fr": "Marge de la maille",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruder_colour": {
+  "opts": null,
+  "en": "Extruder Color",
+  "fr": "Couleur de l'extrudeur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruder_offset": {
+  "opts": null,
+  "en": "Extruder offset",
+  "fr": "Décalage de l'extrudeur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_flow_ratio": {
+  "opts": null,
+  "en": "Flow ratio",
+  "fr": "Rapport de débit",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_flow_ratio": {
+  "opts": null,
+  "en": "Flow ratio",
+  "fr": "Rapport de débit",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "enable_pressure_advance": {
+  "opts": null,
+  "en": "Enable pressure advance",
+  "fr": "Activer la Pressure Advance",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "pressure_advance": {
+  "opts": null,
+  "en": "Pressure advance",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "adaptive_pressure_advance": {
+  "opts": null,
+  "en": "Enable adaptive pressure advance (beta)",
+  "fr": "Activer l’avance de pression adaptative (beta)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "adaptive_pressure_advance_model": {
+  "opts": null,
+  "en": "Adaptive pressure advance measurements (beta)",
+  "fr": "Mesures adaptatives de l’avance de pression (beta)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "adaptive_pressure_advance_overhangs": {
+  "opts": null,
+  "en": "Enable adaptive pressure advance for overhangs (beta)",
+  "fr": "Activation de l’avance de pression adaptative pour les surplombs (beta)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "adaptive_pressure_advance_bridges": {
+  "opts": null,
+  "en": "Pressure advance for bridges",
+  "fr": "Avance de pression pour les ponts",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "line_width": {
+  "opts": null,
+  "en": "Default",
+  "fr": "Défaut",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "reduce_fan_stop_start_freq": {
+  "opts": null,
+  "en": "Keep fan always on",
+  "fr": "Garder le ventilateur toujours actif",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "dont_slow_down_outer_wall": {
+  "opts": null,
+  "en": "Don't slow down outer walls",
+  "fr": "Ne pas ralentir sur les parois extérieures",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fan_cooling_layer_time": {
+  "opts": null,
+  "en": "Layer time",
+  "fr": "Temps de couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_filament_colour": {
+  "opts": null,
+  "en": "Default color",
+  "fr": "Couleur par défaut",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_colour": {
+  "opts": null,
+  "en": "Color",
+  "fr": "Couleur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_notes": {
+  "opts": null,
+  "en": "Filament notes",
+  "fr": "Notes du filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "required_nozzle_HRC": {
+  "opts": null,
+  "en": "Required nozzle HRC",
+  "fr": "Buse HRC requise",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_max_volumetric_speed": {
+  "opts": null,
+  "en": "Max volumetric speed",
+  "fr": "Vitesse volumétrique maximale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "machine_load_filament_time": {
+  "opts": null,
+  "en": "Filament load time",
+  "fr": "Temps de chargement du filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "machine_unload_filament_time": {
+  "opts": null,
+  "en": "Filament unload time",
+  "fr": "Temps de déchargement du filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "machine_tool_change_time": {
+  "opts": null,
+  "en": "Tool change time",
+  "fr": "Délais nécessaire au changement d’outil",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_diameter": {
+  "opts": null,
+  "en": "Diameter",
+  "fr": "Diamètre",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "pellet_flow_coefficient": {
+  "opts": null,
+  "en": "Pellet flow coefficient",
+  "fr": "Coefficient d’écoulement des pellets",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_shrink": {
+  "opts": null,
+  "en": "Shrinkage (XY)",
+  "fr": "Rétrécissement (XY)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_shrinkage_compensation_z": {
+  "opts": null,
+  "en": "Shrinkage (Z)",
+  "fr": "Rétrécissement (Z)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_loading_speed": {
+  "opts": null,
+  "en": "Loading speed",
+  "fr": "Vitesse de chargement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_loading_speed_start": {
+  "opts": null,
+  "en": "Loading speed at the start",
+  "fr": "Vitesse de chargement au démarrage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_unloading_speed": {
+  "opts": null,
+  "en": "Unloading speed",
+  "fr": "Vitesse de déchargement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_unloading_speed_start": {
+  "opts": null,
+  "en": "Unloading speed at the start",
+  "fr": "Vitesse de déchargement au démarrage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_toolchange_delay": {
+  "opts": null,
+  "en": "Delay after unloading",
+  "fr": "Délai après déchargement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_cooling_moves": {
+  "opts": null,
+  "en": "Number of cooling moves",
+  "fr": "Nombre de mouvements de refroidissement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_stamping_loading_speed": {
+  "opts": null,
+  "en": "Stamping loading speed",
+  "fr": "Vitesse de chargement du marquage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_stamping_distance": {
+  "opts": null,
+  "en": "Stamping distance measured from the center of the cooling tube",
+  "fr": "Distance de marquage mesurée à partir du centre du tube de refroidissement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_cooling_initial_speed": {
+  "opts": null,
+  "en": "Speed of the first cooling move",
+  "fr": "Vitesse du premier mouvement de refroidissement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_minimal_purge_on_wipe_tower": {
+  "opts": null,
+  "en": "Minimal purge on wipe tower",
+  "fr": "Purge minimale sur la tour d’essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_cooling_final_speed": {
+  "opts": null,
+  "en": "Speed of the last cooling move",
+  "fr": "Vitesse du dernier mouvement de refroidissement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_ramming_parameters": {
+  "opts": null,
+  "en": "Ramming parameters",
+  "fr": "Paramètres de pilonnage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_multitool_ramming": {
+  "opts": null,
+  "en": "Enable ramming for multi-tool setups",
+  "fr": "Activer le pilonnage pour les configurations multi-outils",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_multitool_ramming_volume": {
+  "opts": null,
+  "en": "Multi-tool ramming volume",
+  "fr": "Volume du pilonnage multi-outils",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_multitool_ramming_flow": {
+  "opts": null,
+  "en": "Multi-tool ramming flow",
+  "fr": "Débit du pilonnage multi-outils",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_density": {
+  "opts": null,
+  "en": "Density",
+  "fr": "Densité",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_type": {
+  "opts": null,
+  "en": "Type",
+  "fr": "Type",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_soluble": {
+  "opts": null,
+  "en": "Soluble material",
+  "fr": "Matériau soluble",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_is_support": {
+  "opts": null,
+  "en": "Support material",
+  "fr": "Supports",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "temperature_vitrification": {
+  "opts": null,
+  "en": "Softening temperature",
+  "fr": "Température de vitrification",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_cost": {
+  "opts": null,
+  "en": "Price",
+  "fr": "Tarif",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "argent/kg"
+ },
+ "filament_settings_id": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_ids": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_vendor": {
+  "opts": null,
+  "en": "Vendor",
+  "fr": "Fabriquant",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "infill_direction": {
+  "opts": null,
+  "en": "Sparse infill direction",
+  "fr": "Direction du remplissage",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "solid_infill_direction": {
+  "opts": null,
+  "en": "Solid infill direction",
+  "fr": "Direction du remplissage",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "sparse_infill_density": {
+  "opts": null,
+  "en": "Sparse infill density",
+  "fr": "Densité de remplissage",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "align_infill_direction_to_model": {
+  "opts": null,
+  "en": "Align infill direction to model",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "extra_solid_infills": {
+  "opts": null,
+  "en": "Insert solid layers",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "fill_multiline": {
+  "opts": null,
+  "en": "Fill Multiline",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "sparse_infill_pattern": {
+  "opts": {
+   "rectilinear": "Rectiligne",
+   "alignedrectilinear": "Rectiligne Aligné",
+   "zigzag": "Zig Zag",
+   "crosszag": "Cross Zag",
+   "lockedzag": "Locked Zag",
+   "line": "Ligne",
+   "grid": "Grille",
+   "triangles": "Triangles",
+   "tri-hexagon": "Tri-hexagone",
+   "cubic": "Cubique",
+   "adaptivecubic": "Cubique adaptatif",
+   "quartercubic": "Quartier Cubique",
+   "supportcubic": "Support Cubique",
+   "lightning": "Lightning",
+   "honeycomb": "Nid d'abeille",
+   "3dhoneycomb": "Nid d'abeille 3D",
+   "lateral-honeycomb": "Lateral Honeycomb",
+   "lateral-lattice": "Treillis 2D",
+   "crosshatch": "Quadrillage",
+   "tpmsd": "TPMS-D",
+   "tpmsfk": "TPMS-FK",
+   "gyroid": "Gyroïde",
+   "concentric": "Concentrique",
+   "hilbertcurve": "Courbe de Hilbert",
+   "archimedeanchords": "Spirale d'Archimède",
+   "octagramspiral": "Spirale Octagramme"
+  },
+  "en": "Sparse infill pattern",
+  "fr": "Motif de remplissage",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "lateral_lattice_angle_1": {
+  "opts": null,
+  "en": "Lateral lattice angle 1",
+  "fr": "Angle de treillis 1",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "lateral_lattice_angle_2": {
+  "opts": null,
+  "en": "Lateral lattice angle 2",
+  "fr": "Angle de treillis 2",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "infill_overhang_angle": {
+  "opts": null,
+  "en": "Infill overhang angle",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "infill_anchor": {
+  "opts": {
+   "0": "0 (aucune ancre ouverte)",
+   "1": "1 mm",
+   "2": "2 mm",
+   "5": "5 mm",
+   "10": "10 mm",
+   "1000": "1000 (illimité)"
+  },
+  "en": "Sparse infill anchor length",
+  "fr": "Longueur de l’ancrage de remplissage interne",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "mm ou %"
+ },
+ "infill_anchor_max": {
+  "opts": null,
+  "en": "Maximum length of the infill anchor",
+  "fr": "Longueur maximale de l’ancrage de remplissage",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "outer_wall_acceleration": {
+  "opts": null,
+  "en": "Outer wall",
+  "fr": "Paroi extérieure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "inner_wall_acceleration": {
+  "opts": null,
+  "en": "Inner wall",
+  "fr": "Paroi intérieure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "travel_acceleration": {
+  "opts": null,
+  "en": "Travel",
+  "fr": "Déplacement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "top_surface_acceleration": {
+  "opts": null,
+  "en": "Top surface",
+  "fr": "Surface supérieure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bridge_acceleration": {
+  "opts": null,
+  "en": "Bridge",
+  "fr": "Pont",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "mm/s² ou %"
+ },
+ "sparse_infill_acceleration": {
+  "opts": null,
+  "en": "Sparse infill",
+  "fr": "Remplissage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "mm/s² ou %"
+ },
+ "internal_solid_infill_acceleration": {
+  "opts": null,
+  "en": "Internal solid infill",
+  "fr": "Remplissage plein interne",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "mm/s² ou %"
+ },
+ "initial_layer_acceleration": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "accel_to_decel_enable": {
+  "opts": null,
+  "en": "Enable accel_to_decel",
+  "fr": "Activer l’accélération à la décélération",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "accel_to_decel_factor": {
+  "opts": null,
+  "en": "accel_to_decel",
+  "fr": "ajuster l’accélération à la décélération",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_jerk": {
+  "opts": null,
+  "en": "Default",
+  "fr": "Défaut",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_junction_deviation": {
+  "opts": null,
+  "en": "Junction Deviation",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "outer_wall_jerk": {
+  "opts": null,
+  "en": "Outer wall",
+  "fr": "Paroi extérieure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "inner_wall_jerk": {
+  "opts": null,
+  "en": "Inner wall",
+  "fr": "Paroi intérieure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "top_surface_jerk": {
+  "opts": null,
+  "en": "Top surface",
+  "fr": "Surface supérieure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "infill_jerk": {
+  "opts": null,
+  "en": "Infill",
+  "fr": "Remplissage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_layer_jerk": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "travel_jerk": {
+  "opts": null,
+  "en": "Travel",
+  "fr": "Déplacement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_layer_line_width": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "initial_layer_print_height": {
+  "opts": null,
+  "en": "Initial layer height",
+  "fr": "Hauteur de couche initiale",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "adaptive_layer_height": {
+  "opts": null,
+  "en": "Adaptive layer height",
+  "fr": "Hauteur de couche adaptative",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "initial_layer_speed": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_layer_infill_speed": {
+  "opts": null,
+  "en": "Initial layer infill",
+  "fr": "Remplissage de la couche initiale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_layer_travel_speed": {
+  "opts": null,
+  "en": "Initial layer travel speed",
+  "fr": "Déplacements",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "mm/s ou %"
+ },
+ "slow_down_layers": {
+  "opts": null,
+  "en": "Number of slow layers",
+  "fr": "Nombre de couches lentes",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": "couches"
+ },
+ "nozzle_temperature_initial_layer": {
+  "opts": null,
+  "en": "Initial layer",
+  "fr": "Couche initiale",
+  "fullFr": "Température de la buse de couche initiale",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "full_fan_speed_layer": {
+  "opts": null,
+  "en": "Full fan speed at layer",
+  "fr": "Ventilateur à pleine vitesse à la couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "couche"
+ },
+ "support_material_interface_fan_speed": {
+  "opts": null,
+  "en": "Support interface fan speed",
+  "fr": "Vitesse du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "internal_bridge_fan_speed": {
+  "opts": null,
+  "en": "Internal bridges fan speed",
+  "fr": "Vitesse du ventilateur des ponts internes",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "ironing_fan_speed": {
+  "opts": null,
+  "en": "Ironing fan speed",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fuzzy_skin": {
+  "opts": {
+   "none": "Aucun",
+   "external": "Contour",
+   "all": "Contour et trou",
+   "allwalls": "Toutes les parois"
+  },
+  "en": "Fuzzy Skin",
+  "fr": "Surface Irrégulière",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_thickness": {
+  "opts": null,
+  "en": "Fuzzy skin thickness",
+  "fr": "Épaisseur de la surface Irrégulière",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_point_distance": {
+  "opts": null,
+  "en": "Fuzzy skin point distance",
+  "fr": "Distance de point de la surface irrégulière",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_first_layer": {
+  "opts": null,
+  "en": "Apply fuzzy skin to first layer",
+  "fr": "Appliquer la surface irrégulière sur la première couche",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_mode": {
+  "opts": {
+   "displacement": "Displacement",
+   "extrusion": "Extrusion",
+   "combined": "Combiné"
+  },
+  "en": "Fuzzy skin generator mode",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_noise_type": {
+  "opts": {
+   "classic": "Classique",
+   "perlin": "Perlin",
+   "billow": "Billow",
+   "ridgedmulti": "Multifractal strié",
+   "voronoi": "Voronoi"
+  },
+  "en": "Fuzzy skin noise type",
+  "fr": "Type de bruit de surface irrégulière",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_scale": {
+  "opts": null,
+  "en": "Fuzzy skin feature size",
+  "fr": "Taille des caractéristiques de la surface irrégulière",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_octaves": {
+  "opts": null,
+  "en": "Fuzzy Skin Noise Octaves",
+  "fr": "Octaves de bruits de surface irrégulière",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "fuzzy_skin_persistence": {
+  "opts": null,
+  "en": "Fuzzy skin noise persistence",
+  "fr": "Persistance du bruit de la surface irrégulière",
+  "fullFr": null,
+  "cat": "Others",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "filter_out_gap_fill": {
+  "opts": null,
+  "en": "Filter out tiny gaps",
+  "fr": "Filtrer les petits espaces",
+  "fullFr": null,
+  "cat": "Layers and Perimeters",
+  "catFr": "Couches et Périmètres",
+  "unit": null
+ },
+ "gap_infill_speed": {
+  "opts": null,
+  "en": "Gap infill",
+  "fr": "Remplissage d'espace",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "precise_z_height": {
+  "opts": null,
+  "en": "Precise Z height",
+  "fr": "Hauteur précise du Z",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "enable_arc_fitting": {
+  "opts": null,
+  "en": "Arc fitting",
+  "fr": "Tracer des arcs",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "gcode_add_line_number": {
+  "opts": null,
+  "en": "Add line number",
+  "fr": "Ajouter un numéro de ligne",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "scan_first_layer": {
+  "opts": null,
+  "en": "Scan first layer",
+  "fr": "Analyser la première couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "spaghetti_detector": {
+  "opts": null,
+  "en": "Enable spaghetti detector",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_type": {
+  "opts": {
+   "undefine": "Non défini",
+   "hardened_steel": "Acier trempé",
+   "stainless_steel": "Acier inoxydable",
+   "brass": "Laiton"
+  },
+  "en": "Nozzle type",
+  "fr": "Type de buse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_hrc": {
+  "opts": null,
+  "en": "Nozzle HRC",
+  "fr": "Dureté HRC buse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "HRC"
+ },
+ "printer_structure": {
+  "opts": {
+   "undefine": "Non défini",
+   "corexy": "CoreXY",
+   "i3": "I3",
+   "hbot": "Hbot",
+   "delta": "Delta"
+  },
+  "en": "Printer structure",
+  "fr": "Structure de l’imprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "best_object_pos": {
+  "opts": null,
+  "en": "Best object position",
+  "fr": "Meilleure position d’organisation automatique",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "auxiliary_fan": {
+  "opts": null,
+  "en": "Auxiliary part cooling fan",
+  "fr": "Ventilateur de refroidissement auxiliaire",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fan_speedup_time": {
+  "opts": null,
+  "en": "Fan speed-up time",
+  "fr": "Durée d’accélération du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fan_speedup_overhangs": {
+  "opts": null,
+  "en": "Only overhangs",
+  "fr": "Sur les surplombs uniquement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fan_kickstart": {
+  "opts": null,
+  "en": "Fan kick-start time",
+  "fr": "Durée de démarrage du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "time_cost": {
+  "opts": null,
+  "en": "Time cost",
+  "fr": "Coût horaire",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "€/heure"
+ },
+ "support_chamber_temp_control": {
+  "opts": null,
+  "en": "Support control chamber temperature",
+  "fr": "Contrôle de température du caisson",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "support_air_filtration": {
+  "opts": null,
+  "en": "Support air filtration",
+  "fr": "Filtration de l’air",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "gcode_flavor": {
+  "opts": null,
+  "en": "G-code flavor",
+  "fr": "Version du G-code",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "pellet_modded_printer": {
+  "opts": null,
+  "en": "Pellet Modded Printer",
+  "fr": "Imprimante à pellets",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "support_multi_bed_types": {
+  "opts": null,
+  "en": "Support multi bed types",
+  "fr": "Prise en charge de plusieurs types de plateaux",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "gcode_label_objects": {
+  "opts": null,
+  "en": "Label objects",
+  "fr": "Label Objects",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "exclude_object": {
+  "opts": null,
+  "en": "Exclude objects",
+  "fr": "Exclure des objets",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "gcode_comments": {
+  "opts": null,
+  "en": "Verbose G-code",
+  "fr": "G-code commenté",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "infill_combination": {
+  "opts": null,
+  "en": "Infill combination",
+  "fr": "Combinaison de remplissage",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "infill_shift_step": {
+  "opts": null,
+  "en": "Infill shift step",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "mm"
+ },
+ "sparse_infill_rotate_template": {
+  "opts": null,
+  "en": "Sparse infill rotation template",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "°"
+ },
+ "solid_infill_rotate_template": {
+  "opts": null,
+  "en": "Solid infill rotation template",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "skeleton_infill_density": {
+  "opts": null,
+  "en": "Skeleton infill density",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "skin_infill_density": {
+  "opts": null,
+  "en": "Skin infill density",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "skin_infill_depth": {
+  "opts": null,
+  "en": "Skin infill depth",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "mm"
+ },
+ "infill_lock_depth": {
+  "opts": null,
+  "en": "Infill lock depth",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "mm"
+ },
+ "skin_infill_line_width": {
+  "opts": null,
+  "en": "Skin line width",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "mm"
+ },
+ "skeleton_infill_line_width": {
+  "opts": null,
+  "en": "Skeleton line width",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "mm"
+ },
+ "symmetric_infill_y_axis": {
+  "opts": null,
+  "en": "Symmetric infill Y axis",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "infill_combination_max_layer_height": {
+  "opts": null,
+  "en": "Infill combination - Max layer height",
+  "fr": "Combinaison de remplissage - Hauteur maximale de la couche",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "mm ou %"
+ },
+ "sparse_infill_filament": {
+  "opts": null,
+  "en": "Infill",
+  "fr": "Remplissage",
+  "fullFr": null,
+  "cat": "Extruders",
+  "catFr": "Extrudeurs",
+  "unit": null
+ },
+ "sparse_infill_line_width": {
+  "opts": null,
+  "en": "Sparse infill",
+  "fr": "Remplissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "infill_wall_overlap": {
+  "opts": null,
+  "en": "Infill/Wall overlap",
+  "fr": "Chevauchement de remplissage/paroi",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "top_bottom_infill_wall_overlap": {
+  "opts": null,
+  "en": "Top/Bottom solid infill/wall overlap",
+  "fr": "Chevauchement du remplissage ou de la paroi supérieur(e)/inférieur(e)",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "sparse_infill_speed": {
+  "opts": null,
+  "en": "Sparse infill",
+  "fr": "Remplissage",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "inherits": {
+  "opts": null,
+  "en": "Inherits profile",
+  "fr": "Hérite du profil",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "inherits_group": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "interface_shells": {
+  "opts": null,
+  "en": "Interface shells",
+  "fr": "Coque des interfaces",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "mmu_segmented_region_max_width": {
+  "opts": null,
+  "en": "Maximum width of a segmented region",
+  "fr": "Largeur maximale d’une région segmentée",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "mmu_segmented_region_interlocking_depth": {
+  "opts": null,
+  "en": "Interlocking depth of a segmented region",
+  "fr": "Profondeur d’emboîtement d’une région segmentée",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "interlocking_beam": {
+  "opts": null,
+  "en": "Use beam interlocking",
+  "fr": "Utiliser l’emboîtement des poutres",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "interlocking_beam_width": {
+  "opts": null,
+  "en": "Interlocking beam width",
+  "fr": "Largeur du faisceau d’emboîtement",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "interlocking_orientation": {
+  "opts": null,
+  "en": "Interlocking direction",
+  "fr": "Sens d’emboîtement",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "interlocking_beam_layer_count": {
+  "opts": null,
+  "en": "Interlocking beam layers",
+  "fr": "Couches de poutres emboîtées",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "interlocking_depth": {
+  "opts": null,
+  "en": "Interlocking depth",
+  "fr": "Profondeur d’emboîtement",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "interlocking_boundary_avoidance": {
+  "opts": null,
+  "en": "Interlocking boundary avoidance",
+  "fr": "Évitement des limites de l’imbrication",
+  "fullFr": null,
+  "cat": "Advanced",
+  "catFr": "Avancé",
+  "unit": null
+ },
+ "calib_flowrate_topinfill_special_order": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "ironing_type": {
+  "opts": {
+   "no ironing": "Pas de lissage",
+   "top": "Surfaces supérieures",
+   "topmost": "Surface la plus élevée",
+   "solid": "Toutes les couches pleines"
+  },
+  "en": "Ironing Type",
+  "fr": "Type de lissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "ironing_pattern": {
+  "opts": {
+   "rectilinear": "Rectiligne",
+   "concentric": "Concentrique"
+  },
+  "en": "Ironing Pattern",
+  "fr": "Modèle de lissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "ironing_flow": {
+  "opts": null,
+  "en": "Ironing flow",
+  "fr": "Débit de lissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "ironing_spacing": {
+  "opts": null,
+  "en": "Ironing line spacing",
+  "fr": "Espacement des lignes de lissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "ironing_inset": {
+  "opts": null,
+  "en": "Ironing inset",
+  "fr": "Encastrement du repassage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "ironing_speed": {
+  "opts": null,
+  "en": "Ironing speed",
+  "fr": "Vitesse de lissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "ironing_angle": {
+  "opts": null,
+  "en": "Ironing angle",
+  "fr": "Angle de lissage",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "layer_change_gcode": {
+  "opts": null,
+  "en": "Layer change G-code",
+  "fr": "G-code de changement de couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "time_lapse_gcode": {
+  "opts": null,
+  "en": "Timelapse G-code",
+  "fr": "G-code de Timelapse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "silent_mode": {
+  "opts": null,
+  "en": "Supports silent mode",
+  "fr": "Prend en charge le mode silencieux",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "emit_machine_limits_to_gcode": {
+  "opts": null,
+  "en": "Emit limits to G-code",
+  "fr": "Emission des limites vers le G-code",
+  "fullFr": null,
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_pause_gcode": {
+  "opts": null,
+  "en": "Pause G-code",
+  "fr": "G-code de mise en pause",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "template_custom_gcode": {
+  "opts": null,
+  "en": "Custom G-code",
+  "fr": "G-code personnalisé",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "small_area_infill_flow_compensation": {
+  "opts": null,
+  "en": "Small area flow compensation (beta)",
+  "fr": "Compensation du débit des petites zones (beta)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "small_area_infill_flow_compensation_model": {
+  "opts": null,
+  "en": "Flow Compensation Model",
+  "fr": "Modèle de compensation de débit",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "has_scarf_joint_seam": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "machine_max_speed_": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_max_acceleration_": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_max_jerk_": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_max_junction_deviation": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": "",
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_min_extruding_rate": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": "Vitesse minimale d'extrusion",
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_min_travel_rate": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": "Vitesse de déplacement minimale",
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_max_acceleration_extruding": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": "Accélération maximale pour l'extrusion",
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_max_acceleration_retracting": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": "Accélération maximale pour la rétraction",
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "machine_max_acceleration_travel": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": "Accélération maximale pour le déplacement",
+  "cat": "Machine limits",
+  "catFr": "Limites de la machine",
+  "unit": null
+ },
+ "resonance_avoidance": {
+  "opts": null,
+  "en": "Resonance avoidance",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "min_resonance_avoidance_speed": {
+  "opts": null,
+  "en": "Min",
+  "fr": "Minimum",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "max_resonance_avoidance_speed": {
+  "opts": null,
+  "en": "Max",
+  "fr": "Maximum",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fan_max_speed": {
+  "opts": null,
+  "en": "Fan speed",
+  "fr": "Vitesse du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "max_layer_height": {
+  "opts": null,
+  "en": "Max",
+  "fr": "Maximum",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "max_volumetric_extrusion_rate_slope": {
+  "opts": null,
+  "en": "Extrusion rate smoothing",
+  "fr": "Lissage du taux d’extrusion",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "max_volumetric_extrusion_rate_slope_segment_length": {
+  "opts": null,
+  "en": "Smoothing segment length",
+  "fr": "Longueur du segment de lissage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extrusion_rate_smoothing_external_perimeter_only": {
+  "opts": null,
+  "en": "Apply only on external features",
+  "fr": "Ne s’applique qu’aux parties extérieures",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fan_min_speed": {
+  "opts": null,
+  "en": "Fan speed",
+  "fr": "Vitesse du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "additional_cooling_fan_speed": {
+  "opts": null,
+  "en": "Fan speed",
+  "fr": "Vitesse du ventilateur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "min_layer_height": {
+  "opts": null,
+  "en": "Min",
+  "fr": "Minimum",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "slow_down_min_speed": {
+  "opts": null,
+  "en": "Min print speed",
+  "fr": "Vitesse d'impression minimale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_diameter": {
+  "opts": null,
+  "en": "Nozzle diameter",
+  "fr": "Diamètre de la buse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "notes": {
+  "opts": null,
+  "en": "Configuration notes",
+  "fr": "Notes de la configuration",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "host_type": {
+  "opts": {
+   "prusalink": "PrusaLink",
+   "prusaconnect": "PrusaConnect",
+   "octoprint": "Octo/Klipper",
+   "duet": "Duet",
+   "flashair": "FlashAir",
+   "astrobox": "AstroBox",
+   "repetier": "Repetier",
+   "mks": "MKS",
+   "esp3d": "ESP3D",
+   "crealityprint": "CrealityPrint",
+   "obico": "Obico",
+   "flashforge": "Flashforge",
+   "simplyprint": "SimplyPrint",
+   "elegoolink": "Elegoo Link"
+  },
+  "en": "Host Type",
+  "fr": "Type d'hôte",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_volume": {
+  "opts": null,
+  "en": "Nozzle volume",
+  "fr": "Volume de la buse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cooling_tube_retraction": {
+  "opts": null,
+  "en": "Cooling tube position",
+  "fr": "Position du tube de refroidissement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cooling_tube_length": {
+  "opts": null,
+  "en": "Cooling tube length",
+  "fr": "Longueur du tube de refroidissement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "high_current_on_filament_swap": {
+  "opts": null,
+  "en": "High extruder current on filament swap",
+  "fr": "Courant de l’extrudeur élevé lors du changement de filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "parking_pos_retraction": {
+  "opts": null,
+  "en": "Filament parking position",
+  "fr": "Position de stationnement du filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extra_loading_move": {
+  "opts": null,
+  "en": "Extra loading distance",
+  "fr": "Distance de chargement supplémentaire",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "start_end_points": {
+  "opts": null,
+  "en": "Start end points",
+  "fr": "Points de départ et d'arrivée",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "reduce_infill_retraction": {
+  "opts": null,
+  "en": "Reduce infill retraction",
+  "fr": "Réduire la rétraction du remplissage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "ooze_prevention": {
+  "opts": null,
+  "en": "Enable",
+  "fr": "Activer",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filename_format": {
+  "opts": null,
+  "en": "Filename format",
+  "fr": "Format du nom de fichier",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "make_overhang_printable": {
+  "opts": null,
+  "en": "Make overhangs printable",
+  "fr": "Rendre les surplombs imprimables",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "make_overhang_printable_angle": {
+  "opts": null,
+  "en": "Make overhangs printable - Maximum angle",
+  "fr": "Rendre les surplombs imprimables - Angle maximal",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "make_overhang_printable_hole_size": {
+  "opts": null,
+  "en": "Make overhangs printable - Hole area",
+  "fr": "Rendre les surplombs imprimables - Zone de trous",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "detect_overhang_wall": {
+  "opts": null,
+  "en": "Detect overhang wall",
+  "fr": "Détecter une paroi en surplomb",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "wall_filament": {
+  "opts": null,
+  "en": "Walls",
+  "fr": "Parois",
+  "fullFr": null,
+  "cat": "Extruders",
+  "catFr": "Extrudeurs",
+  "unit": null
+ },
+ "inner_wall_line_width": {
+  "opts": null,
+  "en": "Inner wall",
+  "fr": "Paroi intérieure",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "inner_wall_speed": {
+  "opts": null,
+  "en": "Inner wall",
+  "fr": "Paroi intérieure",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "wall_loops": {
+  "opts": null,
+  "en": "Wall loops",
+  "fr": "Nombre de parois",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "alternate_extra_wall": {
+  "opts": null,
+  "en": "Alternate extra wall",
+  "fr": "Paroi supplémentaire alternée",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "post_process": {
+  "opts": null,
+  "en": "Post-processing Scripts",
+  "fr": "Scripts de post-traitement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printer_model": {
+  "opts": null,
+  "en": "Printer type",
+  "fr": "Type d’imprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printer_notes": {
+  "opts": null,
+  "en": "Printer notes",
+  "fr": "Notes de l’mprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printer_variant": {
+  "opts": null,
+  "en": "Printer variant",
+  "fr": "Variante de l’imprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_settings_id": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printer_settings_id": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "raft_contact_distance": {
+  "opts": null,
+  "en": "Raft contact Z distance",
+  "fr": "Distance Z de contact du radeau",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "raft_expansion": {
+  "opts": null,
+  "en": "Raft expansion",
+  "fr": "Agrandissement du radeau",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "raft_first_layer_density": {
+  "opts": null,
+  "en": "Initial layer density",
+  "fr": "Densité de couche initiale",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "raft_first_layer_expansion": {
+  "opts": null,
+  "en": "Initial layer expansion",
+  "fr": "Extension de la couche initiale",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "raft_layers": {
+  "opts": null,
+  "en": "Raft layers",
+  "fr": "Couches du radeau",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": "couches"
+ },
+ "resolution": {
+  "opts": null,
+  "en": "Resolution",
+  "fr": "Résolution",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retraction_minimum_travel": {
+  "opts": null,
+  "en": "Travel distance threshold",
+  "fr": "Seuil de distance parcourue",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_before_wipe": {
+  "opts": null,
+  "en": "Retract amount before wipe",
+  "fr": "Quantité de rétraction avant essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_when_changing_layer": {
+  "opts": null,
+  "en": "Retract when change layer",
+  "fr": "Rétracter lors de changement de couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retraction_length": {
+  "opts": null,
+  "en": "Length",
+  "fr": "Longueur",
+  "fullFr": "Longueur de Rétraction",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "enable_long_retraction_when_cut": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "long_retractions_when_cut": {
+  "opts": null,
+  "en": "Long retraction when cut (beta)",
+  "fr": "Longue rétraction lors de la coupe (expérimental)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retraction_distances_when_cut": {
+  "opts": null,
+  "en": "Retraction distance when cut",
+  "fr": "Distance de rétraction lors de la coupe",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_length_toolchange": {
+  "opts": null,
+  "en": "Length",
+  "fr": "Longueur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "z_hop": {
+  "opts": null,
+  "en": "Z-hop height",
+  "fr": "Hauteur du saut en Z",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_lift_above": {
+  "opts": null,
+  "en": "Only lift Z above",
+  "fr": "Décalage en Z au-dessus uniquement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_lift_below": {
+  "opts": null,
+  "en": "Only lift Z below",
+  "fr": "Décalage en Z en dessous uniquement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "z_hop_types": {
+  "opts": {
+   "Auto Lift": "Auto",
+   "Normal Lift": "Normal",
+   "Slope Lift": "Pente",
+   "Spiral Lift": "Spirale"
+  },
+  "en": "Z-hop type",
+  "fr": "Type de saut en Z",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "travel_slope": {
+  "opts": null,
+  "en": "Traveling angle",
+  "fr": "Angle de déplacement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_lift_enforce": {
+  "opts": {
+   "All Surfaces": "Toutes les surfaces",
+   "Top Only": "Supérieures",
+   "Bottom Only": "Inférieures",
+   "Top and Bottom": "Supérieures et Inférieures"
+  },
+  "en": "On surfaces",
+  "fr": "Sur les surfaces",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_restart_extra": {
+  "opts": null,
+  "en": "Extra length on restart",
+  "fr": "Longueur supplémentaire",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retract_restart_extra_toolchange": {
+  "opts": null,
+  "en": "Extra length on restart",
+  "fr": "Longueur supplémentaire",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "retraction_speed": {
+  "opts": null,
+  "en": "Retraction Speed",
+  "fr": "Vitesse de Rétraction",
+  "fullFr": "Vitesse de Rétraction",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "deretraction_speed": {
+  "opts": null,
+  "en": "De-retraction Speed",
+  "fr": "Vitesse de réinsertion",
+  "fullFr": "Vitesse de réinsertion",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "use_firmware_retraction": {
+  "opts": null,
+  "en": "Use firmware retraction",
+  "fr": "Utiliser la rétraction firmware",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bbl_calib_mark_logo": {
+  "opts": null,
+  "en": "Show auto-calibration marks",
+  "fr": "Afficher les marques de calibration",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "disable_m73": {
+  "opts": null,
+  "en": "Disable set remaining print time",
+  "fr": "Désactiver le réglage du temps d’impression restant",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "seam_position": {
+  "opts": {
+   "nearest": "La plus proche",
+   "aligned": "Alignée",
+   "aligned_back": "Aligned back",
+   "back": "Arrière",
+   "random": "Aléatoire"
+  },
+  "en": "Seam position",
+  "fr": "Position de la couture",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "staggered_inner_seams": {
+  "opts": null,
+  "en": "Staggered inner seams",
+  "fr": "Coutures intérieures décalées",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "seam_gap": {
+  "opts": null,
+  "en": "Seam gap",
+  "fr": "Écart de couture",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "mm ou %"
+ },
+ "seam_slope_type": {
+  "opts": {
+   "none": "Aucun",
+   "external": "Contour",
+   "all": "Contour et trou"
+  },
+  "en": "Scarf joint seam (beta)",
+  "fr": "Couture en biseau (beta)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "seam_slope_conditional": {
+  "opts": null,
+  "en": "Conditional scarf joint",
+  "fr": "Couture en biseau conditionnelle",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "scarf_angle_threshold": {
+  "opts": null,
+  "en": "Conditional angle threshold",
+  "fr": "Seuil d’angle conditionnel",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "scarf_overhang_threshold": {
+  "opts": null,
+  "en": "Conditional overhang threshold",
+  "fr": "Seuil de dépassement conditionnel",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "scarf_joint_speed": {
+  "opts": null,
+  "en": "Scarf joint speed",
+  "fr": "Vitesse de la couture en biseau",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm/s ou %"
+ },
+ "scarf_joint_flow_ratio": {
+  "opts": null,
+  "en": "Scarf joint flow ratio",
+  "fr": "Ratio de débit de la couture en biseau",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "seam_slope_start_height": {
+  "opts": null,
+  "en": "Scarf start height",
+  "fr": "Hauteur de départ du biseau",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "mm ou %"
+ },
+ "seam_slope_entire_loop": {
+  "opts": null,
+  "en": "Scarf around entire wall",
+  "fr": "Biseau sur toute la paroi",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "seam_slope_min_length": {
+  "opts": null,
+  "en": "Scarf length",
+  "fr": "Longueur du biseau",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "seam_slope_steps": {
+  "opts": null,
+  "en": "Scarf steps",
+  "fr": "Étapes du biseau",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "seam_slope_inner_walls": {
+  "opts": null,
+  "en": "Scarf joint for inner walls",
+  "fr": "Joint en biseau pour les parois internes",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "role_based_wipe_speed": {
+  "opts": null,
+  "en": "Role base wipe speed",
+  "fr": "Vitesse d’essuyage basée sur la vitesse d’extrusion",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_on_loops": {
+  "opts": null,
+  "en": "Wipe on loops",
+  "fr": "Essuyer sur les boucles",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_before_external_loop": {
+  "opts": null,
+  "en": "Wipe before external loop",
+  "fr": "Essuyer avant la boucle externe",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_speed": {
+  "opts": null,
+  "en": "Wipe speed",
+  "fr": "Vitesse d’essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "mm/s ou %"
+ },
+ "skirt_distance": {
+  "opts": null,
+  "en": "Skirt distance",
+  "fr": "Distance de la jupe",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "skirt_start_angle": {
+  "opts": null,
+  "en": "Skirt start point",
+  "fr": "Point de départ de la jupe",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "skirt_height": {
+  "opts": null,
+  "en": "Skirt height",
+  "fr": "Hauteur de la jupe",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "couches"
+ },
+ "single_loop_draft_shield": {
+  "opts": null,
+  "en": "Single loop after first layer",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "draft_shield": {
+  "opts": {
+   "disabled": "Désactivé",
+   "enabled": "Activé"
+  },
+  "en": "Draft shield",
+  "fr": "Paravent",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "skirt_type": {
+  "opts": {
+   "combined": "Combiné",
+   "perobject": "Par objet"
+  },
+  "en": "Skirt type",
+  "fr": "Type de jupe",
+  "fullFr": "Type de jupe",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "skirt_loops": {
+  "opts": null,
+  "en": "Skirt loops",
+  "fr": "Boucles de la jupe",
+  "fullFr": "Boucles de la jupe",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "skirt_speed": {
+  "opts": null,
+  "en": "Skirt speed",
+  "fr": "Vitesse de la jupe",
+  "fullFr": "Vitesse de la jupe",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "min_skirt_length": {
+  "opts": null,
+  "en": "Skirt minimum extrusion length",
+  "fr": "Longueur minimale d’extrusion de la jupe",
+  "fullFr": "Longueur minimale d’extrusion de la jupe",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "slow_down_layer_time": {
+  "opts": null,
+  "en": "Layer time",
+  "fr": "Temps de couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "minimum_sparse_infill_area": {
+  "opts": null,
+  "en": "Minimum sparse infill threshold",
+  "fr": "Seuil minimum de remplissage",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "solid_infill_filament": {
+  "opts": null,
+  "en": "Solid infill",
+  "fr": "Remplissage solide",
+  "fullFr": null,
+  "cat": "Extruders",
+  "catFr": "Extrudeurs",
+  "unit": null
+ },
+ "internal_solid_infill_line_width": {
+  "opts": null,
+  "en": "Internal solid infill",
+  "fr": "Remplissage plein interne",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "internal_solid_infill_speed": {
+  "opts": null,
+  "en": "Internal solid infill",
+  "fr": "Remplissage plein interne",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "spiral_mode": {
+  "opts": null,
+  "en": "Spiral vase",
+  "fr": "Vase spirale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "spiral_mode_smooth": {
+  "opts": null,
+  "en": "Smooth Spiral",
+  "fr": "Spirale lisse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "spiral_mode_max_xy_smoothing": {
+  "opts": null,
+  "en": "Max XY Smoothing",
+  "fr": "Lissage Max XY",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": "mm ou %"
+ },
+ "spiral_starting_flow_ratio": {
+  "opts": null,
+  "en": "Spiral starting flow ratio",
+  "fr": "Rapport de débit de départ de la spirale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "spiral_finishing_flow_ratio": {
+  "opts": null,
+  "en": "Spiral finishing flow ratio",
+  "fr": "Taux de débit de la finition en spirale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "timelapse_type": {
+  "opts": null,
+  "en": "Timelapse",
+  "fr": "Timelapse",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "standby_temperature_delta": {
+  "opts": null,
+  "en": "Temperature variation",
+  "fr": "Variation de température",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "preheat_time": {
+  "opts": null,
+  "en": "Preheat time",
+  "fr": "Durée du préchauffage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "preheat_steps": {
+  "opts": null,
+  "en": "Preheat steps",
+  "fr": "Étapes de préchauffage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "machine_start_gcode": {
+  "opts": null,
+  "en": "Start G-code",
+  "fr": "G-code de démarrage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_start_gcode": {
+  "opts": null,
+  "en": "Start G-code",
+  "fr": "G-code de démarrage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "single_extruder_multi_material": {
+  "opts": null,
+  "en": "Single Extruder Multi Material",
+  "fr": "Multi-matériaux pour extrudeur unique",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "manual_filament_change": {
+  "opts": null,
+  "en": "Manual Filament Change",
+  "fr": "Changement manuel du filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "purge_in_prime_tower": {
+  "opts": null,
+  "en": "Purge in prime tower",
+  "fr": "Purge dans la tour d’amorçage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "enable_filament_ramming": {
+  "opts": null,
+  "en": "Enable filament ramming",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_no_sparse_layers": {
+  "opts": null,
+  "en": "No sparse layers (beta)",
+  "fr": "Pas de couches éparses (beta)",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "single_extruder_multi_material_priming": {
+  "opts": null,
+  "en": "Prime all printing extruders",
+  "fr": "Amorcer tous les extrudeurs d’impression",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "slice_closing_radius": {
+  "opts": null,
+  "en": "Slice gap closing radius",
+  "fr": "Rayon de fermeture de l’écart des tranches",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "slicing_mode": {
+  "opts": {
+   "regular": "Standard",
+   "even_odd": "Pair-impair",
+   "close_holes": "Combler les trous"
+  },
+  "en": "Slicing Mode",
+  "fr": "Mode de découpe",
+  "fullFr": null,
+  "cat": "Other",
+  "catFr": "Autre",
+  "unit": null
+ },
+ "z_offset": {
+  "opts": null,
+  "en": "Z offset",
+  "fr": "Décalage Z",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "enable_support": {
+  "opts": null,
+  "en": "Enable support",
+  "fr": "Activer les supports",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_type": {
+  "opts": {
+   "normal(auto)": "Normal (auto)",
+   "tree(auto)": "Arbre (auto)",
+   "normal(manual)": "Normal (manuel)",
+   "tree(manual)": "Arbre (manuel)"
+  },
+  "en": "Type",
+  "fr": "Type",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_object_xy_distance": {
+  "opts": null,
+  "en": "Support/object xy distance",
+  "fr": "Distance support/objet xy",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_object_first_layer_gap": {
+  "opts": null,
+  "en": "Support/object first layer gap",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_angle": {
+  "opts": null,
+  "en": "Pattern angle",
+  "fr": "Angle du motif",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_on_build_plate_only": {
+  "opts": null,
+  "en": "On build plate only",
+  "fr": "Sur plateau uniquement",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_critical_regions_only": {
+  "opts": null,
+  "en": "Support critical regions only",
+  "fr": "Ne supporter que les régions critiques",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_remove_small_overhang": {
+  "opts": null,
+  "en": "Remove small overhangs",
+  "fr": "Supprimer les petits surplombs",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_top_z_distance": {
+  "opts": {
+   "0": "0 (soluble)",
+   "0.1": "0.1 (semi-detachable)",
+   "0.2": "0.2 (detachable)"
+  },
+  "en": "Top Z distance",
+  "fr": "Distance Z supérieure",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_bottom_z_distance": {
+  "opts": null,
+  "en": "Bottom Z distance",
+  "fr": "Distance Z inférieure",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "enforce_support_layers": {
+  "opts": null,
+  "en": "Enforce support for the first",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": "couches"
+ },
+ "support_filament": {
+  "opts": null,
+  "en": "Support/raft base",
+  "fr": "Support/base du radeau",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_interface_not_for_body": {
+  "opts": null,
+  "en": "Avoid interface filament for base",
+  "fr": "Réduire le filament d’interface pour la base",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_line_width": {
+  "opts": null,
+  "en": "Support",
+  "fr": "Supports",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "support_interface_loop_pattern": {
+  "opts": null,
+  "en": "Interface use loop pattern",
+  "fr": "Modèle de boucle d'utilisation d'interface",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_interface_filament": {
+  "opts": null,
+  "en": "Support/raft interface",
+  "fr": "Support/base d'interface",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_interface_top_layers": {
+  "opts": {
+   "0": "0",
+   "1": "1",
+   "2": "2",
+   "3": "3"
+  },
+  "en": "Top interface layers",
+  "fr": "Couches d'interface supérieures",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": "couches"
+ },
+ "support_interface_bottom_layers": {
+  "opts": {
+   "-1": "Identique au sommet"
+  },
+  "en": "Bottom interface layers",
+  "fr": "Couches d'interface inférieures",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": "couches"
+ },
+ "support_interface_spacing": {
+  "opts": null,
+  "en": "Top interface spacing",
+  "fr": "Espacement de l'interface supérieure",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_bottom_interface_spacing": {
+  "opts": null,
+  "en": "Bottom interface spacing",
+  "fr": "Espacement de l'interface inférieure",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_interface_speed": {
+  "opts": null,
+  "en": "Support interface",
+  "fr": "Interface de support",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "support_base_pattern": {
+  "opts": {
+   "default": "Défaut",
+   "rectilinear": "Rectiligne",
+   "rectilinear-grid": "Grille rectiligne",
+   "honeycomb": "Nid d'abeille",
+   "lightning": "Lightning",
+   "hollow": "Creux"
+  },
+  "en": "Base pattern",
+  "fr": "Motif de base",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_interface_pattern": {
+  "opts": {
+   "auto": "Défaut",
+   "rectilinear": "Rectiligne",
+   "concentric": "Concentrique",
+   "rectilinear_interlaced": "Rectiligne Entrelacé",
+   "grid": "Grille"
+  },
+  "en": "Interface pattern",
+  "fr": "Motif d'interface",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_base_pattern_spacing": {
+  "opts": null,
+  "en": "Base pattern spacing",
+  "fr": "Espacement du motif de base",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_expansion": {
+  "opts": null,
+  "en": "Normal Support expansion",
+  "fr": "Expansion normale du support",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_speed": {
+  "opts": null,
+  "en": "Support",
+  "fr": "Supports",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "support_style": {
+  "opts": {
+   "default": "Défaut (Grille/Organique)",
+   "grid": "Grille",
+   "snug": "Ajusté",
+   "organic": "Arborescents Organiques",
+   "tree_slim": "Arborescent Fin",
+   "tree_strong": "Arborescent Fort",
+   "tree_hybrid": "Arborescent Hybride"
+  },
+  "en": "Style",
+  "fr": "Style",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "independent_support_layer_height": {
+  "opts": null,
+  "en": "Independent support layer height",
+  "fr": "Hauteur de la couche de support indépendante",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_threshold_angle": {
+  "opts": null,
+  "en": "Threshold angle",
+  "fr": "Angle de seuil",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_threshold_overlap": {
+  "opts": null,
+  "en": "Threshold overlap",
+  "fr": "Chevauchement du seuil",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": "mm ou %"
+ },
+ "tree_support_branch_angle": {
+  "opts": null,
+  "en": "Tree support branch angle",
+  "fr": "Angle de branche support arborescent",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_branch_angle_organic": {
+  "opts": null,
+  "en": "Tree support branch angle",
+  "fr": "Angle de branche support arborescent",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_angle_slow": {
+  "opts": null,
+  "en": "Preferred Branch Angle",
+  "fr": "Angle des branches préféré",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_branch_distance": {
+  "opts": null,
+  "en": "Tree support branch distance",
+  "fr": "Distance de branche de support arborescent",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_branch_distance_organic": {
+  "opts": null,
+  "en": "Tree support branch distance",
+  "fr": "Distance de branche de support arborescent",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_top_rate": {
+  "opts": null,
+  "en": "Branch Density",
+  "fr": "Densité des branches",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_adaptive_layer_height": {
+  "opts": null,
+  "en": "Adaptive layer height",
+  "fr": "Hauteur de couche adaptative",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "tree_support_auto_brim": {
+  "opts": null,
+  "en": "Auto brim width",
+  "fr": "Largeur de la bordure automatique",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "tree_support_brim_width": {
+  "opts": null,
+  "en": "Tree support brim width",
+  "fr": "Largeur de bordure du support arborescent",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "tree_support_tip_diameter": {
+  "opts": null,
+  "en": "Tip Diameter",
+  "fr": "Diamètre de la pointe",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_branch_diameter": {
+  "opts": null,
+  "en": "Tree support branch diameter",
+  "fr": "Diamètre de branche de support arborescent",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_branch_diameter_angle": {
+  "opts": null,
+  "en": "Branch Diameter Angle",
+  "fr": "Angle du diamètre des branches",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_branch_diameter_organic": {
+  "opts": null,
+  "en": "Tree support branch diameter",
+  "fr": "Diamètre de branche de support arborescent",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_wall_count": {
+  "opts": null,
+  "en": "Support wall loops",
+  "fr": "Boucles de paroi de support",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "tree_support_with_infill": {
+  "opts": null,
+  "en": "Tree support with infill",
+  "fr": "Support arborescent avec remplissage",
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_ironing": {
+  "opts": null,
+  "en": "Ironing Support Interface",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_ironing_pattern": {
+  "opts": {
+   "rectilinear": "Rectiligne",
+   "concentric": "Concentrique"
+  },
+  "en": "Support Ironing Pattern",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_ironing_flow": {
+  "opts": null,
+  "en": "Support Ironing flow",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "support_ironing_spacing": {
+  "opts": null,
+  "en": "Support Ironing line spacing",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Support",
+  "catFr": "Supports",
+  "unit": null
+ },
+ "activate_chamber_temp_control": {
+  "opts": null,
+  "en": "Activate temperature control",
+  "fr": "Activer le contrôle de la température",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "chamber_temperature": {
+  "opts": null,
+  "en": "Chamber temperature",
+  "fr": "Température du caisson",
+  "fullFr": "Température du caisson",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_temperature": {
+  "opts": null,
+  "en": "Other layers",
+  "fr": "Autres couches",
+  "fullFr": "Température de la buse",
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_temperature_range_low": {
+  "opts": null,
+  "en": "Min",
+  "fr": "Minimum",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "nozzle_temperature_range_high": {
+  "opts": null,
+  "en": "Max",
+  "fr": "Maximum",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "head_wrap_detect_zone": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "detect_thin_wall": {
+  "opts": null,
+  "en": "Detect thin wall",
+  "fr": "Détecter les parois fines",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "change_filament_gcode": {
+  "opts": null,
+  "en": "Change filament G-code",
+  "fr": "G-code de changement de filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "change_extrusion_role_gcode": {
+  "opts": null,
+  "en": "Change extrusion role G-code",
+  "fr": "G-code de changement du rôle de l’extrusion",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "top_surface_line_width": {
+  "opts": null,
+  "en": "Top surface",
+  "fr": "Surface supérieure",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "top_surface_speed": {
+  "opts": null,
+  "en": "Top surface",
+  "fr": "Surface supérieure",
+  "fullFr": null,
+  "cat": "Speed",
+  "catFr": "Vitesse",
+  "unit": null
+ },
+ "top_shell_layers": {
+  "opts": null,
+  "en": "Top shell layers",
+  "fr": "Couches supérieures de la coque",
+  "fullFr": "Couches solides supérieures",
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": "couches"
+ },
+ "top_shell_thickness": {
+  "opts": null,
+  "en": "Top shell thickness",
+  "fr": "Épaisseur de la coque supérieure",
+  "fullFr": "Épaisseur de la coque supérieure",
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "top_surface_density": {
+  "opts": null,
+  "en": "Top surface density",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "bottom_surface_density": {
+  "opts": null,
+  "en": "Bottom surface density",
+  "fr": null,
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "travel_speed": {
+  "opts": null,
+  "en": "Travel",
+  "fr": "Déplacement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "travel_speed_z": {
+  "opts": null,
+  "en": "Z travel",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe": {
+  "opts": null,
+  "en": "Wipe while retracting",
+  "fr": "Essuyer lors des rétractions",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_distance": {
+  "opts": null,
+  "en": "Wipe Distance",
+  "fr": "Distance d’essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "enable_prime_tower": {
+  "opts": null,
+  "en": "Enable",
+  "fr": "Activer",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "flush_volumes_vector": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "flush_volumes_matrix": {
+  "opts": null,
+  "en": "Purging volumes",
+  "fr": "Volumes de purge",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "flush_multiplier": {
+  "opts": null,
+  "en": "Flush multiplier",
+  "fr": "Multiplicateur de purge",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "prime_volume": {
+  "opts": null,
+  "en": "Prime volume",
+  "fr": "Volume d’amorçage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_x": {
+  "opts": null,
+  "en": "Position X",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_y": {
+  "opts": null,
+  "en": "Position Y",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "prime_tower_width": {
+  "opts": null,
+  "en": "Width",
+  "fr": "Largeur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_rotation_angle": {
+  "opts": null,
+  "en": "Wipe tower rotation angle",
+  "fr": "Angle de rotation de la tour d’essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "prime_tower_brim_width": {
+  "opts": null,
+  "en": "Brim width",
+  "fr": "Largeur de la bordure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_cone_angle": {
+  "opts": null,
+  "en": "Stabilization cone apex angle",
+  "fr": "Angle au sommet du cône de stabilisation",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_max_purge_speed": {
+  "opts": null,
+  "en": "Maximum wipe tower print speed",
+  "fr": "Vitesse maximale d’impression de la tour d’essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_wall_type": {
+  "opts": null,
+  "en": "Wall type",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_extra_rib_length": {
+  "opts": null,
+  "en": "Extra rib length",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_rib_width": {
+  "opts": null,
+  "en": "Rib width",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_fillet_wall": {
+  "opts": null,
+  "en": "Fillet wall",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_filament": {
+  "opts": null,
+  "en": "Wipe tower",
+  "fr": "Tour d’essuyage",
+  "fullFr": null,
+  "cat": "Extruders",
+  "catFr": "Extrudeurs",
+  "unit": null
+ },
+ "wiping_volumes_extruders": {
+  "opts": null,
+  "en": "Purging volumes - load/unload volumes",
+  "fr": "Volumes de purge - Volume de Chargement/Déchargement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "flush_into_infill": {
+  "opts": null,
+  "en": "Flush into objects' infill",
+  "fr": "Purger dans le remplissage d'objet",
+  "fullFr": null,
+  "cat": "Flush options",
+  "catFr": "Options de purge",
+  "unit": null
+ },
+ "flush_into_support": {
+  "opts": null,
+  "en": "Flush into objects' support",
+  "fr": "Purger dans les supports de l'objet",
+  "fullFr": null,
+  "cat": "Flush options",
+  "catFr": "Options de purge",
+  "unit": null
+ },
+ "flush_into_objects": {
+  "opts": null,
+  "en": "Flush into this object",
+  "fr": "Purger dans cet objet",
+  "fullFr": null,
+  "cat": "Flush options",
+  "catFr": "Options de purge",
+  "unit": null
+ },
+ "wipe_tower_bridging": {
+  "opts": null,
+  "en": "Maximal bridging distance",
+  "fr": "Distance de pont maximale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_extra_spacing": {
+  "opts": null,
+  "en": "Wipe tower purge lines spacing",
+  "fr": "Espacement des lignes de purge de la tour d’essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wipe_tower_extra_flow": {
+  "opts": null,
+  "en": "Extra flow for purging",
+  "fr": "Débit supplémentaire pour purger",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "idle_temperature": {
+  "opts": null,
+  "en": "Idle temperature",
+  "fr": "Température au repos",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "xy_hole_compensation": {
+  "opts": null,
+  "en": "X-Y hole compensation",
+  "fr": "Compensation de trou X-Y",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "xy_contour_compensation": {
+  "opts": null,
+  "en": "X-Y contour compensation",
+  "fr": "Compensation de contour X-Y",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "hole_to_polyhole": {
+  "opts": null,
+  "en": "Convert holes to polyholes",
+  "fr": "Convertir les trous en trous polygones",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "hole_to_polyhole_threshold": {
+  "opts": null,
+  "en": "Polyhole detection margin",
+  "fr": "Marge de détection des trous polygones",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": "mm ou %"
+ },
+ "hole_to_polyhole_twisted": {
+  "opts": null,
+  "en": "Polyhole twist",
+  "fr": "Torsion des trous polygones",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "thumbnails": {
+  "opts": null,
+  "en": "G-code thumbnails",
+  "fr": "Vignette G-code",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "thumbnails_format": {
+  "opts": {
+   "PNG": "PNG",
+   "JPG": "JPG",
+   "QOI": "QOI",
+   "BTT_TFT": "BTT TT",
+   "COLPIC": "ColPic"
+  },
+  "en": "Format of G-code thumbnails",
+  "fr": "Format des vignettes G-code",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "use_relative_e_distances": {
+  "opts": null,
+  "en": "Use relative E distances",
+  "fr": "Utiliser l’extrusion relative",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "wall_generator": {
+  "opts": {
+   "classic": "Classique",
+   "arachne": "Arachné"
+  },
+  "en": "Wall generator",
+  "fr": "Générateur de paroi",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "wall_transition_length": {
+  "opts": null,
+  "en": "Wall transition length",
+  "fr": "Longueur de la paroi de transition",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "wall_transition_filter_deviation": {
+  "opts": null,
+  "en": "Wall transitioning filter margin",
+  "fr": "Marge du filtre de transition de paroi",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "wall_transition_angle": {
+  "opts": null,
+  "en": "Wall transitioning threshold angle",
+  "fr": "Angle du seuil de transition de la paroi",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "wall_distribution_count": {
+  "opts": null,
+  "en": "Wall distribution count",
+  "fr": "Nombre de parois distribuées",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "min_feature_size": {
+  "opts": null,
+  "en": "Minimum feature size",
+  "fr": "Taille minimale de l'élément",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "min_length_factor": {
+  "opts": null,
+  "en": "Minimum wall length",
+  "fr": "Longueur minimale de la paroi",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "initial_layer_min_bead_width": {
+  "opts": null,
+  "en": "First layer minimum wall width",
+  "fr": "Largeur minimale de la paroi de la première couche",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "min_bead_width": {
+  "opts": null,
+  "en": "Minimum wall width",
+  "fr": "Largeur minimale de la paroi",
+  "fullFr": null,
+  "cat": "Quality",
+  "catFr": "Qualité",
+  "unit": null
+ },
+ "detect_narrow_internal_solid_infill": {
+  "opts": null,
+  "en": "Detect narrow internal solid infill",
+  "fr": "Détecter un remplissage plein interne étroit",
+  "fullFr": null,
+  "cat": "Strength",
+  "catFr": "Solidité",
+  "unit": null
+ },
+ "display_width": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "display_height": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "display_pixels_x": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "display_pixels_y": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "display_mirror_x": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "display_mirror_y": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "display_orientation": {
+  "opts": {
+   "landscape": " ",
+   "portrait": " "
+  },
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "fast_tilt_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "slow_tilt_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "area_fill": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "relative_correction": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "relative_correction_x": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "relative_correction_y": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "relative_correction_z": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "absolute_correction": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "elefant_foot_min_width": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "gamma_correction": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_colour": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_type": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_layer_height": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bottle_volume": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bottle_weight": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_density": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "bottle_cost": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "faded_layers": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "min_exposure_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "max_exposure_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "exposure_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "min_initial_exposure_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "max_initial_exposure_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_exposure_time": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_correction": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_correction_x": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_correction_y": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_correction_z": {
+  "opts": null,
+  "en": null,
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "material_vendor": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_sla_material_profile": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "sla_material_settings_id": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "default_sla_print_profile": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "sla_print_settings_id": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "supports_enable": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_head_front_diameter": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_head_penetration": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_head_width": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_pillar_diameter": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_small_pillar_diameter_percent": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_max_bridges_on_pillar": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "support_pillar_connection_mode": {
+  "opts": {
+   "zigzag": " ",
+   "cross": " ",
+   "dynamic": " "
+  },
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "support_buildplate_only": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_pillar_widening_factor": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_base_diameter": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_base_height": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_base_safety_distance": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_critical_angle": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_max_bridge_length": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_max_pillar_link_distance": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_object_elevation": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_points_density_relative": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "support_points_minimal_distance": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_enable": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_wall_thickness": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_wall_height": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_brim_size": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_max_merge_distance": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_wall_slope": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_around_object": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_around_object_everywhere": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_object_gap": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_object_connector_stride": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_object_connector_width": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "pad_object_connector_penetration": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "hollowing_enable": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "hollowing_min_thickness": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "hollowing_quality": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "hollowing_closing_distance": {
+  "opts": null,
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": "",
+  "catFr": null,
+  "unit": null
+ },
+ "material_print_speed": {
+  "opts": {
+   "slow": " ",
+   "fast": " "
+  },
+  "en": "",
+  "fr": "Project-Id-Version: Orca Slicer\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2025-09-28 18:44+0800\\nPO-Revision-Date: \\nLast-Translator: \\nLanguage-Team: Guislain Cyril, Thomas Lété\\nLanguage: fr\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\\nX-Generator: Poedit 3.6\\n",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_obj": {
+  "opts": null,
+  "en": "Export OBJ",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_svg": {
+  "opts": null,
+  "en": "Export SVG",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_sla": {
+  "opts": null,
+  "en": "Export SLA",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_3mf": {
+  "opts": null,
+  "en": "Export 3MF",
+  "fr": "Exporter 3MF",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_slicedata": {
+  "opts": null,
+  "en": "Export slicing data",
+  "fr": "Exporter les données de tranchage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load_slicedata": {
+  "opts": null,
+  "en": "Load slicing data",
+  "fr": "Charger les données de tranchage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_amf": {
+  "opts": null,
+  "en": "Export AMF",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_stl": {
+  "opts": null,
+  "en": "Export STL",
+  "fr": "Exporter STL",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_stls": {
+  "opts": null,
+  "en": "Export multiple STLs",
+  "fr": "Exporter plusieurs STL",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_gcode": {
+  "opts": null,
+  "en": "Export G-code",
+  "fr": "Exporter le G-code",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "gcodeviewer": {
+  "opts": null,
+  "en": "G-code viewer",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "slice": {
+  "opts": null,
+  "en": "Slice",
+  "fr": "Découper",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "help": {
+  "opts": null,
+  "en": "Help",
+  "fr": "Aide",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "uptodate": {
+  "opts": null,
+  "en": "UpToDate",
+  "fr": "À jour",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "downward_check": {
+  "opts": null,
+  "en": "Downward machines check",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load_defaultfila": {
+  "opts": null,
+  "en": "Load default filaments",
+  "fr": "Charger les filaments par défaut",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "min_save": {
+  "opts": null,
+  "en": "Minimum save",
+  "fr": "Sauvegarde minimale",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "mtcpp": {
+  "opts": null,
+  "en": "mtcpp",
+  "fr": "mtcpp",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "mstpp": {
+  "opts": null,
+  "en": "mstpp",
+  "fr": "mstpp",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "no_check": {
+  "opts": null,
+  "en": "No check",
+  "fr": "Pas de vérification",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "normative_check": {
+  "opts": null,
+  "en": "Normative check",
+  "fr": "Contrôle normatif",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "help_fff": {
+  "opts": null,
+  "en": "Help (FFF options)",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "help_sla": {
+  "opts": null,
+  "en": "Help (SLA options)",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "info": {
+  "opts": null,
+  "en": "Output Model Info",
+  "fr": "Information du Modèle de Sortie",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "export_settings": {
+  "opts": null,
+  "en": "Export Settings",
+  "fr": "Paramètres d'exportation",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "pipe": {
+  "opts": null,
+  "en": "Send progress to pipe",
+  "fr": "Envoyer la progression à la queue",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "align_xy": {
+  "opts": null,
+  "en": "Align XY",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cut": {
+  "opts": null,
+  "en": "Cut",
+  "fr": "Couper",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cut_grid": {
+  "opts": null,
+  "en": "Cut",
+  "fr": "Couper",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cut_x": {
+  "opts": null,
+  "en": "Cut",
+  "fr": "Couper",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "cut_y": {
+  "opts": null,
+  "en": "Cut",
+  "fr": "Couper",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "center": {
+  "opts": null,
+  "en": "Center",
+  "fr": "Centrer",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "arrange": {
+  "opts": null,
+  "en": "Arrange Options",
+  "fr": "Options d'organisation",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "repetitions": {
+  "opts": null,
+  "en": "Repetition count",
+  "fr": "Nombre de répétitions",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "ensure_on_bed": {
+  "opts": null,
+  "en": "Ensure on bed",
+  "fr": "Assurer sur le plateau",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "copy": {
+  "opts": null,
+  "en": "Copy",
+  "fr": "Copie",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "duplicate_grid": {
+  "opts": null,
+  "en": "Duplicate by grid",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "assemble": {
+  "opts": null,
+  "en": "Assemble",
+  "fr": "Assembler",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "convert_unit": {
+  "opts": null,
+  "en": "Convert Unit",
+  "fr": "Convertir l'unité",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "orient": {
+  "opts": null,
+  "en": "Orient Options",
+  "fr": "Options d’orientation",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "repair": {
+  "opts": null,
+  "en": "Repair",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "rotate": {
+  "opts": null,
+  "en": "Rotate",
+  "fr": "Pivoter",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "rotate_x": {
+  "opts": null,
+  "en": "Rotate around X",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "rotate_y": {
+  "opts": null,
+  "en": "Rotate around Y",
+  "fr": "Rotation autour de l’axe Y",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "scale": {
+  "opts": null,
+  "en": "Scale per object",
+  "fr": "Mise à l’échelle par objet",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "split": {
+  "opts": null,
+  "en": "Split",
+  "fr": "Scinder",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "scale_to_fit": {
+  "opts": null,
+  "en": "Scale to Fit",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "ignore_nonexistent_config": {
+  "opts": null,
+  "en": "Ignore non-existent config files",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "config_compatibility": {
+  "opts": {
+   "disable": "Bail out on unknown configuration values",
+   "enable": "Enable reading unknown configuration values by verbosely substituting them with defaults.",
+   "enable_silent": "Enable reading unknown configuration values by silently substituting them with defaults."
+  },
+  "en": "Forward-compatibility rule when loading configurations from config files and project files (3MF, AMF).",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load": {
+  "opts": null,
+  "en": "Load config file",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load_settings": {
+  "opts": null,
+  "en": "Load General Settings",
+  "fr": "Charger les paramètres généraux",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load_filaments": {
+  "opts": null,
+  "en": "Load Filament Settings",
+  "fr": "Charger les paramètres de filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "skip_objects": {
+  "opts": null,
+  "en": "Skip Objects",
+  "fr": "Ignorer les Objets",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "clone_objects": {
+  "opts": null,
+  "en": "Clone Objects",
+  "fr": "Cloner des objets",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "uptodate_settings": {
+  "opts": null,
+  "en": "Load uptodate process/machine settings when using uptodate",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "uptodate_filaments": {
+  "opts": null,
+  "en": "Load uptodate filament settings when using uptodate",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "downward_settings": {
+  "opts": null,
+  "en": "downward machines settings",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load_assemble_list": {
+  "opts": null,
+  "en": "Load assemble list",
+  "fr": "Charger la liste d’assemblage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "output": {
+  "opts": null,
+  "en": "Output File",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "single_instance": {
+  "opts": null,
+  "en": "Single instance mode",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "autosave": {
+  "opts": null,
+  "en": "Autosave",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "datadir": {
+  "opts": null,
+  "en": "Data directory",
+  "fr": "Répertoire de données",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "outputdir": {
+  "opts": null,
+  "en": "Output directory",
+  "fr": "Répertoire de sortie",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "debug": {
+  "opts": null,
+  "en": "Debug level",
+  "fr": "Niveau de débogage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "enable_timelapse": {
+  "opts": null,
+  "en": "Enable timelapse for print",
+  "fr": "Activer le timelapse pour l’impression",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "sw_renderer": {
+  "opts": null,
+  "en": "Render with a software renderer",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load_custom_gcodes": {
+  "opts": null,
+  "en": "Load custom G-code",
+  "fr": "Charger un G-code personnalisé",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "load_filament_ids": {
+  "opts": null,
+  "en": "Load filament IDs",
+  "fr": "Chargement des identifiants de filaments",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "allow_multicolor_oneplate": {
+  "opts": null,
+  "en": "Allow multiple colors on one plate",
+  "fr": "Permettre l’utilisation de plusieurs couleurs sur une même plaque",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "allow_rotations": {
+  "opts": null,
+  "en": "Allow rotation when arranging",
+  "fr": "Autoriser des rotations dans le cadre d’un réagencement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "avoid_extrusion_cali_region": {
+  "opts": null,
+  "en": "Avoid extrusion calibrate region when arranging",
+  "fr": "Éviter la région d’étalonnage de l’extrusion lors de l’arrangement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "skip_modified_gcodes": {
+  "opts": null,
+  "en": "Skip modified G-code in 3mf",
+  "fr": "Ignorer les G-codes modifiés dans le 3mf",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "makerlab_name": {
+  "opts": null,
+  "en": "MakerLab name",
+  "fr": "Nom dans MakerLab",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "makerlab_version": {
+  "opts": null,
+  "en": "MakerLab version",
+  "fr": "Version de MakerLab",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "metadata_name": {
+  "opts": null,
+  "en": "metadata name list",
+  "fr": "liste de noms de métadonnées",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "metadata_value": {
+  "opts": null,
+  "en": "metadata value list",
+  "fr": "liste des valeurs des métadonnées",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "allow_newer_file": {
+  "opts": null,
+  "en": "Allow 3mf with newer version to be sliced",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "zhop": {
+  "opts": null,
+  "en": "Current Z-hop",
+  "fr": "Saut en z actuel",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "position": {
+  "opts": null,
+  "en": "Position",
+  "fr": "Emplacement",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "e_retracted": {
+  "opts": null,
+  "en": "Retraction",
+  "fr": "Rétraction",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "e_restart_extra": {
+  "opts": null,
+  "en": "Extra de-retraction",
+  "fr": "Dérétraction supplémentaire",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "e_position": {
+  "opts": null,
+  "en": "Absolute E position",
+  "fr": "Position E absolue",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "current_extruder": {
+  "opts": null,
+  "en": "Current extruder",
+  "fr": "Extrudeur actuel",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "current_object_idx": {
+  "opts": null,
+  "en": "Current object index",
+  "fr": "Index de l’objet actuel",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "has_wipe_tower": {
+  "opts": null,
+  "en": "Has wipe tower",
+  "fr": "Possède une tour d’essuyage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_extruder": {
+  "opts": null,
+  "en": "Initial extruder",
+  "fr": "Extrudeur initial",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_tool": {
+  "opts": null,
+  "en": "Initial tool",
+  "fr": "Outil de départ",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "is_extruder_used": {
+  "opts": null,
+  "en": "Is extruder used?",
+  "fr": "L’extrudeur est-il utilisé ?",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "initial_filament_type": {
+  "opts": null,
+  "en": "Initial filament type",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "has_single_extruder_multi_material_priming": {
+  "opts": null,
+  "en": "Has single extruder MM priming",
+  "fr": "Dispose d’un seul extrudeur MM d’amorçage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruded_volume": {
+  "opts": null,
+  "en": "Volume per extruder",
+  "fr": "Volume par extrudeur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "total_toolchanges": {
+  "opts": null,
+  "en": "Total tool changes",
+  "fr": "Nombre total de changements d’outils",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruded_volume_total": {
+  "opts": null,
+  "en": "Total volume",
+  "fr": "Volume total",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruded_weight": {
+  "opts": null,
+  "en": "Weight per extruder",
+  "fr": "Poids par extrudeur",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "extruded_weight_total": {
+  "opts": null,
+  "en": "Total weight",
+  "fr": "Poids total",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "total_layer_count": {
+  "opts": null,
+  "en": "Total layer count",
+  "fr": "Nombre total de couches",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "normal_print_time": {
+  "opts": null,
+  "en": "Print time (normal mode)",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "num_printing_extruders": {
+  "opts": null,
+  "en": "Number of printing extruders",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_time": {
+  "opts": null,
+  "en": "Print time (normal mode)",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printing_filament_types": {
+  "opts": null,
+  "en": "Used filament types",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "silent_print_time": {
+  "opts": null,
+  "en": "Print time (silent mode)",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "total_cost": {
+  "opts": null,
+  "en": "Total cost",
+  "fr": "Coût total",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "total_weight": {
+  "opts": null,
+  "en": "Total weight",
+  "fr": "Poids total",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "total_wipe_tower_cost": {
+  "opts": null,
+  "en": "Total wipe tower cost",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "total_wipe_tower_filament": {
+  "opts": null,
+  "en": "Wipe tower volume",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "used_filament": {
+  "opts": null,
+  "en": "Used filament",
+  "fr": null,
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "num_objects": {
+  "opts": null,
+  "en": "Number of objects",
+  "fr": "Nombre d’objets",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "num_instances": {
+  "opts": null,
+  "en": "Number of instances",
+  "fr": "Nombre d’instances",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "input_filename_base": {
+  "opts": null,
+  "en": "Input filename without extension",
+  "fr": "Nom du fichier d’entrée sans extension",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "first_layer_print_convex_hull": {
+  "opts": null,
+  "en": "First layer convex hull",
+  "fr": "Coque convexe de la première couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "first_layer_print_min": {
+  "opts": null,
+  "en": "Bottom-left corner of first layer bounding box",
+  "fr": "Coin inférieur gauche de la boîte de délimitation de la première couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "first_layer_print_max": {
+  "opts": null,
+  "en": "Top-right corner of first layer bounding box",
+  "fr": "Coin supérieur droit de la boîte de délimitation de la première couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "first_layer_print_size": {
+  "opts": null,
+  "en": "Size of the first layer bounding box",
+  "fr": "Taille de la boîte de délimitation de la première couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_bed_min": {
+  "opts": null,
+  "en": "Bottom-left corner of print bed bounding box",
+  "fr": "Coin inférieur gauche de la boîte de délimitation du lit d’impression",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_bed_max": {
+  "opts": null,
+  "en": "Top-right corner of print bed bounding box",
+  "fr": "Coin supérieur droit de la boîte de délimitation du plateau d’impression",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_bed_size": {
+  "opts": null,
+  "en": "Size of the print bed bounding box",
+  "fr": "Taille du plateau d’impression",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "timestamp": {
+  "opts": null,
+  "en": "Timestamp",
+  "fr": "Horodatage",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "year": {
+  "opts": null,
+  "en": "Year",
+  "fr": "Année",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "month": {
+  "opts": null,
+  "en": "Month",
+  "fr": "Mois",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "day": {
+  "opts": null,
+  "en": "Day",
+  "fr": "Jour",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "hour": {
+  "opts": null,
+  "en": "Hour",
+  "fr": "Heure",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "minute": {
+  "opts": null,
+  "en": "Minute",
+  "fr": "Minute",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "second": {
+  "opts": null,
+  "en": "Second",
+  "fr": "Seconde",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "print_preset": {
+  "opts": null,
+  "en": "Print preset name",
+  "fr": "Imprimer le nom de la présélection",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_preset": {
+  "opts": null,
+  "en": "Filament preset name",
+  "fr": "Nom du préréglage du filament",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "printer_preset": {
+  "opts": null,
+  "en": "Printer preset name",
+  "fr": "Nom du préréglage de l’imprimante",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "physical_printer_preset": {
+  "opts": null,
+  "en": "Physical printer name",
+  "fr": "Nom de l’imprimante physique",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "num_extruders": {
+  "opts": null,
+  "en": "Number of extruders",
+  "fr": "Nombre d’extrudeurs",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "layer_num": {
+  "opts": null,
+  "en": "Layer number",
+  "fr": "Numéro de couche",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "layer_z": {
+  "opts": null,
+  "en": "Layer Z",
+  "fr": "Couche z",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "max_layer_z": {
+  "opts": null,
+  "en": "Maximal layer Z",
+  "fr": "Couche maximale z",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ },
+ "filament_extruder_id": {
+  "opts": null,
+  "en": "Filament extruder ID",
+  "fr": "ID de l’extrudeur de filaments",
+  "fullFr": null,
+  "cat": null,
+  "catFr": null,
+  "unit": null
+ }
+}

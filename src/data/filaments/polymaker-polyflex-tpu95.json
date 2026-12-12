@@ -1,0 +1,16 @@
+{
+  "id": "polymaker-polyflex-tpu95",
+  "brand": "Polymaker",
+  "model": "PolyFlex TPU95",
+  "material": "TPU",
+  "hardness": "95A",
+  "abrasive": false,
+  "manufacturer": {
+    "nozzleTemp": { "min": 210, "max": 230 },
+    "bedTemp": { "min": 25, "max": 60 },
+    "printSpeed": { "min": 20, "max": 40 },
+    "fan": "on"
+  },
+  "source": "Données fournies dans le cahier des charges (étiquette Polymaker PolyFlex TPU95).",
+  "confidence": "haute"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "generic-tpu-95a",
+  "brand": "Générique",
+  "model": "TPU 95A générique",
+  "material": "TPU",
+  "hardness": "95A",
+  "abrasive": false,
+  "manufacturer": {},
+  "source": "Aucune donnée fabricant : valeurs de la base générique de l'outil.",
+  "confidence": "moyenne"
+}

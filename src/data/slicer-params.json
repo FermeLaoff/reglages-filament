@@ -1,0 +1,1679 @@
+[
+ {
+  "key": "filament_type",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Type",
+  "labelSlicer": "Type",
+  "labelEn": "Type",
+  "type": "text"
+ },
+ {
+  "key": "filament_vendor",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Fabricant",
+  "labelSlicer": "Fabriquant",
+  "labelEn": "Vendor",
+  "type": "text"
+ },
+ {
+  "key": "filament_diameter",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Diamètre",
+  "labelSlicer": "Diamètre",
+  "labelEn": "Diameter",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "filament_density",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Densité",
+  "labelSlicer": "Densité",
+  "labelEn": "Density",
+  "unit": "g/cm³",
+  "type": "number"
+ },
+ {
+  "key": "filament_flow_ratio",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Rapport de débit",
+  "labelSlicer": "Rapport de débit",
+  "labelEn": "Flow ratio",
+  "type": "number"
+ },
+ {
+  "key": "filament_cost",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Coût",
+  "labelSlicer": "Tarif",
+  "labelEn": "Price",
+  "unit": "€/kg",
+  "type": "number"
+ },
+ {
+  "key": "nozzle_temperature_range_low",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Température de buse recommandée – min",
+  "labelSlicer": "Minimum",
+  "labelEn": "Min",
+  "unit": "°C",
+  "type": "number"
+ },
+ {
+  "key": "nozzle_temperature_range_high",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Informations de base",
+  "label": "Température de buse recommandée – max",
+  "labelSlicer": "Maximum",
+  "labelEn": "Max",
+  "unit": "°C",
+  "type": "number"
+ },
+ {
+  "key": "nozzle_temperature_initial_layer",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Température d'impression – Buse",
+  "label": "Couche initiale",
+  "labelSlicer": "Couche initiale",
+  "labelEn": "Initial layer",
+  "unit": "°C",
+  "type": "number",
+  "exportAliases": [
+   "nozzle_temperature_initial_layer_BRASS",
+   "nozzle_temperature_initial_layer_HS"
+  ]
+ },
+ {
+  "key": "nozzle_temperature",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Température d'impression – Buse",
+  "label": "Autres couches",
+  "labelSlicer": "Autres couches",
+  "labelEn": "Other layers",
+  "unit": "°C",
+  "type": "number",
+  "exportAliases": [
+   "nozzle_temperature_BRASS",
+   "nozzle_temperature_HS"
+  ]
+ },
+ {
+  "key": "textured_plate_temp_initial_layer",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Température d'impression – Plateau",
+  "label": "Couche initiale",
+  "labelSlicer": "Couche initiale",
+  "labelEn": "Initial layer",
+  "unit": "°C",
+  "type": "number",
+  "exportAliases": [
+   "hot_plate_temp_initial_layer",
+   "cool_plate_temp_initial_layer",
+   "textured_cool_plate_temp_initial_layer",
+   "supertack_plate_temp_initial_layer"
+  ]
+ },
+ {
+  "key": "textured_plate_temp",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Température d'impression – Plateau",
+  "label": "Autres couches",
+  "labelSlicer": "Autres couches",
+  "labelEn": "Other layers",
+  "unit": "°C",
+  "type": "number",
+  "exportAliases": [
+   "hot_plate_temp",
+   "cool_plate_temp",
+   "textured_cool_plate_temp",
+   "supertack_plate_temp"
+  ]
+ },
+ {
+  "key": "filament_max_volumetric_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Limitation de vitesse volumétrique",
+  "label": "Vitesse volumétrique maximale",
+  "labelSlicer": "Vitesse volumétrique maximale",
+  "labelEn": "Max volumetric speed",
+  "unit": "mm³/s",
+  "type": "number"
+ },
+ {
+  "key": "close_fan_the_first_x_layers",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement",
+  "label": "Pas de refroidissement pour les premières",
+  "labelSlicer": "Pas de refroidissement pour",
+  "labelEn": "No cooling for the first",
+  "unit": "couches",
+  "type": "number"
+ },
+ {
+  "key": "fan_min_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Vitesse min du ventilateur",
+  "labelSlicer": "Vitesse du ventilateur",
+  "labelEn": "Fan speed",
+  "unit": "%",
+  "type": "percent",
+  "exportAliases": [
+   "fan_min_speed_BRASS",
+   "fan_min_speed_HS"
+  ]
+ },
+ {
+  "key": "fan_max_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Vitesse max du ventilateur",
+  "labelSlicer": "Vitesse du ventilateur",
+  "labelEn": "Fan speed",
+  "unit": "%",
+  "type": "percent",
+  "exportAliases": [
+   "fan_max_speed_BRASS",
+   "fan_max_speed_HS"
+  ]
+ },
+ {
+  "key": "fan_cooling_layer_time",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Seuil de temps de couche (ventilateur au max)",
+  "labelSlicer": "Temps de couche",
+  "labelEn": "Layer time",
+  "unit": "s",
+  "type": "number",
+  "exportAliases": [
+   "fan_cooling_layer_time_BRASS",
+   "fan_cooling_layer_time_HS"
+  ]
+ },
+ {
+  "key": "slow_down_for_layer_cooling",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Impression lente pour un meilleur refroidissement des couches",
+  "labelSlicer": "Impression lente pour un meilleur refroidissement des couches",
+  "labelEn": "Slow printing down for better layer cooling",
+  "type": "bool"
+ },
+ {
+  "key": "slow_down_layer_time",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Temps de couche minimum",
+  "labelSlicer": "Temps de couche",
+  "labelEn": "Layer time",
+  "unit": "s",
+  "type": "number",
+  "exportAliases": [
+   "slow_down_layer_time_BRASS",
+   "slow_down_layer_time_HS"
+  ]
+ },
+ {
+  "key": "slow_down_min_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Vitesse d'impression minimale",
+  "labelSlicer": "Vitesse d'impression minimale",
+  "labelEn": "Min print speed",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "enable_overhang_bridge_fan",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Ventilateur forcé pour surplombs et ponts",
+  "labelSlicer": "Refroidissement forcé pour les surplombs et les ponts",
+  "labelEn": "Force cooling for overhangs and bridges",
+  "type": "bool"
+ },
+ {
+  "key": "overhang_fan_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur de pièce",
+  "label": "Vitesse du ventilateur (surplombs et ponts)",
+  "labelSlicer": "Vitesse du ventilateur pour les ponts extérieurs et les surplombs",
+  "labelEn": "Overhangs and external bridges fan speed",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "additional_cooling_fan_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur auxiliaire",
+  "label": "Vitesse du ventilateur auxiliaire",
+  "labelSlicer": "Vitesse du ventilateur",
+  "labelEn": "Fan speed",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "activate_air_filtration",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Refroidissement – Ventilateur d’extraction",
+  "label": "Activer la filtration de l’air",
+  "labelSlicer": "Activer la filtration de l’air",
+  "labelEn": "Activate air filtration",
+  "type": "bool"
+ },
+ {
+  "key": "filament_retraction_length",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Forçage des réglages – Rétraction",
+  "label": "Longueur de rétraction",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "filament_retraction_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Forçage des réglages – Rétraction",
+  "label": "Vitesse de rétraction",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "filament_deretraction_speed",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Forçage des réglages – Rétraction",
+  "label": "Vitesse de dérétraction",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "filament_z_hop",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Forçage des réglages – Rétraction",
+  "label": "Hauteur du saut en Z (Z-hop)",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "filament_retraction_minimum_travel",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Forçage des réglages – Rétraction",
+  "label": "Seuil de distance de déplacement",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "enable_pressure_advance",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Avancé",
+  "label": "Activer la Pressure Advance",
+  "labelSlicer": "Activer la Pressure Advance",
+  "labelEn": "Enable pressure advance",
+  "type": "bool"
+ },
+ {
+  "key": "pressure_advance",
+  "kind": "filament",
+  "tab": "Filament",
+  "section": "Avancé",
+  "label": "Pressure Advance",
+  "labelEn": "Pressure advance",
+  "type": "number"
+ },
+ {
+  "key": "layer_height",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Hauteur de couche",
+  "label": "Hauteur de couche",
+  "labelSlicer": "Hauteur de couche",
+  "labelEn": "Layer height",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "initial_layer_print_height",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Hauteur de couche",
+  "label": "Hauteur de la première couche",
+  "labelSlicer": "Hauteur de couche initiale",
+  "labelEn": "Initial layer height",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Défaut",
+  "labelSlicer": "Défaut",
+  "labelEn": "Default",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "initial_layer_line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Couche initiale",
+  "labelSlicer": "Couche initiale",
+  "labelEn": "Initial layer",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "outer_wall_line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Paroi extérieure",
+  "labelSlicer": "Paroi extérieure",
+  "labelEn": "Outer wall",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "inner_wall_line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Paroi intérieure",
+  "labelSlicer": "Paroi intérieure",
+  "labelEn": "Inner wall",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "top_surface_line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Surface supérieure",
+  "labelSlicer": "Surface supérieure",
+  "labelEn": "Top surface",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "sparse_infill_line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Remplissage",
+  "labelSlicer": "Remplissage",
+  "labelEn": "Sparse infill",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "internal_solid_infill_line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Remplissage plein interne",
+  "labelSlicer": "Remplissage plein interne",
+  "labelEn": "Internal solid infill",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "support_line_width",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Largeur de ligne",
+  "label": "Supports",
+  "labelSlicer": "Supports",
+  "labelEn": "Support",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "seam_position",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Couture",
+  "label": "Position de la couture",
+  "labelSlicer": "Position de la couture",
+  "labelEn": "Seam position",
+  "type": "enum",
+  "options": {
+   "nearest": "La plus proche",
+   "aligned": "Alignée",
+   "aligned_back": "Aligned back",
+   "back": "Arrière",
+   "random": "Aléatoire"
+  }
+ },
+ {
+  "key": "staggered_inner_seams",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Couture",
+  "label": "Coutures intérieures décalées",
+  "labelSlicer": "Coutures intérieures décalées",
+  "labelEn": "Staggered inner seams",
+  "type": "bool"
+ },
+ {
+  "key": "seam_gap",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Couture",
+  "label": "Écart de couture",
+  "labelSlicer": "Écart de couture",
+  "labelEn": "Seam gap",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "seam_slope_type",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Couture",
+  "label": "Couture en biseau",
+  "labelSlicer": "Couture en biseau (beta)",
+  "labelEn": "Scarf joint seam (beta)",
+  "type": "enum",
+  "options": {
+   "none": "Aucun",
+   "external": "Contour",
+   "all": "Contour et trou"
+  }
+ },
+ {
+  "key": "wipe_on_loops",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Couture",
+  "label": "Essuyage sur les boucles",
+  "labelSlicer": "Essuyer sur les boucles",
+  "labelEn": "Wipe on loops",
+  "type": "bool"
+ },
+ {
+  "key": "slice_closing_radius",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Précision",
+  "label": "Rayon de fermeture de l’écart des tranches",
+  "labelSlicer": "Rayon de fermeture de l’écart des tranches",
+  "labelEn": "Slice gap closing radius",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "resolution",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Précision",
+  "label": "Résolution",
+  "labelSlicer": "Résolution",
+  "labelEn": "Resolution",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "xy_hole_compensation",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Précision",
+  "label": "Compensation X-Y des trous",
+  "labelSlicer": "Compensation de trou X-Y",
+  "labelEn": "X-Y hole compensation",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "xy_contour_compensation",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Précision",
+  "label": "Compensation X-Y du contour",
+  "labelSlicer": "Compensation de contour X-Y",
+  "labelEn": "X-Y contour compensation",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "elefant_foot_compensation",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Précision",
+  "label": "Compensation de l'effet patte d'éléphant",
+  "labelSlicer": "Compensation de l'effet patte d'éléphant",
+  "labelEn": "Elephant foot compensation",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "elefant_foot_compensation_layers",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Précision",
+  "label": "Couches de compensation patte d’éléphant",
+  "labelSlicer": "Couches de compensation de la patte d'éléphant",
+  "labelEn": "Elephant foot compensation layers",
+  "unit": "couches",
+  "type": "number"
+ },
+ {
+  "key": "precise_outer_wall",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Précision",
+  "label": "Paroi précise",
+  "labelSlicer": "Parois précises",
+  "labelEn": "Precise wall",
+  "type": "bool"
+ },
+ {
+  "key": "ironing_type",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Lissage",
+  "label": "Type de lissage",
+  "labelSlicer": "Type de lissage",
+  "labelEn": "Ironing Type",
+  "type": "enum",
+  "options": {
+   "no ironing": "Pas de lissage",
+   "top": "Surfaces supérieures",
+   "topmost": "Surface la plus élevée",
+   "solid": "Toutes les couches pleines"
+  }
+ },
+ {
+  "key": "ironing_flow",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Lissage",
+  "label": "Débit de lissage",
+  "labelSlicer": "Débit de lissage",
+  "labelEn": "Ironing flow",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "ironing_spacing",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Lissage",
+  "label": "Espacement du lissage",
+  "labelSlicer": "Espacement des lignes de lissage",
+  "labelEn": "Ironing line spacing",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "wall_generator",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Générateur de paroi",
+  "label": "Générateur de paroi",
+  "labelSlicer": "Générateur de paroi",
+  "labelEn": "Wall generator",
+  "type": "enum",
+  "options": {
+   "classic": "Classique",
+   "arachne": "Arachné"
+  }
+ },
+ {
+  "key": "wall_sequence",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Parois et surfaces",
+  "label": "Ordre des parois",
+  "labelSlicer": "Ordre d’impression des parois",
+  "labelEn": "Walls printing order",
+  "type": "enum",
+  "options": {
+   "inner wall/outer wall": "Intérieur/Extérieur",
+   "outer wall/inner wall": "Extérieur/intérieur",
+   "inner-outer-inner wall": "Intérieur/Extérieur/Intérieur"
+  }
+ },
+ {
+  "key": "top_solid_infill_flow_ratio",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Parois et surfaces",
+  "label": "Ratio de débit de la surface supérieure",
+  "labelSlicer": "Ratio du débit des surfaces supérieures",
+  "labelEn": "Top surface flow ratio",
+  "type": "number"
+ },
+ {
+  "key": "bottom_solid_infill_flow_ratio",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Parois et surfaces",
+  "label": "Ratio de débit de la surface inférieure",
+  "labelSlicer": "Ratio du débit des surfaces inférieures",
+  "labelEn": "Bottom surface flow ratio",
+  "type": "number"
+ },
+ {
+  "key": "only_one_wall_top",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Parois et surfaces",
+  "label": "Une seule paroi sur les surfaces supérieures",
+  "labelSlicer": "Une seule paroi sur les surfaces supérieures",
+  "labelEn": "Only one wall on top surfaces",
+  "type": "bool"
+ },
+ {
+  "key": "reduce_crossing_wall",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Parois et surfaces",
+  "label": "Éviter de traverser les parois",
+  "labelSlicer": "Évitez de traverser les parois",
+  "labelEn": "Avoid crossing walls",
+  "type": "bool"
+ },
+ {
+  "key": "bridge_flow",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Ponts",
+  "label": "Débit des ponts",
+  "labelSlicer": "Débit des ponts",
+  "labelEn": "Bridge flow ratio",
+  "type": "number"
+ },
+ {
+  "key": "internal_bridge_flow",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Ponts",
+  "label": "Débit des ponts internes",
+  "labelSlicer": "Ratio de débit du pont interne",
+  "labelEn": "Internal bridge flow ratio",
+  "type": "number"
+ },
+ {
+  "key": "bridge_density",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Ponts",
+  "label": "Densité des ponts",
+  "labelSlicer": "Densité du pont externe",
+  "labelEn": "External bridge density",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "thick_bridges",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Ponts",
+  "label": "Ponts externes épais",
+  "labelSlicer": "Ponts extérieurs épais",
+  "labelEn": "Thick external bridges",
+  "type": "bool"
+ },
+ {
+  "key": "thick_internal_bridges",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Ponts",
+  "label": "Ponts internes épais",
+  "labelSlicer": "Ponts internes épais",
+  "labelEn": "Thick internal bridges",
+  "type": "bool"
+ },
+ {
+  "key": "detect_overhang_wall",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Surplombs",
+  "label": "Détecter les parois en surplomb",
+  "labelSlicer": "Détecter une paroi en surplomb",
+  "labelEn": "Detect overhang wall",
+  "type": "bool"
+ },
+ {
+  "key": "extra_perimeters_on_overhangs",
+  "kind": "process",
+  "tab": "Qualité",
+  "section": "Surplombs",
+  "label": "Parois supplémentaires sur les surplombs",
+  "labelSlicer": "Parois supplémentaires sur les surplombs",
+  "labelEn": "Extra perimeters on overhangs",
+  "type": "bool"
+ },
+ {
+  "key": "wall_loops",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Parois",
+  "label": "Nombre de parois",
+  "labelSlicer": "Nombre de parois",
+  "labelEn": "Wall loops",
+  "type": "number"
+ },
+ {
+  "key": "detect_thin_wall",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Parois",
+  "label": "Détecter les parois fines",
+  "labelSlicer": "Détecter les parois fines",
+  "labelEn": "Detect thin wall",
+  "type": "bool"
+ },
+ {
+  "key": "top_shell_layers",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Coques supérieures/inférieures",
+  "label": "Couches supérieures",
+  "labelSlicer": "Couches supérieures de la coque",
+  "labelEn": "Top shell layers",
+  "unit": "couches",
+  "type": "number"
+ },
+ {
+  "key": "top_shell_thickness",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Coques supérieures/inférieures",
+  "label": "Épaisseur de la coque supérieure",
+  "labelSlicer": "Épaisseur de la coque supérieure",
+  "labelEn": "Top shell thickness",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "bottom_shell_layers",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Coques supérieures/inférieures",
+  "label": "Couches inférieures",
+  "labelSlicer": "Couches inférieures de la coque",
+  "labelEn": "Bottom shell layers",
+  "unit": "couches",
+  "type": "number"
+ },
+ {
+  "key": "bottom_shell_thickness",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Coques supérieures/inférieures",
+  "label": "Épaisseur de la coque inférieure",
+  "labelSlicer": "Épaisseur de la coque inférieure",
+  "labelEn": "Bottom shell thickness",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "top_surface_pattern",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Coques supérieures/inférieures",
+  "label": "Motif de surface supérieure",
+  "labelSlicer": "Motif de surface supérieure",
+  "labelEn": "Top surface pattern",
+  "type": "enum",
+  "options": {
+   "monotonic": "Monotone",
+   "monotonicline": "Ligne monotone",
+   "rectilinear": "Rectiligne",
+   "alignedrectilinear": "Rectiligne Aligné",
+   "concentric": "Concentrique",
+   "hilbertcurve": "Courbe de Hilbert",
+   "archimedeanchords": "Spirale d'Archimède",
+   "octagramspiral": "Spirale Octagramme"
+  }
+ },
+ {
+  "key": "bottom_surface_pattern",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Coques supérieures/inférieures",
+  "label": "Motif de surface inférieure",
+  "labelSlicer": "Motif de surface inférieure",
+  "labelEn": "Bottom surface pattern",
+  "type": "enum",
+  "options": {
+   "monotonic": "Monotone",
+   "monotonicline": "Ligne monotone",
+   "rectilinear": "Rectiligne",
+   "alignedrectilinear": "Rectiligne Aligné",
+   "concentric": "Concentrique",
+   "hilbertcurve": "Courbe de Hilbert",
+   "archimedeanchords": "Spirale d'Archimède",
+   "octagramspiral": "Spirale Octagramme"
+  }
+ },
+ {
+  "key": "sparse_infill_density",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Remplissage",
+  "label": "Densité de remplissage",
+  "labelSlicer": "Densité de remplissage",
+  "labelEn": "Sparse infill density",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "sparse_infill_pattern",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Remplissage",
+  "label": "Motif de remplissage",
+  "labelSlicer": "Motif de remplissage",
+  "labelEn": "Sparse infill pattern",
+  "type": "enum",
+  "options": {
+   "rectilinear": "Rectiligne",
+   "alignedrectilinear": "Rectiligne Aligné",
+   "zigzag": "Zig Zag",
+   "crosszag": "Cross Zag",
+   "lockedzag": "Locked Zag",
+   "line": "Ligne",
+   "grid": "Grille",
+   "triangles": "Triangles",
+   "tri-hexagon": "Tri-hexagone",
+   "cubic": "Cubique",
+   "adaptivecubic": "Cubique adaptatif",
+   "quartercubic": "Quartier Cubique",
+   "supportcubic": "Support Cubique",
+   "lightning": "Lightning",
+   "honeycomb": "Nid d'abeille",
+   "3dhoneycomb": "Nid d'abeille 3D",
+   "lateral-honeycomb": "Lateral Honeycomb",
+   "lateral-lattice": "Treillis 2D",
+   "crosshatch": "Quadrillage",
+   "tpmsd": "TPMS-D",
+   "tpmsfk": "TPMS-FK",
+   "gyroid": "Gyroïde",
+   "concentric": "Concentrique",
+   "hilbertcurve": "Courbe de Hilbert",
+   "archimedeanchords": "Spirale d'Archimède",
+   "octagramspiral": "Spirale Octagramme"
+  }
+ },
+ {
+  "key": "internal_solid_infill_pattern",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Remplissage",
+  "label": "Motif du remplissage plein interne",
+  "labelSlicer": "Motif de remplissage plein interne",
+  "labelEn": "Internal solid infill pattern",
+  "type": "enum",
+  "options": {
+   "monotonic": "Monotone",
+   "monotonicline": "Ligne monotone",
+   "rectilinear": "Rectiligne",
+   "alignedrectilinear": "Rectiligne Aligné",
+   "concentric": "Concentrique",
+   "hilbertcurve": "Courbe de Hilbert",
+   "archimedeanchords": "Spirale d'Archimède",
+   "octagramspiral": "Spirale Octagramme"
+  }
+ },
+ {
+  "key": "infill_wall_overlap",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Remplissage",
+  "label": "Chevauchement remplissage/paroi",
+  "labelSlicer": "Chevauchement de remplissage/paroi",
+  "labelEn": "Infill/Wall overlap",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "top_bottom_infill_wall_overlap",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Remplissage",
+  "label": "Chevauchement remplissage plein/paroi",
+  "labelSlicer": "Chevauchement du remplissage ou de la paroi supérieur(e)/inférieur(e)",
+  "labelEn": "Top/Bottom solid infill/wall overlap",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "ensure_vertical_shell_thickness",
+  "kind": "process",
+  "tab": "Solidité",
+  "section": "Avancé",
+  "label": "Garantir l’épaisseur verticale de la coque",
+  "labelSlicer": "Assurer l’épaisseur de la coque verticale",
+  "labelEn": "Ensure vertical shell thickness",
+  "type": "enum",
+  "options": {
+   "none": "Aucun",
+   "ensure_critical_only": "Critique seulement",
+   "ensure_moderate": "Modéré",
+   "ensure_all": "Tous"
+  }
+ },
+ {
+  "key": "initial_layer_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de couche initiale",
+  "label": "Couche initiale",
+  "labelSlicer": "Couche initiale",
+  "labelEn": "Initial layer",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "initial_layer_infill_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de couche initiale",
+  "label": "Remplissage de la couche initiale",
+  "labelSlicer": "Remplissage de la couche initiale",
+  "labelEn": "Initial layer infill",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "outer_wall_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Paroi extérieure",
+  "labelSlicer": "Paroi extérieure",
+  "labelEn": "Outer wall",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "inner_wall_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Paroi intérieure",
+  "labelSlicer": "Paroi intérieure",
+  "labelEn": "Inner wall",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "small_perimeter_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Petits périmètres",
+  "labelSlicer": "Petits périmètres",
+  "labelEn": "Small perimeters",
+  "unit": "%",
+  "type": "percent"
+ },
+ {
+  "key": "sparse_infill_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Remplissage",
+  "labelSlicer": "Remplissage",
+  "labelEn": "Sparse infill",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "internal_solid_infill_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Remplissage plein interne",
+  "labelSlicer": "Remplissage plein interne",
+  "labelEn": "Internal solid infill",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "top_surface_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Surface supérieure",
+  "labelSlicer": "Surface supérieure",
+  "labelEn": "Top surface",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "gap_infill_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Remplissage d'espace",
+  "labelSlicer": "Remplissage d'espace",
+  "labelEn": "Gap infill",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "ironing_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Lissage",
+  "labelSlicer": "Vitesse de lissage",
+  "labelEn": "Ironing speed",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "support_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Supports",
+  "labelSlicer": "Supports",
+  "labelEn": "Support",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "support_interface_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Autres couches",
+  "label": "Interface de support",
+  "labelSlicer": "Interface de support",
+  "labelEn": "Support interface",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "bridge_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Pont externe",
+  "labelSlicer": "Externe",
+  "labelEn": "External",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "internal_bridge_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Pont interne",
+  "labelSlicer": "Interne",
+  "labelEn": "Internal",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "enable_overhang_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Ralentir pour le surplomb",
+  "labelSlicer": "Ralentir pour le surplomb",
+  "labelEn": "Slow down for overhang",
+  "type": "bool"
+ },
+ {
+  "key": "overhang_1_4_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Surplomb 10-25 %",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "overhang_2_4_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Surplomb 25-50 %",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "overhang_3_4_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Surplomb 50-75 %",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "overhang_4_4_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Surplomb 75-100 %",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "slowdown_for_curled_perimeters",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de surplomb",
+  "label": "Ralentir lors des périmètres courbés",
+  "labelSlicer": "Ralentir lors des périmètres courbés",
+  "labelEn": "Slow down for curled perimeters",
+  "type": "bool"
+ },
+ {
+  "key": "travel_speed",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Vitesse de déplacement",
+  "label": "Déplacement",
+  "labelSlicer": "Déplacement",
+  "labelEn": "Travel",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "default_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Défaut",
+  "labelSlicer": "Impression normale",
+  "labelEn": "Normal printing",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "outer_wall_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Paroi extérieure",
+  "labelSlicer": "Paroi extérieure",
+  "labelEn": "Outer wall",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "inner_wall_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Paroi intérieure",
+  "labelSlicer": "Paroi intérieure",
+  "labelEn": "Inner wall",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "initial_layer_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Couche initiale",
+  "labelSlicer": "Couche initiale",
+  "labelEn": "Initial layer",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "top_surface_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Surface supérieure",
+  "labelSlicer": "Surface supérieure",
+  "labelEn": "Top surface",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "sparse_infill_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Remplissage",
+  "labelSlicer": "Remplissage",
+  "labelEn": "Sparse infill",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "internal_solid_infill_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Remplissage plein interne",
+  "labelSlicer": "Remplissage plein interne",
+  "labelEn": "Internal solid infill",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "bridge_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Pont",
+  "labelSlicer": "Pont",
+  "labelEn": "Bridge",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "travel_acceleration",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Accélération",
+  "label": "Déplacement",
+  "labelSlicer": "Déplacement",
+  "labelEn": "Travel",
+  "unit": "mm/s²",
+  "type": "number"
+ },
+ {
+  "key": "default_jerk",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Jerk (X-Y)",
+  "label": "Défaut",
+  "labelSlicer": "Défaut",
+  "labelEn": "Default",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "outer_wall_jerk",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Jerk (X-Y)",
+  "label": "Paroi extérieure",
+  "labelSlicer": "Paroi extérieure",
+  "labelEn": "Outer wall",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "inner_wall_jerk",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Jerk (X-Y)",
+  "label": "Paroi intérieure",
+  "labelSlicer": "Paroi intérieure",
+  "labelEn": "Inner wall",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "infill_jerk",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Jerk (X-Y)",
+  "label": "Remplissage",
+  "labelSlicer": "Remplissage",
+  "labelEn": "Infill",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "top_surface_jerk",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Jerk (X-Y)",
+  "label": "Surface supérieure",
+  "labelSlicer": "Surface supérieure",
+  "labelEn": "Top surface",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "initial_layer_jerk",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Jerk (X-Y)",
+  "label": "Couche initiale",
+  "labelSlicer": "Couche initiale",
+  "labelEn": "Initial layer",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "travel_jerk",
+  "kind": "process",
+  "tab": "Vitesse",
+  "section": "Jerk (X-Y)",
+  "label": "Déplacement",
+  "labelSlicer": "Déplacement",
+  "labelEn": "Travel",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "enable_support",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Supports",
+  "label": "Activer les supports",
+  "labelSlicer": "Activer les supports",
+  "labelEn": "Enable support",
+  "type": "bool"
+ },
+ {
+  "key": "support_type",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Supports",
+  "label": "Type",
+  "labelSlicer": "Type",
+  "labelEn": "Type",
+  "type": "enum",
+  "options": {
+   "normal(auto)": "Normal (auto)",
+   "tree(auto)": "Arbre (auto)",
+   "normal(manual)": "Normal (manuel)",
+   "tree(manual)": "Arbre (manuel)"
+  }
+ },
+ {
+  "key": "support_style",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Supports",
+  "label": "Style",
+  "labelSlicer": "Style",
+  "labelEn": "Style",
+  "type": "enum",
+  "options": {
+   "default": "Défaut (Grille/Organique)",
+   "grid": "Grille",
+   "snug": "Ajusté",
+   "organic": "Arborescents Organiques",
+   "tree_slim": "Arborescent Fin",
+   "tree_strong": "Arborescent Fort",
+   "tree_hybrid": "Arborescent Hybride"
+  }
+ },
+ {
+  "key": "support_threshold_angle",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Supports",
+  "label": "Angle de seuil",
+  "labelSlicer": "Angle de seuil",
+  "labelEn": "Threshold angle",
+  "unit": "°",
+  "type": "number"
+ },
+ {
+  "key": "support_on_build_plate_only",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Supports",
+  "label": "Sur plateau uniquement",
+  "labelSlicer": "Sur plateau uniquement",
+  "labelEn": "On build plate only",
+  "type": "bool"
+ },
+ {
+  "key": "support_top_z_distance",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Distance Z supérieure",
+  "labelSlicer": "Distance Z supérieure",
+  "labelEn": "Top Z distance",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "support_bottom_z_distance",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Distance Z inférieure",
+  "labelSlicer": "Distance Z inférieure",
+  "labelEn": "Bottom Z distance",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "support_object_xy_distance",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Distance support/objet XY",
+  "labelSlicer": "Distance support/objet xy",
+  "labelEn": "Support/object xy distance",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "support_interface_top_layers",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Couches d'interface supérieures",
+  "labelSlicer": "Couches d'interface supérieures",
+  "labelEn": "Top interface layers",
+  "unit": "couches",
+  "type": "number"
+ },
+ {
+  "key": "support_interface_bottom_layers",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Couches d'interface inférieures",
+  "labelSlicer": "Couches d'interface inférieures",
+  "labelEn": "Bottom interface layers",
+  "unit": "couches",
+  "type": "number"
+ },
+ {
+  "key": "support_interface_spacing",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Espacement de l'interface supérieure",
+  "labelSlicer": "Espacement de l'interface supérieure",
+  "labelEn": "Top interface spacing",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "support_base_pattern",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Motif de base",
+  "labelSlicer": "Motif de base",
+  "labelEn": "Base pattern",
+  "type": "enum",
+  "options": {
+   "default": "Défaut",
+   "rectilinear": "Rectiligne",
+   "rectilinear-grid": "Grille rectiligne",
+   "honeycomb": "Nid d'abeille",
+   "lightning": "Lightning",
+   "hollow": "Creux"
+  }
+ },
+ {
+  "key": "support_base_pattern_spacing",
+  "kind": "process",
+  "tab": "Supports",
+  "section": "Avancé",
+  "label": "Espacement du motif de base",
+  "labelSlicer": "Espacement du motif de base",
+  "labelEn": "Base pattern spacing",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "skirt_loops",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Jupe",
+  "label": "Boucles de la jupe",
+  "labelSlicer": "Boucles de la jupe",
+  "labelEn": "Skirt loops",
+  "unit": "boucles",
+  "type": "number"
+ },
+ {
+  "key": "skirt_distance",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Jupe",
+  "label": "Distance de la jupe",
+  "labelSlicer": "Distance de la jupe",
+  "labelEn": "Skirt distance",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "skirt_speed",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Jupe",
+  "label": "Vitesse de la jupe",
+  "labelSlicer": "Vitesse de la jupe",
+  "labelEn": "Skirt speed",
+  "unit": "mm/s",
+  "type": "number"
+ },
+ {
+  "key": "brim_type",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Bordure",
+  "label": "Type de bordure",
+  "labelSlicer": "Type de bordure",
+  "labelEn": "Brim type",
+  "type": "enum",
+  "options": {
+   "auto_brim": "Auto",
+   "brim_ears": "Oreilles de souris",
+   "outer_only": "Extérieur uniquement",
+   "inner_only": "Intérieur uniquement",
+   "outer_and_inner": "Extérieur et intérieur",
+   "no_brim": "Pas de bordure"
+  }
+ },
+ {
+  "key": "brim_width",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Bordure",
+  "label": "Largeur de la bordure",
+  "labelSlicer": "Largeur de la bordure",
+  "labelEn": "Brim width",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "brim_object_gap",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Bordure",
+  "label": "Écart bordure-objet",
+  "labelSlicer": "Écart bord-objet",
+  "labelEn": "Brim-object gap",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "enable_prime_tower",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Tour d’amorçage",
+  "label": "Activer la tour d’amorçage",
+  "labelSlicer": "Activer",
+  "labelEn": "Enable",
+  "type": "bool"
+ },
+ {
+  "key": "print_sequence",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Mode spécial",
+  "label": "Séquence d'impression",
+  "labelSlicer": "Séquence d'impression",
+  "labelEn": "Print sequence",
+  "type": "enum",
+  "options": {
+   "by layer": "Par couche",
+   "by object": "Par objet"
+  }
+ },
+ {
+  "key": "spiral_mode",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Mode spécial",
+  "label": "Mode vase (spirale)",
+  "labelSlicer": "Vase spirale",
+  "labelEn": "Spiral vase",
+  "type": "bool"
+ },
+ {
+  "key": "fuzzy_skin",
+  "kind": "process",
+  "tab": "Autres",
+  "section": "Surface irrégulière (peau floue)",
+  "label": "Surface irrégulière",
+  "labelSlicer": "Surface Irrégulière",
+  "labelEn": "Fuzzy Skin",
+  "type": "enum",
+  "options": {
+   "none": "Aucun",
+   "external": "Contour",
+   "all": "Contour et trou",
+   "allwalls": "Toutes les parois"
+  }
+ }
+]

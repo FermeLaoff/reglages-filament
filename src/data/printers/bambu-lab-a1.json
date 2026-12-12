@@ -1,0 +1,50 @@
+{
+  "id": "bambu-lab-a1",
+  "brand": "Bambu Lab",
+  "model": "A1",
+  "nozzleDiameters": [
+    0.4
+  ],
+  "defaultNozzle": 0.4,
+  "extruder": "direct",
+  "enclosure": "ouverte",
+  "multiMaterial": {
+    "name": "AMS lite",
+    "optional": true
+  },
+  "nozzleMaterial": "inox",
+  "buildPlate": "PEI texturé",
+  "limits": {
+    "maxNozzleTemp": 300,
+    "maxBedTemp": 100,
+    "maxSpeed": 500,
+    "maxAcceleration": 12000,
+    "minLayerHeight": 0.08,
+    "maxLayerHeight": 0.28
+  },
+  "orca": {
+    "slicer": "OrcaSlicer",
+    "printerName": {
+      "0.4": "Bambu Lab A1 0.4 nozzle"
+    },
+    "processInherits": {
+      "0.4": "0.20mm Standard @BBL A1"
+    },
+    "nozzleVariants": [],
+    "presetVersion": "02.08.00.16",
+    "filamentInherits": {
+      "PLA": "Generic PLA @BBL A1",
+      "PETG": "Generic PETG @BBL A1",
+      "TPU": "Generic TPU @BBL A1",
+      "ABS": "Generic ABS @BBL A1",
+      "ASA": "Generic ASA @BBL A1",
+      "PA": "Generic PA @BBL A1",
+      "PC": "Generic PC @BBL A1"
+    }
+  },
+  "reference": {
+    "0.4": "standard-bambu-lab-a1-0.4.json"
+  },
+  "source": "Profils OrcaSlicer (BBL, version 02.08.00.16) pour les limites machine et le processus Standard ; enceinte, multi-matériaux, températures max et matière de buse d'après la fiche constructeur (à confirmer).",
+  "confidence": "moyenne"
+}

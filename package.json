@@ -1,0 +1,34 @@
+{
+  "name": "preset-filament",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Générateur de presets filament + processus cohérents pour Anycubic Slicer Next (OrcaSlicer)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo": "vite-node scripts/demo.ts --"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-node": "^3.0.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "license": "AGPL-3.0-or-later"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "generic-pa",
+  "brand": "Générique",
+  "model": "PA générique",
+  "material": "PA",
+  "abrasive": false,
+  "manufacturer": {},
+  "source": "Aucune donnée fabricant : valeurs de la base générique de l'outil.",
+  "confidence": "moyenne"
+}

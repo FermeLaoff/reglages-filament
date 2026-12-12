@@ -1,0 +1,33 @@
+{
+  "id": "PETG",
+  "label": "PETG",
+  "flexible": false,
+  "abrasive": false,
+  "orcaType": "PETG",
+  "_source": "Valeurs génériques de l'outil (fiches fabricants courantes, profil système Anycubic PETG @ Kobra S1).",
+  "nozzleTemp": { "min": 230, "max": 260 },
+  "bedTemp": { "min": 70, "max": 85 },
+  "printSpeed": { "min": 30, "max": 200 },
+  "maxVolumetricSpeed": 9,
+  "density": 1.27,
+  "flowRatio": 0.95,
+  "tempPosition": 0.55,
+  "bedPosition": 0.35,
+  "firstLayerNozzleDelta": 5,
+  "firstLayerBedDelta": 5,
+  "firstLayerSpeed": 40,
+  "speedFractions": { "outer": 0.6, "inner": 0.85, "infill": 1.0, "solid": 0.85, "top": 0.6, "gap": 0.75, "support": 0.6, "supportInterface": 0.4, "bridge": 0.2 },
+  "travelSpeed": 300,
+  "acceleration": { "default": 6000, "outer": 3000, "inner": 5000, "top": 2000, "infill": 6000, "solid": 5000, "initial": 500, "bridge": 3000, "travel": 8000 },
+  "jerk": 9,
+  "fan": { "min": 30, "max": 60, "noFanFirstLayers": 3, "auxiliary": 0, "overhang": 90, "layerTimeForMax": 30, "minLayerTime": 12, "slowDownMinSpeed": 20 },
+  "retraction": {
+    "direct": { "length": 1.0, "speed": 35, "deretractSpeed": 30, "zHop": 0.2, "minTravel": 2 },
+    "bowden": { "length": 5.0, "speed": 40, "deretractSpeed": 30, "zHop": 0.2, "minTravel": 2 }
+  },
+  "pressureAdvance": { "enable": true, "value": 0.056 },
+  "drying": { "tempC": "65", "hours": "4-6" },
+  "enclosure": "inutile",
+  "bedRelease": "colle-conseillee",
+  "elephantFoot": 0.1
+}
