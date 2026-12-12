@@ -26,7 +26,7 @@ for p in cat:
         st = 'absent'
     rows.append(dict(kind=p['kind'], tab=p['tab'], section=p['section'], key=k, label=p['label'], type=p['type'], unit=p.get('unit') or '',
                      status=st, value='' if not s else str(s['value']), reason='' if not s else s['reason'],
-                     verified=k in known or bool(p.get('v2007')), beta=bool(p.get('beta'))))
+                     verified=k in known or bool(p.get('v2007')) or bool(p.get('seen2007')), beta=bool(p.get('beta'))))
 json.dump(rows, open(os.path.join(os.path.dirname(sys.argv[1]), 'coverage-rows.json'), 'w'), ensure_ascii=False)
 from collections import OrderedDict
 agg = OrderedDict()
@@ -38,5 +38,5 @@ tot = {k: sum(a[k] for a in agg.values()) for k in ['total', 'règle', 'défaut 
 for t, a in agg.items():
     print(f"{t:42s} {a['total']:3d} | règle {a['règle']:3d} | défaut {a['défaut justifié']:3d} | figé {a['figé']:3d} | absent {a['absent']:3d} | {100*(a['règle']+a['défaut justifié'])/a['total']:5.1f}% couverts")
 print(tot, f"{100*(tot['règle']+tot['défaut justifié'])/tot['total']:.1f}%")
-print('non vérifiés contre 2.0.0.7 (lot 1):', [r['key'] for r in rows if not r['verified'] and r['tab'] in ('Qualité','Solidité')])
+print('non vérifiés contre 2.0.0.7:', {t: [r['key'] for r in rows if not r['verified'] and r['tab'] == t] for t in ('Qualité','Solidité','Supports')})
 json.dump({'tabs': agg, 'total': tot}, open(os.path.join(os.path.dirname(sys.argv[1]), 'coverage-summary.json'), 'w'), ensure_ascii=False)

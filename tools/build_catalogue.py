@@ -125,6 +125,22 @@ ALIASES = {'textured_plate_temp': PLATES, 'textured_plate_temp_initial_layer': [
 ALIASES.update({k: [k + s for s in NOZ] for k in ['nozzle_temperature', 'nozzle_temperature_initial_layer', 'fan_min_speed',
                                               'fan_max_speed', 'fan_cooling_layer_time', 'slow_down_layer_time']})
 
+# Libellés et groupes relevés sur des captures d'Anycubic Slicer Next 2.0.0.7 (prioritaires sur les sources publiques)
+LABEL_2007 = {
+    'support_remove_small_overhang': 'Ignorer les petits surplombs',
+    'support_ironing': 'Lissage de l\'interface de support',
+    'support_object_first_layer_gap': 'Écart de première couche support/objet',
+}
+GROUP_2007 = {'Support ironing': 'Lissage de support'}
+# Clés vues sur ces captures (onglet Supports)
+SEEN_2007 = {'enable_support', 'support_type', 'support_style', 'support_threshold_angle', 'support_threshold_overlap',
+             'raft_first_layer_density', 'raft_first_layer_expansion', 'support_on_build_plate_only', 'support_remove_small_overhang',
+             'raft_layers', 'support_filament', 'support_interface_filament', 'support_ironing', 'support_top_z_distance',
+             'support_bottom_z_distance', 'tree_support_wall_count', 'support_base_pattern', 'support_base_pattern_spacing',
+             'support_angle', 'support_interface_top_layers', 'support_interface_bottom_layers', 'support_interface_pattern',
+             'support_interface_spacing', 'support_bottom_interface_spacing', 'support_expansion', 'support_object_xy_distance',
+             'support_object_first_layer_gap', 'bridge_no_support'}
+
 catalogue = []
 for kind, fn in (('process', 'TabPrint::build'), ('filament', 'TabFilament::build')):
     for r in build_section(fn):
@@ -134,10 +150,11 @@ for kind, fn in (('process', 'TabPrint::build'), ('filament', 'TabFilament::buil
             d = dict(defs[r['key'][9:]])
         if not d or d['mode'] == 'comDevelop':
             continue
-        page, group = T(r['page']), T(r['group'] or r['page'])
+        page, group = T(r['page']), GROUP_2007.get(r['group']) or T(r['group'] or r['page'])
         label = T(d['label']) or T(d['full']) or r['key']
         if r['page'] == 'Setting Overrides' and d.get('full'):
             label = T(d['full'])
+        label = LABEL_2007.get(r['key'], label)
         if not re.search(r'[A-Za-zÀ-ÿ]', label or ''):
             label = f'{group} {label}'  # ex. « Vitesse de surplomb (10%, 25%) »
         entry = {
@@ -150,6 +167,7 @@ for kind, fn in (('process', 'TabPrint::build'), ('filament', 'TabFilament::buil
             'beta': bool(label and 'beta' in label.lower()) or None,
             'exportAliases': ALIASES.get(r['key']),
             'slicerDefault': d['default'],
+            'seen2007': r['key'] in SEEN_2007 or None,
         }
         if entry['type'] == 'enum' and not entry['options']:
             raise SystemExit(f"options manquantes pour {r['key']}")

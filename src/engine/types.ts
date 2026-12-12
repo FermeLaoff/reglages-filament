@@ -212,6 +212,8 @@ export interface ParamMeta {
   beta?: boolean;
   /** Clé relevée dans un export de la version 2.0.0.7, absente des sources publiques. */
   v2007?: boolean;
+  /** Paramètre vu sur une capture d'Anycubic Slicer Next 2.0.0.7. */
+  seen2007?: boolean;
   /** Valeur par défaut du slicer (PrintConfig.cpp), sous forme de texte. */
   slicerDefault?: string;
 }

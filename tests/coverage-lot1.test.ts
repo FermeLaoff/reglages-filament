@@ -68,3 +68,43 @@ describe('lot 1 : Qualité et Solidité', () => {
     expect(v('enable_extra_bridge_layer')).toBe('internal_bridge_only');
   });
 });
+
+describe('lot 2 : Supports', () => {
+  const LOT2 = params.filter((p) => p.kind === 'process' && p.tab === 'Supports');
+  it('le catalogue contient les 49 paramètres de l’onglet', () => expect(LOT2).toHaveLength(49));
+
+  for (const { id, filamentId } of MATERIALS) {
+    it(`${filamentId} : chaque paramètre est généré, justifié et exporté`, () => {
+      const r = generate({ printer: kobraS1(), filament: { filamentId, material: id }, objective: 'equilibre', layerHeight: 0.2 });
+      const json = exportProcessPreset(r).json;
+      for (const p of LOT2) {
+        const s = r.settings.find((x) => x.key === p.key);
+        expect(s, p.key).toBeDefined();
+        expect(s!.reason.length, p.key).toBeGreaterThan(20);
+        expect(s!.reason, p.key).not.toMatch(/^Valeur Standard/);
+        expect(json[p.key], `export ${p.key}`).toBeDefined();
+        if (p.type === 'enum') expect(Object.keys(p.options!), p.key).toContain(String(s!.value));
+      }
+    });
+  }
+
+  it('TPU : supports réglés pour s’arracher (écarts, interface aérée, branches moins denses)', () => {
+    const r = generate(tpu95Input());
+    const n = (k: string) => Number(r.settings.find((s) => s.key === k)!.value);
+    expect(n('support_top_z_distance')).toBeGreaterThanOrEqual(0.3);
+    expect(n('support_bottom_z_distance')).toBeGreaterThanOrEqual(0.3);
+    expect(n('support_object_xy_distance')).toBeGreaterThanOrEqual(0.6);
+    expect(n('support_interface_spacing')).toBeGreaterThan(0.5);
+    expect(n('support_bottom_interface_spacing')).toBeGreaterThan(0.5);
+    expect(n('tree_support_top_rate')).toBeLessThan(30);
+    expect(n('support_object_first_layer_gap')).toBeGreaterThan(0.2);
+    expect(r.settings.find((s) => s.key === 'enable_support')!.value).toBe(false);
+  });
+
+  it('libellés relevés sur Anycubic Slicer Next 2.0.0.7', () => {
+    const label = (k: string) => params.find((p) => p.key === k)!.label;
+    expect(label('support_remove_small_overhang')).toBe('Ignorer les petits surplombs');
+    expect(label('support_object_first_layer_gap')).toBe('Écart de première couche support/objet');
+    expect(params.find((p) => p.key === 'support_ironing')!.section).toBe('Lissage de support');
+  });
+});

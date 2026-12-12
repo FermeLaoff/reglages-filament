@@ -1992,7 +1992,8 @@
   "label": "Activer les supports",
   "labelEn": "Enable support",
   "type": "bool",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_type",
@@ -2008,7 +2009,8 @@
    "normal(manual)": "Normal (manuel)",
    "tree(manual)": "Arbre (manuel)"
   },
-  "slicerDefault": "normal(auto)"
+  "slicerDefault": "normal(auto)",
+  "seen2007": true
  },
  {
   "key": "support_style",
@@ -2027,7 +2029,8 @@
    "tree_strong": "Arborescent Fort",
    "tree_hybrid": "Arborescent Hybride"
   },
-  "slicerDefault": "default"
+  "slicerDefault": "default",
+  "seen2007": true
  },
  {
   "key": "support_threshold_angle",
@@ -2038,7 +2041,8 @@
   "labelEn": "Threshold angle",
   "unit": "°",
   "type": "number",
-  "slicerDefault": "30"
+  "slicerDefault": "30",
+  "seen2007": true
  },
  {
   "key": "support_threshold_overlap",
@@ -2049,7 +2053,8 @@
   "labelEn": "Threshold overlap",
   "unit": "mm ou %",
   "type": "floatOrPercent",
-  "slicerDefault": "50%"
+  "slicerDefault": "50%",
+  "seen2007": true
  },
  {
   "key": "raft_first_layer_density",
@@ -2060,7 +2065,8 @@
   "labelEn": "Initial layer density",
   "unit": "%",
   "type": "percent",
-  "slicerDefault": "90%"
+  "slicerDefault": "90%",
+  "seen2007": true
  },
  {
   "key": "raft_first_layer_expansion",
@@ -2071,7 +2077,8 @@
   "labelEn": "Initial layer expansion",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "2"
+  "slicerDefault": "2",
+  "seen2007": true
  },
  {
   "key": "support_on_build_plate_only",
@@ -2081,7 +2088,8 @@
   "label": "Sur plateau uniquement",
   "labelEn": "On build plate only",
   "type": "bool",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_critical_regions_only",
@@ -2098,10 +2106,11 @@
   "kind": "process",
   "tab": "Supports",
   "section": "Supports",
-  "label": "Supprimer les petits surplombs",
+  "label": "Ignorer les petits surplombs",
   "labelEn": "Remove small overhangs",
   "type": "bool",
-  "slicerDefault": "1"
+  "slicerDefault": "1",
+  "seen2007": true
  },
  {
   "key": "raft_layers",
@@ -2112,7 +2121,8 @@
   "labelEn": "Raft layers",
   "unit": "couches",
   "type": "number",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "raft_contact_distance",
@@ -2133,7 +2143,8 @@
   "label": "Support/base du radeau",
   "labelEn": "Support/raft base",
   "type": "number",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_interface_filament",
@@ -2143,7 +2154,8 @@
   "label": "Support/base d'interface",
   "labelEn": "Support/raft interface",
   "type": "number",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_interface_not_for_body",
@@ -2159,17 +2171,18 @@
   "key": "support_ironing",
   "kind": "process",
   "tab": "Supports",
-  "section": "Support ironing",
-  "label": "Ironing Support Interface",
+  "section": "Lissage de support",
+  "label": "Lissage de l'interface de support",
   "labelEn": "Ironing Support Interface",
   "type": "bool",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_ironing_pattern",
   "kind": "process",
   "tab": "Supports",
-  "section": "Support ironing",
+  "section": "Lissage de support",
   "label": "Support Ironing Pattern",
   "labelEn": "Support Ironing Pattern",
   "type": "enum",
@@ -2183,7 +2196,7 @@
   "key": "support_ironing_flow",
   "kind": "process",
   "tab": "Supports",
-  "section": "Support ironing",
+  "section": "Lissage de support",
   "label": "Support Ironing flow",
   "labelEn": "Support Ironing flow",
   "unit": "%",
@@ -2194,7 +2207,7 @@
   "key": "support_ironing_spacing",
   "kind": "process",
   "tab": "Supports",
-  "section": "Support ironing",
+  "section": "Lissage de support",
   "label": "Support Ironing line spacing",
   "labelEn": "Support Ironing line spacing",
   "unit": "mm",
@@ -2210,7 +2223,8 @@
   "labelEn": "Top Z distance",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "0.2"
+  "slicerDefault": "0.2",
+  "seen2007": true
  },
  {
   "key": "support_bottom_z_distance",
@@ -2221,7 +2235,8 @@
   "labelEn": "Bottom Z distance",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "0.2"
+  "slicerDefault": "0.2",
+  "seen2007": true
  },
  {
   "key": "tree_support_wall_count",
@@ -2231,7 +2246,8 @@
   "label": "Boucles de paroi de support",
   "labelEn": "Support wall loops",
   "type": "number",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_base_pattern",
@@ -2249,7 +2265,8 @@
    "lightning": "Lightning",
    "hollow": "Creux"
   },
-  "slicerDefault": "default"
+  "slicerDefault": "default",
+  "seen2007": true
  },
  {
   "key": "support_base_pattern_spacing",
@@ -2260,7 +2277,8 @@
   "labelEn": "Base pattern spacing",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "2.5"
+  "slicerDefault": "2.5",
+  "seen2007": true
  },
  {
   "key": "support_angle",
@@ -2271,7 +2289,8 @@
   "labelEn": "Pattern angle",
   "unit": "°",
   "type": "number",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_interface_top_layers",
@@ -2282,7 +2301,8 @@
   "labelEn": "Top interface layers",
   "unit": "couches",
   "type": "number",
-  "slicerDefault": "3"
+  "slicerDefault": "3",
+  "seen2007": true
  },
  {
   "key": "support_interface_bottom_layers",
@@ -2293,7 +2313,8 @@
   "labelEn": "Bottom interface layers",
   "unit": "couches",
   "type": "number",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_interface_pattern",
@@ -2310,7 +2331,8 @@
    "rectilinear_interlaced": "Rectiligne Entrelacé",
    "grid": "Grille"
   },
-  "slicerDefault": "auto"
+  "slicerDefault": "auto",
+  "seen2007": true
  },
  {
   "key": "support_interface_spacing",
@@ -2321,7 +2343,8 @@
   "labelEn": "Top interface spacing",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "0.5"
+  "slicerDefault": "0.5",
+  "seen2007": true
  },
  {
   "key": "support_bottom_interface_spacing",
@@ -2332,7 +2355,8 @@
   "labelEn": "Bottom interface spacing",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "0.5"
+  "slicerDefault": "0.5",
+  "seen2007": true
  },
  {
   "key": "support_expansion",
@@ -2343,7 +2367,8 @@
   "labelEn": "Normal Support expansion",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "support_object_xy_distance",
@@ -2354,18 +2379,20 @@
   "labelEn": "Support/object xy distance",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "0.35"
+  "slicerDefault": "0.35",
+  "seen2007": true
  },
  {
   "key": "support_object_first_layer_gap",
   "kind": "process",
   "tab": "Supports",
   "section": "Avancé",
-  "label": "Support/object first layer gap",
+  "label": "Écart de première couche support/objet",
   "labelEn": "Support/object first layer gap",
   "unit": "mm",
   "type": "number",
-  "slicerDefault": "0.2"
+  "slicerDefault": "0.2",
+  "seen2007": true
  },
  {
   "key": "bridge_no_support",
@@ -2375,7 +2402,8 @@
   "label": "Ne pas supporter les ponts",
   "labelEn": "Don't support bridges",
   "type": "bool",
-  "slicerDefault": "0"
+  "slicerDefault": "0",
+  "seen2007": true
  },
  {
   "key": "max_bridge_length",
