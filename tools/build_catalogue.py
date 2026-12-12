@@ -1,180 +1,194 @@
-"""Génère src/data/slicer-params.json : catalogue des paramètres (clé Orca, onglet,
-section, libellé FR, unité, type, options). Les libellés FR sont extraits des sources
-d'Anycubic Slicer Next (PrintConfig.cpp + OrcaSlicer_fr.po) via extract_orca_labels.py.
-Usage : python3 tools/build_catalogue.py tools/labels.json src/data/slicer-params.json"""
-import json, sys
-L = json.load(open(sys.argv[1], encoding='utf-8'))
+"""Génère le catalogue complet des paramètres (src/data/slicer-params.json) à partir des sources
+d'Anycubic Slicer Next, et le profil Standard de référence résolu.
 
-# (clé, type, onglet, section, unité, libellé forcé ou None, alias d'export)
-F, P = 'filament', 'process'
-NOZ = ['_BRASS', '_HS']  # variantes par type de buse propres à Anycubic Slicer Next
+Usage : python3 tools/build_catalogue.py <dossier des sources Anycubic Slicer Next>
+
+- Ordre des onglets, des groupes et des paramètres : src/slic3r/GUI/Tab.cpp (mode avancé).
+- Libellés français : localization/i18n/fr/OrcaSlicer_fr.po (traduction officielle du slicer).
+- Types, unités, options, mode et valeurs par défaut : src/libslic3r/PrintConfig.cpp.
+- Clés propres à la version 2.0.0.7 : relevées dans l'export filament réel de l'utilisateur.
+Écrit aussi src/data/reference/standard-anycubic-kobra-s1-0.4.json : le profil
+« 0.20mm Standard » + ses parents + les valeurs par défaut du slicer pour les clés qu'il ne fixe pas.
+"""
+import glob, json, os, re, sys
+
+SRC = sys.argv[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, '..', 'src', 'data')
+tab = open(os.path.join(SRC, 'src/slic3r/GUI/Tab.cpp'), encoding='utf-8').read()
+cfg = open(os.path.join(SRC, 'src/libslic3r/PrintConfig.cpp'), encoding='utf-8').read()
+po = open(os.path.join(SRC, 'localization/i18n/fr/OrcaSlicer_fr.po'), encoding='utf-8').read()
+
+# ------------------------------------------------------------------ traduction
+tr = {}
+for m in re.finditer(r'(?m)^msgid ((?:"(?:[^"\\]|\\.)*"\s*)+)msgstr ((?:"(?:[^"\\]|\\.)*"\s*)+)', po):
+    j = lambda s: ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', s)).replace('\\n', ' ').replace('\\"', '"')
+    tr[j(m.group(1))] = j(m.group(2))
+T = lambda s: (tr.get(s) or s) if s else s
+
+# ------------------------------------------------------------------ énumérations C++ → texte
+enum_ids = {}
+for m in re.finditer(r't_config_enum_values s_keys_map_(\w+)\s*=?\s*\{(.*?)\};', cfg, re.S):
+    for v, ident in re.findall(r'\{\s*"([^"]*)"\s*,\s*(?:int\()?([\w:]+)\)?\s*\}', m.group(2)):  # noqa
+        enum_ids.setdefault(ident.split('::')[-1], v)
+
+# ------------------------------------------------------------------ définitions
+defs = {}
+parts = re.split(r'def\s*=\s*this->add(?:_nullable)?\("([a-zA-Z0-9_]+)",\s*(\w+)\)', cfg)
+for i in range(1, len(parts), 3):
+    key, typ, body = parts[i], parts[i + 1], parts[i + 2]
+    def grab(f):
+        m = re.search(r'def->' + f + r'\s*=\s*(?:L\(|_L\(|u8)?\s*((?:"(?:[^"\\]|\\.)*"\s*)+)\)?', body)
+        if not m:
+            return None
+        txt = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)))
+        return re.sub(r'\\u([0-9a-fA-F]{4})', lambda u: chr(int(u.group(1), 16)), txt)
+    vals = re.findall(r'def->enum_values\.(?:push_back|emplace_back)\(\s*"([^"]*)"\s*\)', body)
+    labs = re.findall(r'def->enum_labels\.(?:push_back|emplace_back)\(\s*(?:L\()?\s*"([^"]*)"', body)
+    mode = re.search(r'def->mode\s*=\s*(com\w+)', body)
+    dflt = None
+    dm = re.search(r'set_default_value\(new ConfigOption(\w+)(?:<\w+>)?\s*[\(\{](.*?)[\)\}]\s*\);', body, re.S)
+    if dm:
+        t, raw = dm.group(1), re.sub(r'\s+', ' ', dm.group(2)).strip()
+        if t.startswith('Enum'):
+            ident = re.split(r'::|\(|\)', raw)
+            ident = [x for x in ident if x.strip()]
+            dflt = enum_ids.get(ident[-1].strip()) if ident else None
+        elif t in ('Bool', 'Bools'):
+            dflt = '1' if 'true' in raw else '0'
+        elif t in ('Float', 'Int', 'Floats', 'Ints'):
+            n = re.match(r'^\{?\s*(-?[\d.]+)', raw)
+            dflt = f'{float(n.group(1)):g}' if n else None
+        elif t in ('Percent', 'Percents'):
+            n = re.match(r'^\{?\s*(-?[\d.]+)', raw)
+            dflt = f'{float(n.group(1)):g}%' if n else None
+        elif t in ('FloatOrPercent', 'FloatsOrPercents'):
+            n = re.match(r'^\{?\s*(-?[\d.]+)\s*,\s*(true|false)', raw)
+            dflt = (f'{float(n.group(1)):g}%' if n.group(2) == 'true' else f'{float(n.group(1)):g}') if n else None
+        elif t in ('String', 'Strings'):
+            s = re.match(r'^\{?\s*"([^"]*)"', raw)
+            dflt = s.group(1) if s else ''
+    opts = {v: T(l) for v, l in zip(vals, labs)} if vals and len(vals) == len(labs) else ({v: v for v in vals} if vals else None)
+    defs[key] = dict(type=typ, label=grab('label'), full=grab('full_label'), unit=grab('sidetext'),
+                     mode=mode.group(1) if mode else 'comSimple', opts=opts, default=dflt)
+
+# Énumérations qui recopient les options d'une autre
+for k, src in [('bottom_surface_pattern', 'top_surface_pattern'), ('internal_solid_infill_pattern', 'top_surface_pattern'),
+               ('support_ironing_pattern', 'ironing_pattern')]:
+    if k in defs and not defs[k]['opts'] and src in defs:
+        defs[k]['opts'] = defs[src]['opts']
+
+# ------------------------------------------------------------------ onglets (Tab.cpp)
+def build_section(fn):
+    start = tab.index(f'void {fn}()')
+    end = tab.index('\nvoid ', start + 10)
+    body = re.sub(r'//[^\n]*', '', tab[start:end])
+    out, seen, page, group = [], set(), None, None
+    for t in re.finditer(r'add_options_page\(L\("([^"]+)"\)|new_optgroup\(L\("([^"]+)"\)|'
+                         r'(?:append_single_option_line|append_option_line|get_option)\((?:optgroup,\s*)?"([a-zA-Z0-9_#]+)"'
+                         r'|(add_filament_overrides_page)\(\)', body):
+        if t.group(1):
+            page, group = t.group(1), None
+        elif t.group(2):
+            group = t.group(2)
+        elif t.group(4):
+            # Page « Forçage des réglages » construite par une boucle dans Tab.cpp
+            ov = tab[tab.index('void TabFilament::add_filament_overrides_page()'):]
+            ov = ov[:ov.index('\n}\n')]
+            keys = re.findall(r'"(filament_[a-z_]+)"', re.sub(r'//[^\n]*', '', ov))
+            for k in keys:
+                if ('Setting Overrides', k) not in seen and (k in defs or k[9:] in defs):
+                    seen.add(('Setting Overrides', k))
+                    out.append(dict(page='Setting Overrides', group='Retraction', key=k))
+        else:
+            key = t.group(3).split('#')[0]
+            if (page, key) not in seen:
+                seen.add((page, key))
+                out.append(dict(page=page, group=group, key=key))
+    return out
+
+PROCESS_TAB = {'Quality': 'Qualité', 'Strength': 'Solidité', 'Speed': 'Vitesse', 'Support': 'Supports',
+               'Multimaterial': 'Multi-matériaux', 'Others': 'Autres', 'Notes': 'Autres'}
+UNIT = {k: '%' for k in ['fan_min_speed', 'fan_max_speed', 'overhang_fan_speed', 'additional_cooling_fan_speed',
+                          'during_print_exhaust_fan_speed', 'complete_print_exhaust_fan_speed', 'internal_bridge_fan_speed',
+                          'ironing_fan_speed', 'support_material_interface_fan_speed']}
+TYPE = {'coFloat': 'number', 'coInt': 'number', 'coFloats': 'number', 'coInts': 'number',
+        'coPercent': 'percent', 'coPercents': 'percent',
+        'coFloatOrPercent': 'floatOrPercent', 'coFloatsOrPercents': 'floatOrPercent',
+        'coBool': 'bool', 'coBools': 'bool', 'coEnum': 'enum', 'coEnums': 'enum',
+        'coString': 'text', 'coStrings': 'lines', 'coPoints': 'text'}
+
+# Alias d'export : même valeur écrite sous d'autres clés (variantes de buse d'Anycubic 2.0.0.7)
+NOZ = ['_BRASS', '_HS']
 PLATES = ['hot_plate_temp', 'cool_plate_temp', 'textured_cool_plate_temp', 'supertack_plate_temp']
-C = [
- # ---------------- FILAMENT ----------------
- (F,'filament_type','text','Filament','Informations de base',None,'Type',[]),
- (F,'filament_vendor','text','Filament','Informations de base',None,'Fabricant',[]),
- (F,'filament_diameter','number','Filament','Informations de base','mm','Diamètre',[]),
- (F,'filament_density','number','Filament','Informations de base','g/cm³','Densité',[]),
- (F,'filament_flow_ratio','number','Filament','Informations de base',None,'Rapport de débit',[]),
- (F,'filament_cost','number','Filament','Informations de base','€/kg','Coût',[]),
- (F,'nozzle_temperature_range_low','number','Filament','Informations de base','°C','Température de buse recommandée – min',[]),
- (F,'nozzle_temperature_range_high','number','Filament','Informations de base','°C','Température de buse recommandée – max',[]),
- (F,'nozzle_temperature_initial_layer','number','Filament',"Température d'impression – Buse",'°C','Couche initiale',['nozzle_temperature_initial_layer'+s for s in NOZ]),
- (F,'nozzle_temperature','number','Filament',"Température d'impression – Buse",'°C','Autres couches',['nozzle_temperature'+s for s in NOZ]),
- (F,'textured_plate_temp_initial_layer','number','Filament',"Température d'impression – Plateau",'°C','Couche initiale',[p+'_initial_layer' for p in PLATES]),
- (F,'textured_plate_temp','number','Filament',"Température d'impression – Plateau",'°C','Autres couches',PLATES),
- (F,'filament_max_volumetric_speed','number','Filament','Limitation de vitesse volumétrique','mm³/s','Vitesse volumétrique maximale',[]),
- (F,'close_fan_the_first_x_layers','number','Filament','Refroidissement','couches','Pas de refroidissement pour les premières',[]),
- (F,'fan_min_speed','percent','Filament','Refroidissement – Ventilateur de pièce','%','Vitesse min du ventilateur',['fan_min_speed'+s for s in NOZ]),
- (F,'fan_max_speed','percent','Filament','Refroidissement – Ventilateur de pièce','%','Vitesse max du ventilateur',['fan_max_speed'+s for s in NOZ]),
- (F,'fan_cooling_layer_time','number','Filament','Refroidissement – Ventilateur de pièce','s','Seuil de temps de couche (ventilateur au max)',['fan_cooling_layer_time'+s for s in NOZ]),
- (F,'slow_down_for_layer_cooling','bool','Filament','Refroidissement – Ventilateur de pièce',None,None,[]),
- (F,'slow_down_layer_time','number','Filament','Refroidissement – Ventilateur de pièce','s','Temps de couche minimum',['slow_down_layer_time'+s for s in NOZ]),
- (F,'slow_down_min_speed','number','Filament','Refroidissement – Ventilateur de pièce','mm/s',None,[]),
- (F,'enable_overhang_bridge_fan','bool','Filament','Refroidissement – Ventilateur de pièce',None,'Ventilateur forcé pour surplombs et ponts',[]),
- (F,'overhang_fan_speed','percent','Filament','Refroidissement – Ventilateur de pièce','%','Vitesse du ventilateur (surplombs et ponts)',[]),
- (F,'additional_cooling_fan_speed','percent','Filament','Refroidissement – Ventilateur auxiliaire','%','Vitesse du ventilateur auxiliaire',[]),
- (F,'activate_air_filtration','bool','Filament','Refroidissement – Ventilateur d’extraction',None,None,[]),
- (F,'filament_retraction_length','number','Filament','Forçage des réglages – Rétraction','mm','Longueur de rétraction',[]),
- (F,'filament_retraction_speed','number','Filament','Forçage des réglages – Rétraction','mm/s','Vitesse de rétraction',[]),
- (F,'filament_deretraction_speed','number','Filament','Forçage des réglages – Rétraction','mm/s','Vitesse de dérétraction',[]),
- (F,'filament_z_hop','number','Filament','Forçage des réglages – Rétraction','mm','Hauteur du saut en Z (Z-hop)',[]),
- (F,'filament_retraction_minimum_travel','number','Filament','Forçage des réglages – Rétraction','mm','Seuil de distance de déplacement',[]),
- (F,'enable_pressure_advance','bool','Filament','Avancé',None,'Activer la Pressure Advance',[]),
- (F,'pressure_advance','number','Filament','Avancé',None,'Pressure Advance',[]),
- # ---------------- QUALITÉ ----------------
- (P,'layer_height','number','Qualité','Hauteur de couche','mm',None,[]),
- (P,'initial_layer_print_height','number','Qualité','Hauteur de couche','mm','Hauteur de la première couche',[]),
- (P,'line_width','number','Qualité','Largeur de ligne','mm','Défaut',[]),
- (P,'initial_layer_line_width','number','Qualité','Largeur de ligne','mm','Couche initiale',[]),
- (P,'outer_wall_line_width','number','Qualité','Largeur de ligne','mm','Paroi extérieure',[]),
- (P,'inner_wall_line_width','number','Qualité','Largeur de ligne','mm','Paroi intérieure',[]),
- (P,'top_surface_line_width','number','Qualité','Largeur de ligne','mm','Surface supérieure',[]),
- (P,'sparse_infill_line_width','number','Qualité','Largeur de ligne','mm','Remplissage',[]),
- (P,'internal_solid_infill_line_width','number','Qualité','Largeur de ligne','mm','Remplissage plein interne',[]),
- (P,'support_line_width','number','Qualité','Largeur de ligne','mm','Supports',[]),
- (P,'seam_position','enum','Qualité','Couture',None,None,[]),
- (P,'staggered_inner_seams','bool','Qualité','Couture',None,None,[]),
- (P,'seam_gap','percent','Qualité','Couture','%',None,[]),
- (P,'seam_slope_type','enum','Qualité','Couture',None,'Couture en biseau',[]),
- (P,'wipe_on_loops','bool','Qualité','Couture',None,'Essuyage sur les boucles',[]),
- (P,'slice_closing_radius','number','Qualité','Précision','mm',None,[]),
- (P,'resolution','number','Qualité','Précision','mm',None,[]),
- (P,'xy_hole_compensation','number','Qualité','Précision','mm','Compensation X-Y des trous',[]),
- (P,'xy_contour_compensation','number','Qualité','Précision','mm','Compensation X-Y du contour',[]),
- (P,'elefant_foot_compensation','number','Qualité','Précision','mm',None,[]),
- (P,'elefant_foot_compensation_layers','number','Qualité','Précision','couches','Couches de compensation patte d’éléphant',[]),
- (P,'precise_outer_wall','bool','Qualité','Précision',None,'Paroi précise',[]),
- (P,'ironing_type','enum','Qualité','Lissage',None,None,[]),
- (P,'ironing_flow','percent','Qualité','Lissage','%','Débit de lissage',[]),
- (P,'ironing_spacing','number','Qualité','Lissage','mm','Espacement du lissage',[]),
- (P,'wall_generator','enum','Qualité','Générateur de paroi',None,None,[]),
- (P,'wall_sequence','enum','Qualité','Parois et surfaces',None,'Ordre des parois',[]),
- (P,'top_solid_infill_flow_ratio','number','Qualité','Parois et surfaces',None,'Ratio de débit de la surface supérieure',[]),
- (P,'bottom_solid_infill_flow_ratio','number','Qualité','Parois et surfaces',None,'Ratio de débit de la surface inférieure',[]),
- (P,'only_one_wall_top','bool','Qualité','Parois et surfaces',None,None,[]),
- (P,'reduce_crossing_wall','bool','Qualité','Parois et surfaces',None,'Éviter de traverser les parois',[]),
- (P,'bridge_flow','number','Qualité','Ponts',None,'Débit des ponts',[]),
- (P,'internal_bridge_flow','number','Qualité','Ponts',None,'Débit des ponts internes',[]),
- (P,'bridge_density','percent','Qualité','Ponts','%','Densité des ponts',[]),
- (P,'thick_bridges','bool','Qualité','Ponts',None,'Ponts externes épais',[]),
- (P,'thick_internal_bridges','bool','Qualité','Ponts',None,'Ponts internes épais',[]),
- (P,'detect_overhang_wall','bool','Qualité','Surplombs',None,'Détecter les parois en surplomb',[]),
- (P,'extra_perimeters_on_overhangs','bool','Qualité','Surplombs',None,'Parois supplémentaires sur les surplombs',[]),
- # ---------------- SOLIDITÉ ----------------
- (P,'wall_loops','number','Solidité','Parois',None,'Nombre de parois',[]),
- (P,'detect_thin_wall','bool','Solidité','Parois',None,'Détecter les parois fines',[]),
- (P,'top_shell_layers','number','Solidité','Coques supérieures/inférieures','couches','Couches supérieures',[]),
- (P,'top_shell_thickness','number','Solidité','Coques supérieures/inférieures','mm','Épaisseur de la coque supérieure',[]),
- (P,'bottom_shell_layers','number','Solidité','Coques supérieures/inférieures','couches','Couches inférieures',[]),
- (P,'bottom_shell_thickness','number','Solidité','Coques supérieures/inférieures','mm','Épaisseur de la coque inférieure',[]),
- (P,'top_surface_pattern','enum','Solidité','Coques supérieures/inférieures',None,'Motif de surface supérieure',[]),
- (P,'bottom_surface_pattern','enum','Solidité','Coques supérieures/inférieures',None,'Motif de surface inférieure',[]),
- (P,'sparse_infill_density','percent','Solidité','Remplissage','%','Densité de remplissage',[]),
- (P,'sparse_infill_pattern','enum','Solidité','Remplissage',None,'Motif de remplissage',[]),
- (P,'internal_solid_infill_pattern','enum','Solidité','Remplissage',None,'Motif du remplissage plein interne',[]),
- (P,'infill_wall_overlap','percent','Solidité','Remplissage','%','Chevauchement remplissage/paroi',[]),
- (P,'top_bottom_infill_wall_overlap','percent','Solidité','Remplissage','%','Chevauchement remplissage plein/paroi',[]),
- (P,'ensure_vertical_shell_thickness','enum','Solidité','Avancé',None,'Garantir l’épaisseur verticale de la coque',[]),
- # ---------------- VITESSE ----------------
- (P,'initial_layer_speed','number','Vitesse','Vitesse de couche initiale','mm/s','Couche initiale',[]),
- (P,'initial_layer_infill_speed','number','Vitesse','Vitesse de couche initiale','mm/s','Remplissage de la couche initiale',[]),
- (P,'outer_wall_speed','number','Vitesse','Autres couches','mm/s','Paroi extérieure',[]),
- (P,'inner_wall_speed','number','Vitesse','Autres couches','mm/s','Paroi intérieure',[]),
- (P,'small_perimeter_speed','percent','Vitesse','Autres couches','%','Petits périmètres',[]),
- (P,'sparse_infill_speed','number','Vitesse','Autres couches','mm/s','Remplissage',[]),
- (P,'internal_solid_infill_speed','number','Vitesse','Autres couches','mm/s','Remplissage plein interne',[]),
- (P,'top_surface_speed','number','Vitesse','Autres couches','mm/s','Surface supérieure',[]),
- (P,'gap_infill_speed','number','Vitesse','Autres couches','mm/s',"Remplissage d'espace",[]),
- (P,'ironing_speed','number','Vitesse','Autres couches','mm/s','Lissage',[]),
- (P,'support_speed','number','Vitesse','Autres couches','mm/s','Supports',[]),
- (P,'support_interface_speed','number','Vitesse','Autres couches','mm/s','Interface de support',[]),
- (P,'bridge_speed','number','Vitesse','Vitesse de surplomb','mm/s','Pont externe',[]),
- (P,'internal_bridge_speed','number','Vitesse','Vitesse de surplomb','mm/s','Pont interne',[]),
- (P,'enable_overhang_speed','bool','Vitesse','Vitesse de surplomb',None,'Ralentir pour le surplomb',[]),
- (P,'overhang_1_4_speed','number','Vitesse','Vitesse de surplomb','mm/s','Surplomb 10-25 %',[]),
- (P,'overhang_2_4_speed','number','Vitesse','Vitesse de surplomb','mm/s','Surplomb 25-50 %',[]),
- (P,'overhang_3_4_speed','number','Vitesse','Vitesse de surplomb','mm/s','Surplomb 50-75 %',[]),
- (P,'overhang_4_4_speed','number','Vitesse','Vitesse de surplomb','mm/s','Surplomb 75-100 %',[]),
- (P,'slowdown_for_curled_perimeters','bool','Vitesse','Vitesse de surplomb',None,'Ralentir lors des périmètres courbés',[]),
- (P,'travel_speed','number','Vitesse','Vitesse de déplacement','mm/s','Déplacement',[]),
- (P,'default_acceleration','number','Vitesse','Accélération','mm/s²','Défaut',[]),
- (P,'outer_wall_acceleration','number','Vitesse','Accélération','mm/s²','Paroi extérieure',[]),
- (P,'inner_wall_acceleration','number','Vitesse','Accélération','mm/s²','Paroi intérieure',[]),
- (P,'initial_layer_acceleration','number','Vitesse','Accélération','mm/s²','Couche initiale',[]),
- (P,'top_surface_acceleration','number','Vitesse','Accélération','mm/s²','Surface supérieure',[]),
- (P,'sparse_infill_acceleration','number','Vitesse','Accélération','mm/s²','Remplissage',[]),
- (P,'internal_solid_infill_acceleration','number','Vitesse','Accélération','mm/s²','Remplissage plein interne',[]),
- (P,'bridge_acceleration','number','Vitesse','Accélération','mm/s²','Pont',[]),
- (P,'travel_acceleration','number','Vitesse','Accélération','mm/s²','Déplacement',[]),
- (P,'default_jerk','number','Vitesse','Jerk (X-Y)','mm/s','Défaut',[]),
- (P,'outer_wall_jerk','number','Vitesse','Jerk (X-Y)','mm/s','Paroi extérieure',[]),
- (P,'inner_wall_jerk','number','Vitesse','Jerk (X-Y)','mm/s','Paroi intérieure',[]),
- (P,'infill_jerk','number','Vitesse','Jerk (X-Y)','mm/s','Remplissage',[]),
- (P,'top_surface_jerk','number','Vitesse','Jerk (X-Y)','mm/s','Surface supérieure',[]),
- (P,'initial_layer_jerk','number','Vitesse','Jerk (X-Y)','mm/s','Couche initiale',[]),
- (P,'travel_jerk','number','Vitesse','Jerk (X-Y)','mm/s','Déplacement',[]),
- # ---------------- SUPPORTS ----------------
- (P,'enable_support','bool','Supports','Supports',None,'Activer les supports',[]),
- (P,'support_type','enum','Supports','Supports',None,'Type',[]),
- (P,'support_style','enum','Supports','Supports',None,'Style',[]),
- (P,'support_threshold_angle','number','Supports','Supports','°','Angle de seuil',[]),
- (P,'support_on_build_plate_only','bool','Supports','Supports',None,'Sur plateau uniquement',[]),
- (P,'support_top_z_distance','number','Supports','Avancé','mm','Distance Z supérieure',[]),
- (P,'support_bottom_z_distance','number','Supports','Avancé','mm','Distance Z inférieure',[]),
- (P,'support_object_xy_distance','number','Supports','Avancé','mm','Distance support/objet XY',[]),
- (P,'support_interface_top_layers','number','Supports','Avancé','couches',"Couches d'interface supérieures",[]),
- (P,'support_interface_bottom_layers','number','Supports','Avancé','couches',"Couches d'interface inférieures",[]),
- (P,'support_interface_spacing','number','Supports','Avancé','mm',"Espacement de l'interface supérieure",[]),
- (P,'support_base_pattern','enum','Supports','Avancé',None,'Motif de base',[]),
- (P,'support_base_pattern_spacing','number','Supports','Avancé','mm','Espacement du motif de base',[]),
- # ---------------- AUTRES ----------------
- (P,'skirt_loops','number','Autres','Jupe','boucles','Boucles de la jupe',[]),
- (P,'skirt_distance','number','Autres','Jupe','mm','Distance de la jupe',[]),
- (P,'skirt_speed','number','Autres','Jupe','mm/s','Vitesse de la jupe',[]),
- (P,'brim_type','enum','Autres','Bordure',None,'Type de bordure',[]),
- (P,'brim_width','number','Autres','Bordure','mm','Largeur de la bordure',[]),
- (P,'brim_object_gap','number','Autres','Bordure','mm','Écart bordure-objet',[]),
- (P,'enable_prime_tower','bool','Autres','Tour d’amorçage',None,'Activer la tour d’amorçage',[]),
- (P,'print_sequence','enum','Autres','Mode spécial',None,"Séquence d'impression",[]),
- (P,'spiral_mode','bool','Autres','Mode spécial',None,'Mode vase (spirale)',[]),
- (P,'fuzzy_skin','enum','Autres','Surface irrégulière (peau floue)',None,'Surface irrégulière',[]),
-]
-BRIM = {'auto_brim':'Auto','brim_ears':'Oreilles de souris','outer_only':'Extérieur uniquement','inner_only':'Intérieur uniquement','outer_and_inner':'Extérieur et intérieur','no_brim':'Pas de bordure'}
-VS = {'ensure_all':'Toutes','ensure_moderate':'Modéré','ensure_critical_only':'Critique uniquement','none':'Aucun'}
-out = []
-for kind,key,typ,tab,sec,unit,label,aliases in C:
-    info = L.get(key, {})
-    opts = info.get('opts') if typ == 'enum' else None
-    if key == 'brim_type': opts = BRIM
-    if key == 'ensure_vertical_shell_thickness' and not opts: opts = VS
-    if key in ('top_surface_pattern','bottom_surface_pattern','internal_solid_infill_pattern') and not opts:
-        opts = L['top_surface_pattern']['opts']
-    if typ == 'enum' and not opts: raise SystemExit('options manquantes pour ' + key)
-    out.append({k: v for k, v in {
-        'key': key, 'kind': kind, 'tab': tab, 'section': sec,
-        'label': label or info.get('fr') or info.get('en') or key,
-        'labelSlicer': info.get('fr'), 'labelEn': info.get('en'),
-        'unit': unit, 'type': typ, 'options': opts, 'exportAliases': aliases or None}.items() if v is not None})
-json.dump(out, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(len(out), 'paramètres')
+ALIASES = {'textured_plate_temp': PLATES, 'textured_plate_temp_initial_layer': [p + '_initial_layer' for p in PLATES]}
+ALIASES.update({k: [k + s for s in NOZ] for k in ['nozzle_temperature', 'nozzle_temperature_initial_layer', 'fan_min_speed',
+                                              'fan_max_speed', 'fan_cooling_layer_time', 'slow_down_layer_time']})
+
+catalogue = []
+for kind, fn in (('process', 'TabPrint::build'), ('filament', 'TabFilament::build')):
+    for r in build_section(fn):
+        d = defs.get(r['key'])
+        # Les clés « filament_xxx » de la page Forçage reprennent la définition de l'option imprimante « xxx »
+        if r['page'] == 'Setting Overrides' and r['key'].startswith('filament_') and r['key'][9:] in defs:
+            d = dict(defs[r['key'][9:]])
+        if not d or d['mode'] == 'comDevelop':
+            continue
+        page, group = T(r['page']), T(r['group'] or r['page'])
+        label = T(d['label']) or T(d['full']) or r['key']
+        if r['page'] == 'Setting Overrides' and d.get('full'):
+            label = T(d['full'])
+        if not re.search(r'[A-Za-zÀ-ÿ]', label or ''):
+            label = f'{group} {label}'  # ex. « Vitesse de surplomb (10%, 25%) »
+        entry = {
+            'key': r['key'], 'kind': kind,
+            'tab': PROCESS_TAB.get(r['page'], 'Autres') if kind == 'process' else 'Filament',
+            'section': group if kind == 'process' else f'{page} › {group}',
+            'label': label, 'labelEn': d['label'], 'unit': UNIT.get(r['key']) or (T(d['unit']) if d['unit'] else None),
+            'type': TYPE.get(d['type'].replace('Nullable', ''), 'text'),
+            'options': d['opts'] if d['type'] in ('coEnum', 'coEnums') else None,
+            'beta': bool(label and 'beta' in label.lower()) or None,
+            'exportAliases': ALIASES.get(r['key']),
+            'slicerDefault': d['default'],
+        }
+        if entry['type'] == 'enum' and not entry['options']:
+            raise SystemExit(f"options manquantes pour {r['key']}")
+        catalogue.append({k: v for k, v in entry.items() if v is not None})
+
+# Clés propres à la version 2.0.0.7 (export filament réel de l'utilisateur), absentes des sources publiques
+example = json.load(open(os.path.join(DATA, 'reference', 'exemple-filament-utilisateur-tpu.json'), encoding='utf-8'))
+known = {c['key'] for c in catalogue} | {a for c in catalogue for a in c.get('exportAliases', [])}
+for k in sorted(example):
+    if k in known or k in ('from', 'inherits', 'is_custom_defined', 'name', 'version', 'filament_settings_id', 'filament_id',
+                           'compatible_printers', 'compatible_printers_condition', 'compatible_prints',
+                           'compatible_prints_condition', 'filament_timestamp') or k.endswith(tuple(NOZ)) \
+            or defs.get(k, {}).get('mode') == 'comDevelop':
+        continue
+    catalogue.append({'key': k, 'kind': 'filament', 'tab': 'Filament',
+                      'section': 'Refroidissement › Ventilateurs Anycubic (version 2.0.0.7)' if k.startswith('fan_')
+                      else 'Multi-matériaux › Version 2.0.0.7',
+                      'label': k, 'type': 'text', 'v2007': True,
+                      'slicerDefault': example[k][0] if isinstance(example[k], list) else example[k]})
+
+json.dump(catalogue, open(os.path.join(DATA, 'slicer-params.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(len(catalogue), 'paramètres')
+
+# ------------------------------------------------------------------ profil Standard résolu (Kobra S1)
+prof = os.path.join(SRC, 'resources/profiles/Anycubic/process')
+files = {}
+for f in glob.glob(prof + '/*.json'):
+    d = json.load(open(f, encoding='utf-8'))
+    files[d['name']] = d
+name, stack = '0.20mm Standard @Anycubic Kobra S1 0.4 nozzle', []
+cur = name
+while cur in files:
+    stack.append(files[cur]); cur = files[cur].get('inherits')
+values = {}
+for d in reversed(stack):
+    values.update(d)
+for c in catalogue:
+    if c['kind'] == 'process' and c['key'] not in values and c.get('slicerDefault') is not None:
+        values[c['key']] = c['slicerDefault']
+json.dump({'name': name, 'values': values},
+          open(os.path.join(DATA, 'reference', 'standard-anycubic-kobra-s1-0.4.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, indent=1)

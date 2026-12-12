@@ -8,7 +8,7 @@ import { SettingRow } from './SettingRow';
 import { TempDial } from './Graphics';
 import { SpeedGauges } from './SpeedGauges';
 
-const TABS: TabId[] = ['Filament', 'Qualité', 'Solidité', 'Vitesse', 'Supports', 'Autres'];
+const TABS: TabId[] = ['Filament', 'Qualité', 'Solidité', 'Vitesse', 'Supports', 'Multi-matériaux', 'Autres'];
 type View = TabId | 'compare';
 
 const LEVEL_TITLE = { danger: 'À corriger', attention: 'À surveiller', info: 'Bon à savoir' } as const;
@@ -21,6 +21,7 @@ export function ResultView({
 }) {
   const [view, setView] = useState<View>('Filament');
   const [highlight, setHighlight] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
   const { context: ctx, settings, warnings } = result;
   const originalByKey = useMemo(() => Object.fromEntries(original.settings.map((s) => [s.key, s])), [original]);
 
@@ -42,14 +43,42 @@ export function ResultView({
     window.setTimeout(() => setHighlight(null), 2200);
   };
 
-  const sections = (tab: TabId) => {
+  const q = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const matches = (x: Setting) => !q || `${x.label} ${x.key} ${x.section}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q);
+  const sections = (tab: TabId | null) => {
     const out: { name: string; items: Setting[] }[] = [];
-    for (const s of settings.filter((x) => x.tab === tab)) {
+    for (const s of settings.filter((x) => (tab === null || x.tab === tab) && matches(x))) {
       const last = out[out.length - 1];
-      if (last && last.name === s.section) last.items.push(s);
-      else out.push({ name: s.section, items: [s] });
+      const name = tab === null ? `${s.tab} › ${s.section}` : s.section;
+      if (last && last.name === name) last.items.push(s);
+      else out.push({ name, items: [s] });
     }
     return out;
+  };
+
+  /** Un groupe du slicer : règles visibles, défauts justifiés repliés (sauf alerte ou recherche). */
+  const renderSection = (sec: { name: string; items: Setting[] }, open: boolean) => {
+    const row = (s: Setting) => (
+      <SettingRow key={s.key} s={s} original={originalByKey[s.key]} warnings={warningsFor(s.key)} highlighted={highlight === s.key}
+        onChange={(v) => onEdit(s.key, v)} onReset={() => onReset(s.key)} />
+    );
+    const rules = sec.items.filter((s) => s.basis === 'regle' || s.source === 'manuel');
+    const defaults = sec.items.filter((s) => s.basis === 'defaut' && s.source !== 'manuel');
+    const forceOpen = open || defaults.some((s) => warningsFor(s.key).length > 0 || highlight === s.key);
+    return (
+      <section key={sec.name} className="section">
+        <h3 className="section-title">{sec.name}</h3>
+        {rules.map(row)}
+        {defaults.length > 0 && (
+          forceOpen ? defaults.map(row) : (
+            <details className="defaults">
+              <summary>{defaults.length} réglage{defaults.length > 1 ? 's' : ''} par défaut justifié{defaults.length > 1 ? 's' : ''}</summary>
+              {defaults.map(row)}
+            </details>
+          )
+        )}
+      </section>
+    );
   };
 
   const byLevel = (['danger', 'attention', 'info'] as const).map((l) => ({ level: l, items: warnings.filter((w) => w.level === l) })).filter((g) => g.items.length);
@@ -76,7 +105,7 @@ export function ResultView({
 
       <div className="tabs-bar">
         <div className="tabs" role="tablist" aria-label="Onglets du slicer">
-          {TABS.map((t) => {
+          {TABS.filter((t) => settings.some((x) => x.tab === t)).map((t) => {
             const c = countFor(t);
             return (
               <button key={t} role="tab" type="button" aria-selected={view === t} className={`tab${view === t ? ' is-on' : ''}`} onClick={() => setView(t)}>
@@ -95,8 +124,15 @@ export function ResultView({
         )}
       </div>
 
+      <div className="search-bar">
+        <input type="search" placeholder="Chercher un réglage par nom ou par clé (ex. couture, seam_gap)" aria-label="Chercher un réglage"
+          value={query} onChange={(e) => setQuery(e.target.value)} />
+        {q && <span className="muted small">{settings.filter(matches).length} résultat(s) dans tous les onglets</span>}
+      </div>
       <div className="tab-panel" role="tabpanel">
-        {view === 'compare' ? (
+        {q ? (
+          sections(null).map((sec) => renderSection(sec, true))
+        ) : view === 'compare' ? (
           <ComparisonView result={result} />
         ) : (
           <>
@@ -115,15 +151,7 @@ export function ResultView({
                 <p className="formula"><span>Plafond de débit (paroi intérieure)</span> {result.volumetricFormula}</p>
               </>
             )}
-            {sections(view).map((sec) => (
-              <section key={sec.name} className="section">
-                <h3 className="section-title">{sec.name}</h3>
-                {sec.items.map((s) => (
-                  <SettingRow key={s.key} s={s} original={originalByKey[s.key]} warnings={warningsFor(s.key)} highlighted={highlight === s.key}
-                    onChange={(v) => onEdit(s.key, v)} onReset={() => onReset(s.key)} />
-                ))}
-              </section>
-            ))}
+            {sections(view).map((sec) => renderSection(sec, false))}
           </>
         )}
       </div>

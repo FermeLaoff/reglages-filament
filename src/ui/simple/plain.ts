@@ -2,7 +2,7 @@
  * Textes du mode débutant : vocabulaire simple, sans jargon.
  * Fonctions pures (testées) : elles lisent le résultat du moteur et le traduisent pour un débutant.
  */
-import { compareWithReference, toNumber, type GenerationResult, type MaterialId, type Setting, type Warning } from '../../engine';
+import { compareWithReference, EXTRUSION_SPEEDS, toNumber, type GenerationResult, type MaterialId, type Setting, type Warning } from '../../engine';
 import { frNum } from '../format';
 
 export const MATERIAL_PLAIN: Record<MaterialId, { name: string; text: string }> = {
@@ -88,7 +88,7 @@ export function headline(result: GenerationResult): { problems: number; text: st
   const cmp = compareWithReference(result);
   if (!cmp) return null;
   const speeds = cmp.rows
-    .filter((r) => r.problems.length && r.setting.unit === 'mm/s' && typeof r.reference === 'number')
+    .filter((r) => r.problems.length && EXTRUSION_SPEEDS.some((x) => x.key === r.setting.key) && typeof r.reference === 'number')
     .sort((a, b) => (b.reference as number) / Number(b.setting.value) - (a.reference as number) / Number(a.setting.value));
   if (cmp.problemCount === 0 || !speeds.length) {
     return { problems: cmp.problemCount, text: 'Le profil Standard convenait déjà à ce filament : le preset l’affine pour votre usage.' };

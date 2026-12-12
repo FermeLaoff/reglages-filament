@@ -31,6 +31,7 @@ export const EXTRUSION_SPEEDS: { key: string; width: string; height: 'layer_heig
   { key: 'overhang_4_4_speed', width: 'outer_wall_line_width', height: 'layer_height' },
   { key: 'skirt_speed', width: 'initial_layer_line_width', height: 'initial_layer_print_height' },
   { key: 'ironing_speed', width: 'ironing', height: 'layer_height' },
+  { key: 'scarf_joint_speed', width: 'outer_wall_line_width', height: 'layer_height' },
 ];
 
 /**
@@ -102,7 +103,7 @@ export function speedRules(ctx: ResolvedContext, b: SettingsBuilder): void {
   const outerRatio = (m.speedFractions.outer * f.outer) / (m.speedFractions.inner * f.inner);
   const outer = setSpeed('outer_wall_speed', Math.min(role('outer', f.outer), inner * outerRatio),
     `Paroi extérieure à ${pct('outer')}${objNote(f.outer)}, et au plus ${Math.round(outerRatio * 100)} % de la paroi intérieure : c’est elle qu’on voit`);
-  b.set('small_perimeter_speed', 50, 'Valeur Standard : petits contours (trous, détails) à 50 % de la vitesse de paroi.', 'reference', 'haute');
+  b.set('small_perimeter_speed', '50%', 'Petits contours (trous, détails) à 50 % de la vitesse de paroi : ils refroidissent moins vite et se déforment si on les imprime à pleine vitesse.', 'calcul', 'haute');
   setSpeed('sparse_infill_speed', role('infill', f.infill), `Remplissage à ${pct('infill')}${objNote(f.infill)}`);
   const solid = setSpeed('internal_solid_infill_speed', role('solid'), `Remplissage plein à ${pct('solid')}`);
   const topRatio = (m.speedFractions.top * f.top) / m.speedFractions.solid;

@@ -1,0 +1,70 @@
+/**
+ * Lot 1 : onglets Qualité et Solidité couverts à 100 %.
+ * Chaque paramètre du mode avancé de ces onglets est généré (règle ou défaut justifié),
+ * avec une justification réelle, et exporté dans le preset processus.
+ */
+import { describe, expect, it } from 'vitest';
+import { params } from '../src/data';
+import { generate } from '../src/engine';
+import { exportProcessPreset } from '../src/export/orca';
+import { kobraS1, MATERIALS, OBJECTIVES, tpu95Input } from './helpers';
+
+const LOT1 = params.filter((p) => p.kind === 'process' && (p.tab === 'Qualité' || p.tab === 'Solidité'));
+
+describe('lot 1 : Qualité et Solidité', () => {
+  it('le catalogue contient tous les paramètres des deux onglets (84 + 45)', () => {
+    expect(LOT1.filter((p) => p.tab === 'Qualité')).toHaveLength(84);
+    expect(LOT1.filter((p) => p.tab === 'Solidité')).toHaveLength(45);
+  });
+
+  for (const { id, filamentId } of MATERIALS) {
+    for (const objective of OBJECTIVES) {
+      it(`${filamentId} / ${objective} : chaque paramètre est généré, justifié et exporté`, () => {
+        const r = generate({ printer: kobraS1(), filament: { filamentId, material: id }, objective, layerHeight: 0.2 });
+        const json = exportProcessPreset(r).json;
+        for (const p of LOT1) {
+          const s = r.settings.find((x) => x.key === p.key);
+          expect(s, p.key).toBeDefined();
+          expect(['regle', 'defaut'], p.key).toContain(s!.basis);
+          expect(s!.reason.length, p.key).toBeGreaterThan(20);
+          expect(s!.reason, p.key).not.toMatch(/^Valeur Standard/);
+          expect(json[p.key], `export ${p.key}`).toBeDefined();
+          if (p.type === 'enum') expect(Object.keys(p.options!), p.key).toContain(String(s!.value));
+        }
+      });
+    }
+  }
+
+  it('les pourcentages des paramètres « mm ou % » sont exportés avec le signe %', () => {
+    const j = exportProcessPreset(generate(tpu95Input())).json;
+    expect(j.seam_gap).toBe('15%');
+    expect(j.small_perimeter_speed).toBe('50%');
+    expect(j.infill_anchor).toBe('400%');
+    expect(j.wipe_speed).toBe('80%');
+    expect(j.outer_wall_line_width).toBe('0.42');
+  });
+
+  it('la courbe de compensation est exportée au format liste du slicer', () => {
+    const j = exportProcessPreset(generate(tpu95Input())).json;
+    expect(j.small_area_infill_flow_compensation_model).toEqual(['0,0', '\n0.2,0.4444', '\n0.4,0.6145', '\n0.6,0.7059', '\n0.8,0.7619', '\n1.5,0.8571', '\n2,0.8889', '\n3,0.9231', '\n5,0.9520', '\n10,1']);
+  });
+
+  it('TPU : pas de biseau, pas de lissage, générateur classique, remplissage sans croisement', () => {
+    const r = generate(tpu95Input());
+    const v = (k: string) => r.settings.find((s) => s.key === k)!.value;
+    expect(v('seam_slope_type')).toBe('none');
+    expect(v('ironing_type')).toBe('no ironing');
+    expect(v('wall_generator')).toBe('classic');
+    expect(v('sparse_infill_pattern')).toBe('gyroid');
+    expect(v('infill_combination')).toBe(false);
+    expect(Number(v('scarf_joint_speed'))).toBeLessThanOrEqual(40);
+  });
+
+  it('objectif Étanchéité : coutures décalées, espaces comblés partout, pont interne doublé', () => {
+    const r = generate(tpu95Input({ filament: { material: 'PETG' }, objective: 'etancheite' }));
+    const v = (k: string) => r.settings.find((s) => s.key === k)!.value;
+    expect(v('staggered_inner_seams')).toBe(true);
+    expect(v('gap_fill_target')).toBe('everywhere');
+    expect(v('enable_extra_bridge_layer')).toBe('internal_bridge_only');
+  });
+});

@@ -6,7 +6,7 @@
 
 export type MaterialId = 'PLA' | 'PETG' | 'TPU' | 'ABS' | 'ASA' | 'PA' | 'PC';
 export type ObjectiveId = 'equilibre' | 'solidite' | 'flexibilite' | 'detail' | 'rapidite' | 'etancheite';
-export type TabId = 'Filament' | 'Qualité' | 'Solidité' | 'Vitesse' | 'Supports' | 'Autres';
+export type TabId = 'Filament' | 'Qualité' | 'Solidité' | 'Vitesse' | 'Supports' | 'Multi-matériaux' | 'Autres';
 export type ExtruderType = 'direct' | 'bowden';
 export type EnclosureType = 'fermee' | 'ouverte';
 export type NozzleMaterial = 'laiton' | 'inox' | 'acier_trempe';
@@ -204,10 +204,20 @@ export interface ParamMeta {
   labelSlicer?: string;
   labelEn?: string;
   unit?: string;
-  type: 'number' | 'percent' | 'bool' | 'enum' | 'text';
+  /** floatOrPercent : nombre (mm, mm/s) ou chaîne « 80% » ; lines : liste de chaînes (une par ligne). */
+  type: 'number' | 'percent' | 'floatOrPercent' | 'bool' | 'enum' | 'text' | 'lines';
   options?: Record<string, string>;
   exportAliases?: string[];
+  /** Paramètre marqué « beta » dans le slicer. */
+  beta?: boolean;
+  /** Clé relevée dans un export de la version 2.0.0.7, absente des sources publiques. */
+  v2007?: boolean;
+  /** Valeur par défaut du slicer (PrintConfig.cpp), sous forme de texte. */
+  slicerDefault?: string;
 }
+
+/** Nature d'une valeur générée : règle matière + objectif, ou valeur par défaut justifiée. */
+export type Basis = 'regle' | 'defaut';
 
 // ---------------------------------------------------------------- Entrées utilisateur
 
@@ -258,6 +268,8 @@ export interface Setting {
   reason: string;
   source: Source;
   confidence: Confidence;
+  basis: Basis;
+  beta?: boolean;
 }
 
 export type WarningLevel = 'danger' | 'attention' | 'info';

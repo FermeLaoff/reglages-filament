@@ -354,6 +354,24 @@ option, optgroup { background: var(--panel); color: var(--text); }
 .footer { border-top: 1px solid var(--line); padding: 20px clamp(16px, 4vw, 36px) 32px; font-size: 0.82rem; color: var(--muted); display: grid; gap: 4px; max-width: 1280px; margin: 0 auto; }
 .footer a { color: var(--heat); }
 
+
+/* ---------- Badges Règle / Défaut justifié / Modifié, beta, recherche */
+.badge-basis { display: inline-flex; align-items: center; font-size: 0.74rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; border: 1px solid; }
+.b-regle { color: var(--cool); border-color: #2d6474; }
+.b-defaut { color: var(--text-2); border-color: var(--line-strong); }
+.b-manuel { color: var(--heat); border-color: #7a5a24; }
+.beta { margin-left: 8px; font: 600 0.7rem/1 var(--font); color: var(--heat); border: 1px solid #7a5a24; border-radius: 8px; padding: 2px 6px; vertical-align: middle; }
+.row-key { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 1px; }
+.row-meta { justify-content: flex-start; }
+.row-meta .link { margin-left: auto; }
+.search-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.search-bar input { flex: 1 1 320px; max-width: 560px; }
+.defaults { border-bottom: 1px solid var(--line); }
+.defaults > summary { cursor: pointer; padding: 10px 0 10px 12px; color: var(--muted); font-size: 0.9rem; }
+.defaults > summary:hover { color: var(--text); }
+.defaults[open] > summary { color: var(--text-2); }
+textarea { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--text); font: 0.85rem/1.4 var(--font); resize: vertical; }
+
 /* ---------- Fiche imprimable (toujours claire) */
 .print-sheet { display: none; }
 @media print {

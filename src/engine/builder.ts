@@ -9,7 +9,24 @@ import type { Confidence, Setting, SettingValue, Source } from './types';
 export class SettingsBuilder {
   private map = new Map<string, Setting>();
 
+  /** Valeur générée par une règle (matière, objectif, imprimante). */
   set(key: string, value: SettingValue, reason: string, source: Source = 'calcul', confidence: Confidence = 'moyenne'): void {
+    this.put(key, value, reason, source, confidence, 'regle');
+  }
+
+  /**
+   * Valeur par défaut justifiée : reprise du profil d'origine (ou du slicer), avec une phrase qui dit
+   * pourquoi elle convient à cette matière et à cet objectif. Jamais « valeur par défaut » sans raison.
+   */
+  def(key: string, value: SettingValue, justification: string, confidence: Confidence = 'haute'): void {
+    this.put(key, value, justification, 'reference', confidence, 'defaut');
+  }
+
+  has(key: string): boolean {
+    return this.map.has(key);
+  }
+
+  private put(key: string, value: SettingValue, reason: string, source: Source, confidence: Confidence, basis: 'regle' | 'defaut'): void {
     const meta = paramByKey[key];
     if (!meta) throw new Error(`Paramètre absent du catalogue : ${key}`);
     if (meta.type === 'enum' && meta.options && !(String(value) in meta.options)) {
@@ -28,6 +45,8 @@ export class SettingsBuilder {
       reason,
       source,
       confidence,
+      basis,
+      ...(meta.beta ? { beta: true } : {}),
     });
   }
 

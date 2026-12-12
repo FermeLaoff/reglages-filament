@@ -14,6 +14,13 @@ export function SourceChip({ s }: { s: Pick<Setting, 'source' | 'confidence'> })
   );
 }
 
+export function BasisBadge({ s }: { s: Pick<Setting, 'basis' | 'source'> }) {
+  if (s.source === 'manuel') return <span className="badge-basis b-manuel" title="Valeur modifiée à la main">Modifié manuellement</span>;
+  return s.basis === 'regle'
+    ? <span className="badge-basis b-regle" title="Calculé par une règle selon la matière, l’objectif et l’imprimante">Règle</span>
+    : <span className="badge-basis b-defaut" title="Valeur du profil d’origine, conservée pour la raison indiquée">Défaut justifié</span>;
+}
+
 function ValueInput({ s, onChange }: { s: Setting; onChange: (v: SettingValue) => void }) {
   const [text, setText] = useState(String(s.value));
   useEffect(() => setText(String(s.value)), [s.value]);
@@ -36,6 +43,28 @@ function ValueInput({ s, onChange }: { s: Setting; onChange: (v: SettingValue) =
   }
   if (s.type === 'text') {
     return <input id={id} value={text} onChange={(e) => { setText(e.target.value); onChange(e.target.value); }} />;
+  }
+  if (s.type === 'lines') {
+    return <textarea id={id} rows={Math.min(6, Math.max(2, text.split('\n').length))} value={text} onChange={(e) => { setText(e.target.value); onChange(e.target.value); }} />;
+  }
+  if (s.type === 'floatOrPercent') {
+    // Valeur en mm (ou mm/s) ou en pourcentage : « 0,42 » ou « 80% »
+    return (
+      <span className="with-unit">
+        <input id={id} inputMode="decimal" value={text}
+          onChange={(e) => {
+            const t = e.target.value;
+            setText(t);
+            if (/^\s*-?[\d.,]+\s*%\s*$/.test(t)) onChange(`${parseFloat(t.replace(',', '.'))}%`);
+            else {
+              const n = parseFloat(t.replace(',', '.'));
+              if (Number.isFinite(n)) onChange(n);
+            }
+          }}
+          onBlur={() => setText(String(s.value))} />
+        {s.unit && <span className="unit">{s.unit}</span>}
+      </span>
+    );
   }
   return (
     <span className="with-unit">
@@ -62,13 +91,18 @@ export function SettingRow({
   return (
     <div id={`row-${s.key}`} className={`row${level ? ` row-${level}` : ''}${highlighted ? ' is-highlighted' : ''}`}>
       <div className="row-main">
-        <label className="row-label" htmlFor={`in-${s.key}`}>{s.label}</label>
+        <label className="row-label" htmlFor={`in-${s.key}`}>
+          {s.label}
+          {s.beta && <span className="beta">beta</span>}
+        </label>
+        <code className="row-key">{s.key}</code>
         <p className="row-reason">{original && edited ? original.reason : s.reason}</p>
         {warnings.map((w) => <p key={w.id} className={`row-warning lvl-${w.level}`}>{w.message}</p>)}
       </div>
       <div className="row-value">
         <ValueInput s={s} onChange={onChange} />
         <div className="row-meta">
+          <BasisBadge s={s} />
           <SourceChip s={s} />
           {edited && original && (
             <button type="button" className="link" onClick={onReset} title={`Valeur générée : ${formatValue(original, original.value)}`}>

@@ -25,6 +25,7 @@ function numberToString(v: number): string {
 
 export function formatValue(s: Pick<Setting, 'type' | 'kind' | 'value'>): string {
   const v = s.value;
+  if (typeof v === 'string' && s.type === 'floatOrPercent') return v.trim();
   if (s.type === 'bool') return v === true || v === 1 || v === '1' ? '1' : '0';
   if (typeof v === 'number') {
     const n = numberToString(v);
@@ -58,8 +59,11 @@ export function presetNames(result: GenerationResult) {
   };
 }
 
-function settingsEntries(result: GenerationResult, kind: 'filament' | 'process'): [string, string][] {
-  const out: [string, string][] = [];
+/** Liste multi-lignes au format du slicer : ["0,0", "\n0.2,0.4444", …]. */
+const toLines = (v: string) => v.split('\n').filter((l) => l.trim() !== '').map((l, i) => (i ? `\n${l.trim()}` : l.trim()));
+
+function settingsEntries(result: GenerationResult, kind: 'filament' | 'process'): [string, string | string[]][] {
+  const out: [string, string | string[]][] = [];
   // Les variantes par type de buse (_BRASS, _HS) n'existent que dans certains slicers (Anycubic).
   const variants = result.context.printer.orca.nozzleVariants ?? [];
   const keep = (alias: string) => {
@@ -67,7 +71,7 @@ function settingsEntries(result: GenerationResult, kind: 'filament' | 'process')
     return !m || variants.includes(m[1]);
   };
   for (const s of result.settings.filter((x) => x.kind === kind)) {
-    const value = formatValue(s);
+    const value = s.type === 'lines' ? toLines(String(s.value)) : formatValue(s);
     out.push([s.key, value]);
     for (const alias of (paramByKey[s.key]?.exportAliases ?? []).filter(keep)) out.push([alias, value]);
   }
@@ -79,7 +83,7 @@ export function exportFilamentPreset(result: GenerationResult): ExportedPreset {
   const names = presetNames(result);
   const parent = ctx.printer.orca.filamentInherits?.[ctx.material.id] ?? '';
   const json: Record<string, unknown> = {};
-  for (const [k, v] of settingsEntries(result, 'filament')) json[k] = [v];
+  for (const [k, v] of settingsEntries(result, 'filament')) json[k] = Array.isArray(v) ? v : [v];
   Object.assign(json, {
     compatible_printers: [names.printerName],
     filament_settings_id: [names.filament],
@@ -99,7 +103,10 @@ export function exportProcessPreset(result: GenerationResult): ExportedPreset {
   // Même forme que le profil Standard de l'imprimante : liste si le Standard utilise une liste.
   const ref = referenceProcesses[`${ctx.printer.id}@${ctx.nozzle}`]?.values ?? {};
   const json: Record<string, unknown> = Object.fromEntries(
-    settingsEntries(result, 'process').map(([k, v]) => [k, Array.isArray(ref[k]) ? [v] : v]),
+    settingsEntries(result, 'process').map(([k, v]) => [
+      k,
+      Array.isArray(ref[k]) && !Array.isArray(v) ? [v] : !Array.isArray(ref[k]) && ref[k] !== undefined && Array.isArray(v) ? v.join('') : v,
+    ]),
   );
   Object.assign(json, {
     compatible_printers: [names.printerName],

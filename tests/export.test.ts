@@ -144,7 +144,7 @@ describe('noms de fichiers et fiches', () => {
   it('le résumé reprend les valeurs clés et les alertes', () => {
     const s = toSummary(generate(tpu95Input({ printer: kobraS1({ hasMultiMaterial: true }) })));
     expect(s).toContain('paroi ext. 25 mm/s');
-    expect(s).toContain('buse 220 °C');
+    expect(s).toMatch(/buse 220 (°C|℃)/);
     expect(s).toContain('ACE Pro');
   });
 });

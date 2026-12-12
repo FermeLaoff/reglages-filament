@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couverture des réglages – Anycubic Slicer Next</title>
+<meta name="claude:search" content="Tableau de couverture qui confronte tous les paramètres du mode avancé d'Anycubic Slicer Next (OrcaSlicer) aux réglages générés par l'outil Réglages filament, lot par lot. On filtre par statut et on cherche par nom ou par clé ; chaque ligne donne la valeur générée pour un TPU et sa justification. Thème sombre graphite avec barres de couverture.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#16202a);--panel:light-dark(#fff,#1f2c39);--line:light-dark(#d5dbe1,#2f3f50);--ink:light-dark(#16202a,#e8edf2);--mut:light-dark(#4e5d6b,#93a3b3);--heat:light-dark(#a8620a,#f2a541);--cool:light-dark(#17758a,#5fc3d6);--bad:light-dark(#b3261e,#ff6b5e);--warn:light-dark(#8a5a00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
+.hero h1{font-size:clamp(30px,4vw,46px)}.hero p{color:var(--mut);margin:10px 0 0;max-width:62ch}
+.bars{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.bar{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.track{height:12px;border-radius:6px;background:var(--line);display:flex;overflow:hidden}.track i{display:block;height:100%}
+.i-r{background:var(--cool)}.i-d{background:light-dark(#7aa7b2,#4b7f8c)}.i-f{background:var(--heat)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div>
+<h1>__LOT__ : __COV__ % des paramètres couverts</h1>
+<p>Tous les paramètres du mode avancé d’Anycubic Slicer Next, onglet par onglet, confrontés à l’outil (cas Polymaker PolyFlex TPU95 sur Kobra S1). Il reste __ABSENT__ paramètres absents sur __TOTAL__, et __FIGE__ recopiés sans justification, à traiter dans les lots suivants.</p>
+</div><div class="bars" id="bars"></div></section>
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.filters button{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px inherit;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--heat);color:var(--heat)}
+.filters input{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;flex:1 1 220px}
+:focus-visible{outline:2px solid var(--heat);outline-offset:2px}
+.tab{margin:26px 0 8px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.tab h2{font-size:26px}.tab span{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel);border:1px solid var(--line)}
+th{text-align:left;font:600 13px "IBM Plex Sans Condensed",sans-serif;color:var(--mut);padding:8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}td code{font-size:12.5px;color:var(--mut)}
+tr.grp td{background:light-dark(#eef1f4,#243444);font-weight:600;font-family:"IBM Plex Sans Condensed",sans-serif}
+.s{font-weight:600;white-space:nowrap}.s-règle{color:var(--cool)}.s-défaut{color:light-dark(#3d6b76,#8fb9c4)}.s-figé{color:var(--warn)}.s-absent{color:var(--bad)}
+.why{color:var(--mut);font-size:12.5px}.nv{color:var(--warn);font-size:12px;font-weight:600}.beta{color:var(--heat);font-size:11px;border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}tr.grp td{padding-inline-start:8px}tr.grp td::before{content:none}}
+</style>
+<section>
+<div class="filters" role="group" aria-label="Filtrer par statut">
+<button type="button" data-f="tous" aria-pressed="true">Tous</button><button type="button" data-f="absent" aria-pressed="false">Absents</button>
+<button type="button" data-f="figé" aria-pressed="false">Figés</button><button type="button" data-f="règle" aria-pressed="false">Règles</button>
+<button type="button" data-f="défaut justifié" aria-pressed="false">Défauts justifiés</button><button type="button" data-f="nv" aria-pressed="false">Non vérifiés 2.0.0.7</button>
+<input id="q" type="search" placeholder="Chercher un nom ou une clé" aria-label="Chercher un paramètre">
+</div><div id="tables"></div></section>
+<script>
+{
+const D=__DATA__;const S=__SUMM__;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(n,t)=>t?Math.round(n/t*100):0;
+const tabOf=r=>r[0]==='filament'?'Filament · '+r[2].split(' › ')[0]:'Processus · '+r[1];
+document.getElementById('bars').innerHTML='<h3 style="font-size:18px;margin-bottom:10px">Couverture par onglet</h3>'+Object.entries(S.tabs).map(([t,a])=>`<div class="bar"><span>${esc(t)}</span><div class="track" role="img" aria-label="${esc(t)} : ${pct(a['règle']+a['défaut justifié'],a.total)} % couverts"><i class="i-r" style="width:${pct(a['règle'],a.total)}%"></i><i class="i-d" style="width:${pct(a['défaut justifié'],a.total)}%"></i><i class="i-f" style="width:${pct(a['figé'],a.total)}%"></i></div><b>${pct(a['règle']+a['défaut justifié'],a.total)} %</b></div>`).join('')+'<div class="legend"><span style="--c:var(--cool)">Règle</span><span style="--c:#4b7f8c">Défaut justifié</span><span style="--c:var(--heat)">Figé</span><span style="--c:var(--line)">Absent</span></div>';
+let F='tous';
+function draw(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const keep=r=>(F==='tous'||(F==='nv'?!r[10]:r[7]===F))&&(!q||(r[3]+' '+r[4]).toLowerCase().includes(q));
+  const tabs=[];for(const r of D){const t=tabOf(r);let x=tabs.find(z=>z.t===t);if(!x)tabs.push(x={t,rows:[]});x.rows.push(r);}
+  document.getElementById('tables').innerHTML=tabs.map(x=>{const rs=x.rows.filter(keep);if(!rs.length)return'';const a=S.tabs[x.t];let g=null,body='';
+    for(const r of rs){const sec=r[0]==='filament'?r[2].split(' › ').slice(1).join(' › '):r[2];if(sec!==g){g=sec;body+=`<tr class="grp"><td colspan="5">${esc(g)}</td></tr>`;}
+      body+=`<tr><td>${esc(r[4])}${r[11]?'<span class="beta">beta</span>':''}<br><code>${esc(r[3])}</code>${r[10]?'':'<br><span class="nv">non vérifié contre 2.0.0.7</span>'}</td><td>${esc(r[5])}${r[6]?' · '+esc(r[6]):''}</td><td class="s s-${esc(r[7].split(' ')[0])}">${esc(r[7])}</td><td>${esc(r[8])}</td><td class="why">${esc(r[9])}</td></tr>`;}
+    return `<div class="tab"><h2>${esc(x.t)}</h2><span>${a.total} paramètres, ${pct(a['règle']+a['défaut justifié'],a.total)} % couverts, ${a.absent} absents</span></div><div class="scroll"><table class="stack"><thead><tr><th>Nom affiché / clé JSON</th><th>Type · unité</th><th>Statut</th><th>Valeur (TPU95)</th><th>Justification</th></tr></thead><tbody>${body}</tbody></table></div>`;}).join('')||'<p>Aucun paramètre ne correspond.</p>';
+}
+for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{F=b.dataset.f;for(const c of document.querySelectorAll('[data-f]'))c.setAttribute('aria-pressed',String(c===b));draw();});
+document.getElementById('q').addEventListener('input',draw);draw();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</main></body></html>

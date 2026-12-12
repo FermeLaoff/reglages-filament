@@ -31,8 +31,9 @@ const RELATIVE: Record<string, string> = {
 
 export function referenceValue(values: Record<string, unknown>, key: string): number | string | boolean | undefined {
   let raw = values[key];
-  // Certains profils (Bambu Lab récents) stockent les vitesses en liste d'une valeur par extrudeur
-  if (Array.isArray(raw)) raw = raw.length ? raw[0] : undefined;
+  // Certains profils (Bambu Lab récents) stockent les vitesses en liste d'une valeur par extrudeur ;
+  // les listes multi-lignes (modèles, G-code) restent des listes.
+  if (Array.isArray(raw)) raw = raw.length === 1 ? raw[0] : raw.length ? raw.map(String).join('') : undefined;
   if (raw === undefined) return undefined;
   if (typeof raw === 'string' && raw.endsWith('%') && RELATIVE[key]) {
     const base = toNumber(referenceValue(values, RELATIVE[key]));
@@ -45,6 +46,9 @@ export function referenceValue(values: Record<string, unknown>, key: string): nu
 
 function same(a: unknown, b: unknown): boolean {
   if (typeof b === 'boolean') return (toNumber(a) ?? -1) === (b ? 1 : 0);
+  // « 80% » et 80 désignent la même valeur ; listes multi-lignes comparées sans les retours à la ligne
+  const norm = (x: unknown) => String(Array.isArray(x) ? x.join('') : x).replace(/\s+/g, '').replace(/%$/, '');
+  if (typeof a === 'string' || typeof b === 'string' || Array.isArray(a)) return norm(a) === norm(b);
   const na = toNumber(a);
   const nb = toNumber(b);
   if (na !== undefined && nb !== undefined && typeof b !== 'string') return Math.abs(na - nb) < 1e-6;
