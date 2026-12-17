@@ -107,7 +107,7 @@ export function filamentRules(ctx: ResolvedContext, b: SettingsBuilder): void {
     m.fan.auxiliary > 0 ? 'Ventilateur auxiliaire (latéral) en appoint.' : `Ventilateur auxiliaire coupé : un flux d’air puissant fragilise le ${m.id} (délaminage, warping).`,
     'base', 'moyenne');
   b.set('activate_air_filtration', Boolean(m.airFiltration),
-    m.airFiltration ? 'Filtration de l’air activée : l’ABS/ASA émet des styrènes et des particules fines.' : 'Pas d’émissions notables à filtrer.', 'base', 'haute');
+    m.airFiltration ? 'Filtration de l’air activée : l’ABS/ASA émet des styrènes et des particules fines. L’extraction reste coupée pendant l’impression pour garder la chaleur, et tourne à la fin.' : 'Pas d’émissions notables à filtrer.', 'base', 'haute');
 
   // --- Rétraction (forçage des réglages de l'imprimante)
   const ext = ctx.input.printer.extruder;
@@ -222,7 +222,10 @@ export function filamentCompleteRules(ctx: ResolvedContext, b: SettingsBuilder):
   b.def('support_material_interface_fan_speed', -1, '−1 : l’interface des supports garde la vitesse de ventilation normale de la matière.');
   b.def('ironing_fan_speed', -1, '−1 : le lissage garde la vitesse de ventilation normale de la matière.');
   b.set('during_print_exhaust_fan_speed', x.exhaustDuring,
-    `Ventilateur d’extraction pendant l’impression (${x.source}). Il ne tourne que si la filtration de l’air est activée.`, 'reference', 'moyenne');
+    x.exhaustDuring === 0
+      ? `Extraction coupée pendant l’impression : elle aspirerait l’air chaud du caisson, et le ${m.id} gauchirait et se décollerait. Le profil système Anycubic coupe lui aussi l’extraction pour l’ABS et l’ASA.`
+      : `Ventilateur d’extraction pendant l’impression (${x.source}). Il ne tourne que si la filtration de l’air est activée.`,
+    x.exhaustDuring === 0 ? 'calcul' : 'reference', 'haute');
   b.set('complete_print_exhaust_fan_speed', x.exhaustComplete,
     `Ventilateur d’extraction en fin d’impression, pour évacuer la chaleur et les émanations (${x.source}).`, 'reference', 'moyenne');
 

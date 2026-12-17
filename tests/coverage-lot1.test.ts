@@ -168,3 +168,18 @@ describe('lot 3 : Filament, Refroidissement, Forçage des réglages, Avancé', (
     expect(v('temperature_vitrification')).toBe(100);
   });
 });
+
+describe('ASA et ABS : le caisson garde sa chaleur', () => {
+  for (const material of ['ASA', 'ABS'] as const) {
+    it(`${material} : extraction coupée pendant l’impression, active à la fin, consignes de préparation`, () => {
+      const r = generate({ printer: kobraS1(), filament: { filamentId: `generic-${material.toLowerCase()}`, material }, objective: 'equilibre', layerHeight: 0.2 });
+      const v = (k: string) => r.settings.find((s) => s.key === k)!.value;
+      expect(v('during_print_exhaust_fan_speed')).toBe(0);
+      expect(Number(v('complete_print_exhaust_fan_speed'))).toBeGreaterThan(0);
+      const w = r.warnings.find((x) => x.id === 'enceinte')!;
+      expect(w.level).toBe('attention');
+      expect(w.message).toMatch(/colle/);
+      expect(w.message).toMatch(/préchauff/);
+    });
+  }
+});

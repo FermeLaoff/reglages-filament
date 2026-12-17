@@ -96,7 +96,7 @@
     "overhangFanThreshold": "25%",
     "fullFanSpeedLayer": 100,
     "reduceFanStopStart": true,
-    "exhaustDuring": 70,
+    "exhaustDuring": 0,
     "exhaustComplete": 70,
     "source": "profil système Anycubic ASA @Kobra S1"
   }

@@ -69,9 +69,13 @@ export function contextWarnings(ctx: ResolvedContext): Warning[] {
           }
         : {
             id: 'enceinte',
-            level: 'info',
-            title: 'Gardez l’enceinte fermée',
-            message: `Capot et porte fermés pendant toute l’impression : la chaleur accumulée limite le warping du ${m.id}.${m.airFiltration ? ' La filtration de l’air est activée dans le preset.' : ''}`,
+            level: 'attention',
+            title: `Préparer l’impression du ${m.id} : chaleur et adhérence`,
+            message: `Le ${m.id} se rétracte en refroidissant : sans préparation, les pièces se décollent en cours d’impression. `
+              + `1) Capot fermé, plateau préchauffé une dizaine de minutes avant de lancer, pour que l’air du caisson soit chaud. `
+              + `2) Plateau dégraissé au liquide vaisselle et à l’eau chaude (une trace de doigt suffit à faire décoller). `
+              + `3) Fine couche de colle en bâton sur le PEI pour les petites pièces ou les angles vifs. `
+              + `4) Filament sec. L’extraction d’air reste coupée pendant l’impression et tourne à la fin pour évacuer les émanations.`,
           },
     );
   }
