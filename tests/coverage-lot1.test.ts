@@ -157,7 +157,7 @@ describe('lot 3 : Filament, Refroidissement, Forçage des réglages, Avancé', (
     expect(j.filament_shrink).toEqual(['100%']);
     expect(j.filament_shrinkage_compensation_z).toEqual(['100%']);
     expect(j.fan_max_speed).toEqual(['100']);
-    expect(j.adaptive_pressure_advance_model).toEqual(['0,0,0', '\n0,0,0']);
+    expect(j.adaptive_pressure_advance_model).toEqual(['0,0,0\n0,0,0']);
   });
 
   it('ABS : montée progressive du ventilateur et seuil de surplomb du profil Anycubic', () => {
@@ -182,4 +182,30 @@ describe('ASA et ABS : le caisson garde sa chaleur', () => {
       expect(w.message).toMatch(/préchauff/);
     });
   }
+});
+
+describe('préchauffage et notes du filament', () => {
+  const asa = () => generate({ printer: kobraS1(), filament: { filamentId: 'generic-asa', material: 'ASA' }, objective: 'equilibre', layerHeight: 0.2 });
+  it('ASA capot fermé : G-code de préchauffage en une seule chaîne, attente en millisecondes', () => {
+    const j = exportFilamentPreset(asa()).json;
+    const g = j.filament_start_gcode as string[];
+    expect(g).toHaveLength(1);
+    expect(g[0]).toMatch(/M104 S170/);
+    expect(g[0]).toMatch(/G4 P600000/);
+    expect(g[0]).toMatch(/M109 S\{nozzle_temperature_initial_layer\[initial_extruder\]\}/);
+    expect(g[0].split('\n').length).toBe(5);
+  });
+  it('PLA : pas de préchauffage, G-code identique au profil système', () => {
+    const j = exportFilamentPreset(generate(tpu95Input())).json;
+    expect(j.filament_start_gcode).toEqual(['; filament start gcode']);
+  });
+  it('les notes du filament reprennent les alertes, en une seule chaîne', () => {
+    const j = exportFilamentPreset(asa()).json;
+    const n = j.filament_notes as string[];
+    expect(n).toHaveLength(1);
+    expect(n[0]).toMatch(/\[ATTENTION\] Préparer l’impression du ASA/);
+    expect(n[0]).toMatch(/Séchage/);
+    const t = exportFilamentPreset(generate(tpu95Input())).json.filament_notes as string[];
+    expect(t[0]).toMatch(/colle en bâton/);
+  });
 });

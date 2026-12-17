@@ -75,7 +75,11 @@ function settingsEntries(result: GenerationResult, kind: 'filament' | 'process')
     return !m || variants.includes(m[1]);
   };
   for (const s of result.settings.filter((x) => x.kind === kind)) {
-    const value = s.type === 'lines' ? toLines(String(s.value)) : formatValue(s);
+    // Texte sur plusieurs lignes : côté filament (G-code, notes), une seule chaîne avec ses retours à la ligne,
+    // car chaque élément du tableau correspond à un extrudeur ; côté processus, une ligne par élément.
+    const value = s.type === 'lines'
+      ? (kind === 'filament' ? String(s.value).split('\n').map((l) => l.trimEnd()).join('\n') : toLines(String(s.value)))
+      : formatValue(s);
     out.push([s.key, value]);
     for (const alias of (paramByKey[s.key]?.exportAliases ?? []).filter(keep)) out.push([alias, value]);
   }
@@ -97,7 +101,6 @@ export function exportFilamentPreset(result: GenerationResult): ExportedPreset {
     name: names.filament,
     version: ctx.printer.orca.presetVersion,
   });
-  if (ctx.input.filament.color) json.filament_notes = [`Couleur : ${ctx.input.filament.color}`];
   return { name: names.filament, fileName: `${safeFileName(names.filament)} - filament.json`, json: sortKeys(json) };
 }
 

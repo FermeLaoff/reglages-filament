@@ -143,6 +143,23 @@ export function filamentRules(ctx: ResolvedContext, b: SettingsBuilder): void {
     'Valeur de départ seulement : chaque filament demande sa propre calibration (menu Calibration du slicer).', 'reference', 'faible');
 }
 
+/** Durée du préchauffage du caisson pour les matières qui gauchissent (ABS, ASA, PA, PC). */
+export const PREHEAT_MINUTES = 10;
+
+/**
+ * G-code de préchauffage, inséré par le slicer juste après le G-code de démarrage de l'imprimante.
+ * G4 P (millisecondes) est compris par Marlin et par Klipper ; G4 S ne l'est pas par Klipper.
+ */
+export function preheatGcode(material: string, minutes: number): string {
+  return [
+    `; Prechauffage du caisson pour le ${material} (Reglages filament)`,
+    'M104 S170 ; buse en attente, elle ne coule pas',
+    'M140 S{first_layer_bed_temperature[initial_extruder]} ; plateau maintenu chaud',
+    `G4 P${minutes * 60000} ; ${minutes} minutes, capot ferme : l'air du caisson chauffe`,
+    'M109 S{nozzle_temperature_initial_layer[initial_extruder]} ; buse a temperature avant la premiere couche',
+  ].join('\n');
+}
+
 /** Valeur exportée « nil » : case décochée dans le slicer, c'est le réglage de l'imprimante qui s'applique. */
 export const PRINTER_VALUE = 'nil';
 
@@ -274,8 +291,16 @@ export function filamentCompleteRules(ctx: ResolvedContext, b: SettingsBuilder):
   }
 
   // --- Avancé › G-code
-  b.def('filament_start_gcode', '; filament start gcode',
-    'Aucune commande propre à la matière : le G-code de l’imprimante gère déjà la chauffe et la purge. Commentaire identique au profil système.');
+  if (m.enclosure === 'recommandee' && ctx.input.printer.enclosure === 'fermee') {
+    b.set('filament_start_gcode', preheatGcode(m.id, PREHEAT_MINUTES),
+      `Préchauffage du caisson : après la mise en route de l’imprimante, le plateau reste chaud ${PREHEAT_MINUTES} minutes, `
+      + `buse en attente à 170 °C pour ne pas couler, puis la buse remonte à sa température et l’impression démarre. `
+      + `L’air du caisson a le temps de chauffer : le ${m.id} se rétracte moins et se décolle moins. Capot fermé pendant l’attente.`,
+      'calcul', 'moyenne');
+  } else {
+    b.def('filament_start_gcode', '; filament start gcode',
+      'Aucune commande propre à la matière : le G-code de l’imprimante gère déjà la chauffe et la purge. Commentaire identique au profil système.');
+  }
   b.def('filament_end_gcode', '; filament end gcode',
     'Aucune commande propre à la matière en fin de filament. Commentaire identique au profil système.');
 }
