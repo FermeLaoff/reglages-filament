@@ -104,6 +104,10 @@ export function speedRules(ctx: ResolvedContext, b: SettingsBuilder): void {
   const outer = setSpeed('outer_wall_speed', Math.min(role('outer', f.outer), inner * outerRatio),
     `Paroi extérieure à ${pct('outer')}${objNote(f.outer)}, et au plus ${Math.round(outerRatio * 100)} % de la paroi intérieure : c’est elle qu’on voit`);
   b.set('small_perimeter_speed', '50%', 'Petits contours (trous, détails) à 50 % de la vitesse de paroi : ils refroidissent moins vite et se déforment si on les imprime à pleine vitesse.', 'calcul', 'haute');
+  // Sans seuil, le slicer ne reconnaît aucun petit contour (0 = désactivé) et la ligne précédente resterait sans effet.
+  b.set('small_perimeter_threshold', 6.5,
+    'Un contour compte comme « petit » jusqu’à 6,5 mm de rayon (trou de 13 mm), seuil par défaut de PrusaSlicer. À 0, comme dans le profil Standard, la vitesse des petits périmètres ne s’applique jamais.',
+    'reference', 'moyenne');
   setSpeed('sparse_infill_speed', role('infill', f.infill), `Remplissage à ${pct('infill')}${objNote(f.infill)}`);
   const solid = setSpeed('internal_solid_infill_speed', role('solid'), `Remplissage plein à ${pct('solid')}`);
   const topRatio = (m.speedFractions.top * f.top) / m.speedFractions.solid;
@@ -117,14 +121,18 @@ export function speedRules(ctx: ResolvedContext, b: SettingsBuilder): void {
   // --- Ponts et surplombs
   setSpeed('bridge_speed', role('bridge'), `Ponts externes lents (${pct('bridge')}) pour que le fil ait le temps de figer`);
   setSpeed('internal_bridge_speed', role('bridge', 1.5), 'Ponts internes : 150 % du pont externe, ils sont cachés');
-  b.set('enable_overhang_speed', true, 'Ralentissement automatique dans les surplombs.', 'reference', 'haute');
+  b.set('enable_overhang_speed', true,
+    'Le slicer ralentit dans les surplombs selon leur pente (vitesses ci-dessous) : un fil posé lentement dans le vide a le temps de figer au lieu de pendre.', 'calcul', 'haute');
   // 0 = pas de ralentissement pour les surplombs légers (comme le Standard).
-  b.set('overhang_1_4_speed', 0, 'Pas de ralentissement pour les surplombs légers (0 = vitesse normale).', 'reference', 'haute');
+  b.set('overhang_1_4_speed', 0,
+    'Surplomb léger (moins d’un quart de la ligne dans le vide) : 0 garde la vitesse normale de la paroi, la ligne est encore bien portée par celle du dessous.', 'calcul', 'haute');
   setSpeed('overhang_2_4_speed', Math.min(50, outer * 0.8), 'Surplomb moyen : 50 mm/s visés, sans dépasser 80 % de la paroi extérieure');
   setSpeed('overhang_3_4_speed', Math.min(30, outer * 0.6), 'Surplomb prononcé : 30 mm/s visés, sans dépasser 60 % de la paroi extérieure');
   setSpeed('overhang_4_4_speed', Math.min(10, outer * 0.4), 'Surplomb quasi horizontal : très lent');
   b.set('slowdown_for_curled_perimeters', m.flexible || o.id === 'detail',
-    m.flexible || o.id === 'detail' ? 'Ralentit là où les bords des surplombs se relèvent.' : 'Valeur Standard.', 'calcul', 'moyenne');
+    m.flexible || o.id === 'detail'
+      ? 'Ralentit là où les bords des surplombs se relèvent en refroidissant : la buse ne les accroche pas.'
+      : 'Désactivé : les vitesses de surplomb ci-dessus suffisent, et ce ralentissement supplémentaire allonge l’impression des pièces à surplombs.', 'calcul', 'moyenne');
 
   // --- Déplacements (pas d'extrusion : non concernés par la limite du fabricant)
   const travel = Math.min(m.travelSpeed, p.limits.maxSpeed);
@@ -153,10 +161,38 @@ export function speedRules(ctx: ResolvedContext, b: SettingsBuilder): void {
   setA('travel_acceleration', a.travel, 'Déplacements.');
 
   // --- Jerk
-  const jerkWhy = m.flexible ? 'Jerk réduit pour des changements de direction plus doux avec le TPU (estimation).' : 'Valeur Standard.';
+  const jerkWhy = m.flexible
+    ? `Jerk réduit à ${m.jerk} mm/s pour des changements de direction plus doux avec le TPU (estimation).`
+    : `${m.jerk} mm/s, comme les profils Standard d’Anycubic et de Bambu Lab : les angles restent nets sans secouer la pièce.`;
   for (const k of ['default_jerk', 'outer_wall_jerk', 'inner_wall_jerk', 'infill_jerk', 'top_surface_jerk', 'initial_layer_jerk', 'travel_jerk']) {
     b.set(k, m.jerk, jerkWhy, m.flexible ? 'estimation' : 'reference', m.flexible ? 'faible' : 'haute');
   }
+  b.def('default_junction_deviation', 0,
+    'Réglage propre au firmware Marlin, qui remplace le jerk : à 0, c’est le jerk ci-dessus qui s’applique.');
+
+  // --- Accélération à la décélération (Klipper)
+  b.def('accel_to_decel_enable', true,
+    'Activé comme dans le profil Standard : le firmware freine plus doucement qu’il n’accélère, ce qui limite les vibrations en bout de ligne.');
+  b.def('accel_to_decel_factor', 50,
+    'Freinage à 50 % de l’accélération, valeur du profil Standard et de Klipper par défaut.');
+
+  // --- Couche initiale : déplacements et montée progressive en vitesse
+  b.def('initial_layer_travel_speed', '100%',
+    'Déplacements de la première couche à la vitesse normale : rien n’est extrudé et la buse ne touche pas les lignes posées.');
+  const warps = m.enclosure === 'recommandee';
+  b.set('slow_down_layers', warps ? 3 : 0,
+    warps
+      ? `La vitesse remonte progressivement sur 3 couches après la première : les couches du bas du ${m.id}, les plus exposées au décollement, sont posées plus doucement (estimation).`
+      : 'Pas de montée progressive : la première couche lente suffit, les suivantes passent directement à la vitesse normale.',
+    warps ? 'estimation' : 'calcul', warps ? 'faible' : 'haute');
+
+  // --- Lissage du taux d'extrusion
+  b.def('max_volumetric_extrusion_rate_slope', 0,
+    'Désactivé : l’avance de pression compense déjà les changements de débit, et ce lissage ralentit les transitions entre parois et remplissage.', 'moyenne');
+  b.def('max_volumetric_extrusion_rate_slope_segment_length', 3,
+    'Longueur de découpe utilisée par le lissage du taux d’extrusion, laissée à 3 mm. Sans effet tant que ce lissage est désactivé.');
+  b.def('extrusion_rate_smoothing_external_perimeter_only', false,
+    'Sans effet tant que le lissage du taux d’extrusion est désactivé.');
 }
 
 /** Plafond de vitesse pour une ligne « normale », exposé pour les tests et l'interface. */

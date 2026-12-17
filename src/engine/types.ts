@@ -294,6 +294,8 @@ export interface Warning {
   title: string;
   message: string;
   keys?: string[];
+  /** Correction proposée : valeurs à appliquer en un clic (absente pour les alertes de contexte). */
+  fix?: { key: string; value: SettingValue }[];
 }
 
 /** Données résolues (saisie + base) avec leur provenance, utilisées par toutes les règles. */

@@ -434,3 +434,8 @@ textarea { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(-
 /* Réglage non forcé : la valeur de l'imprimante s'applique */
 .printer-value { display: inline-flex; gap: .6rem; align-items: baseline; color: var(--muted, #9aa7b2); font-style: italic; }
 .printer-value .link { font-style: normal; }
+
+/* Garde-fou : bouton de correction proposé par une alerte */
+.fix { margin-left: .5rem; padding: .15rem .6rem; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: var(--heat, #f2a541); font: inherit; font-size: .85em; cursor: pointer; }
+.fix:hover, .fix:focus-visible { background: color-mix(in srgb, var(--heat, #f2a541) 18%, transparent); }
+.wgroup li .fix { margin-left: 0; margin-right: .6rem; }

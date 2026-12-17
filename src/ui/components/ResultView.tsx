@@ -95,6 +95,11 @@ export function ResultView({
                 <li key={w.id}>
                   <strong>{w.title}</strong>
                   <span>{w.message}</span>
+                  {w.fix?.length ? (
+                    <button type="button" className="fix" onClick={() => w.fix!.forEach((f) => onEdit(f.key, f.value))}>
+                      Appliquer la correction
+                    </button>
+                  ) : null}
                   {w.keys?.length ? <button type="button" className="link" onClick={() => goTo(w)}>Voir le réglage</button> : null}
                 </li>
               ))}

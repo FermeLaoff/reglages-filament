@@ -113,7 +113,15 @@ export function SettingRow({
         </label>
         <code className="row-key">{s.key}</code>
         <p className="row-reason">{original && edited ? original.reason : s.reason}</p>
-        {warnings.map((w) => <p key={w.id} className={`row-warning lvl-${w.level}`}>{w.message}</p>)}
+        {warnings.map((w) => {
+          const fix = w.fix?.find((f) => f.key === s.key);
+          return (
+            <p key={w.id} className={`row-warning lvl-${w.level}`}>
+              {w.message}
+              {fix && <> <button type="button" className="fix" onClick={() => onChange(fix.value)}>Corriger</button></>}
+            </p>
+          );
+        })}
       </div>
       <div className="row-value">
         <ValueInput s={s} onChange={onChange} />

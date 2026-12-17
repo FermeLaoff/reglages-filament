@@ -18,8 +18,9 @@ describe('modification manuelle', () => {
 
   it('une vitesse sous le max mais au-delà du débit volumique déclenche aussi une alerte', () => {
     const edited = applyEdit(applyEdit(base, 'layer_height', 0.28), 'sparse_infill_speed', 38);
-    expect(edited.warnings.map((x) => x.id)).toContain('debit:sparse_infill_speed');
-    expect(edited.warnings.map((x) => x.id)).not.toContain('vitesse:sparse_infill_speed');
+    const w = edited.warnings.find((x) => x.id === 'vitesse:sparse_infill_speed')!;
+    expect(w.level).toBe('danger');
+    expect(w.message).toMatch(/débit max du filament/);
   });
 
   it('une température hors plage fabricant déclenche une alerte rouge', () => {
@@ -65,5 +66,37 @@ describe('comparaison avec « 0.20mm Standard @Anycubic Kobra S1 0.4 nozzle »',
 
   it('un paramètre identique au Standard n’est pas marqué modifié', () => {
     expect(row('resolution').changed).toBe(false);
+  });
+});
+
+describe('garde-fou du lot 4 : réglage, valeur, limite du filament, correction', () => {
+  const base = generate(tpu95Input());
+  it('le Standard (200 mm/s) avec le TPU95 : chaque alerte nomme le réglage, la valeur, la limite et la correction', () => {
+    const edited = applyEdit(base, 'outer_wall_speed', 200);
+    const w = edited.warnings.find((x) => x.id === 'vitesse:outer_wall_speed')!;
+    expect(w.title).toMatch(/Paroi extérieure/);
+    expect(w.message).toMatch(/outer_wall_speed\) : 200 mm\/s/);
+    expect(w.message).toMatch(/Limite du filament : 40 mm\/s/);
+    expect(w.message).toMatch(/Correction proposée : 40 mm\/s/);
+    expect(w.fix).toEqual([{ key: 'outer_wall_speed', value: 40 }]);
+    // Appliquer la correction fait disparaître l'alerte
+    const fixed = applyEdit(edited, 'outer_wall_speed', 40);
+    expect(fixed.warnings.find((x) => x.id === 'vitesse:outer_wall_speed')).toBeUndefined();
+  });
+  it('accélération du Standard avec un TPU : correction à 1000 mm/s²', () => {
+    const w = applyEdit(base, 'default_acceleration', 10000).warnings.find((x) => x.id === 'accel:default_acceleration')!;
+    expect(w.message).toMatch(/10000 mm\/s²/);
+    expect(w.fix).toEqual([{ key: 'default_acceleration', value: 1000 }]);
+  });
+  it('débit volumique max relevé : correction à la valeur de référence', () => {
+    const w = applyEdit(base, 'filament_max_volumetric_speed', 8).warnings.find((x) => x.id === 'debit-max')!;
+    expect(w.fix?.[0].key).toBe('filament_max_volumetric_speed');
+  });
+  it('quand le débit limite plus que le fabricant, la correction suit le débit', () => {
+    const edited = applyEdit(applyEdit(base, 'layer_height', 0.28), 'sparse_infill_speed', 38);
+    const w = edited.warnings.find((x) => x.id === 'vitesse:sparse_infill_speed')!;
+    const v = Number(w.fix![0].value);
+    expect(v).toBeLessThan(38);
+    expect(applyEdit(edited, 'sparse_infill_speed', v).warnings.find((x) => x.id === 'vitesse:sparse_infill_speed')).toBeUndefined();
   });
 });

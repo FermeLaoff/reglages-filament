@@ -3,6 +3,7 @@
  * Appelée à chaque modification dans l'interface : si une valeur sort des limites
  * (vitesse > max fabricant, débit trop élevé, température hors plage…), une alerte apparaît.
  */
+import { paramByKey } from '../data';
 import { fr } from './builder';
 import { EXTRUSION_SPEEDS, extrusionSection } from './rules/speed';
 import type { ResolvedContext, Setting, SettingValue, Warning } from './types';
@@ -14,6 +15,14 @@ const ACCEL_KEYS = [
   'top_surface_acceleration', 'sparse_infill_acceleration', 'internal_solid_infill_acceleration', 'bridge_acceleration',
 ];
 const FLEX_MAX_ACCEL = 1000;
+
+/** Nom d'un réglage tel qu'il apparaît dans le slicer, avec son groupe pour lever les ambiguïtés. */
+function paramName(key: string): string {
+  const p = paramByKey[key];
+  if (!p) return key;
+  const group = p.section.split(' › ').pop() ?? '';
+  return group && group !== p.label ? `${group} › ${p.label}` : p.label;
+}
 
 export function toNumber(v: SettingValue | unknown): number | undefined {
   if (typeof v === 'number') return v;
@@ -39,30 +48,33 @@ export function checkValues(ctx: ResolvedContext, get: ValueGetter, label = ''):
   const pre = label ? `${label} : ` : '';
   const g = (k: string) => get(k) ?? NaN;
 
-  // Vitesses d'extrusion
+  // Garde-fou vitesse / débit : pour chaque vitesse d'extrusion, une seule alerte qui nomme le réglage,
+  // sa valeur, la limite du filament qui est dépassée et la correction proposée.
   for (const spec of EXTRUSION_SPEEDS) {
     const v = get(spec.key);
     if (v === undefined || v === 0) continue; // 0 = « pas de ralentissement » pour les surplombs
-    if (v > fabMax + 1e-9) {
-      w.push({
-        id: `vitesse:${spec.key}`,
-        level: 'danger',
-        title: `${pre}vitesse au-dessus du ${fabLabel}`,
-        message: `${v} mm/s dépasse la vitesse ${fabLabel} du filament (${fabMax} mm/s) : risque de sous-extrusion, parois poreuses, fils.`,
-        keys: [spec.key],
-      });
-    }
     const section = extrusionSection(spec, g, ctx.nozzle);
-    const f = v * section;
-    if (Number.isFinite(f) && f > Math.min(mvs, ceiling) * 1.005) {
-      w.push({
-        id: `debit:${spec.key}`,
-        level: 'danger',
-        title: `${pre}débit volumique dépassé`,
-        message: `${v} mm/s × ${fr(section, 3)} mm² = ${fr(f, 1)} mm³/s, au-delà du débit max de ${fr(Math.min(mvs, ceiling), 1)} mm³/s. La buse ne peut pas fondre assez de filament.`,
-        keys: [spec.key],
-      });
-    }
+    const flowMax = Math.min(mvs, ceiling);
+    const volCap = Number.isFinite(section) && section > 0 ? flowMax / section : Infinity;
+    const overSpeed = v > fabMax + 1e-9;
+    const overFlow = v * section > flowMax * 1.005;
+    if (!overSpeed && !overFlow) continue;
+    const limit = Math.min(fabMax, volCap);
+    const fixed = Math.max(1, Math.floor(limit));
+    const why = volCap < fabMax
+      ? `débit max du filament ${fr(flowMax, 1)} mm³/s ÷ ${fr(section, 3)} mm² de section de ligne = ${fr(volCap, 1)} mm/s`
+      : `vitesse ${fabLabel} du filament : ${fabMax} mm/s`;
+    const effect = volCap < fabMax
+      ? 'la buse ne peut pas fondre assez de filament : sous-extrusion, parois poreuses'
+      : 'sous-extrusion, parois poreuses, fils';
+    w.push({
+      id: `vitesse:${spec.key}`,
+      level: 'danger',
+      title: `${pre}${paramName(spec.key)} trop rapide pour ce filament`,
+      message: `${paramName(spec.key)} (${spec.key}) : ${v} mm/s. Limite du filament : ${fr(limit, 1)} mm/s (${why}). Au-delà : ${effect}. Correction proposée : ${fixed} mm/s.`,
+      keys: [spec.key],
+      fix: [{ key: spec.key, value: fixed }],
+    });
   }
 
   // Débit volumique max relevé au-dessus de la valeur de la base
@@ -72,8 +84,9 @@ export function checkValues(ctx: ResolvedContext, get: ValueGetter, label = ''):
       id: 'debit-max',
       level: 'attention',
       title: `${pre}débit volumique max élevé`,
-      message: `${fr(mvsSet, 1)} mm³/s est au-dessus de la valeur de référence (${fr(ceiling, 1)} mm³/s). Gardez-le seulement si une calibration du débit max l’a confirmé.`,
+      message: `Vitesse volumétrique max (filament_max_volumetric_speed) : ${fr(mvsSet, 1)} mm³/s, au-dessus de la valeur de référence du filament (${fr(ceiling, 1)} mm³/s). Gardez-la seulement si une calibration du débit max l’a confirmée. Correction proposée : ${fr(ceiling, 1)} mm³/s.`,
       keys: ['filament_max_volumetric_speed'],
+      fix: [{ key: 'filament_max_volumetric_speed', value: ceiling }],
     });
   }
 
@@ -99,14 +112,28 @@ export function checkValues(ctx: ResolvedContext, get: ValueGetter, label = ''):
     }
   }
 
-  // Matériaux flexibles : accélérations, rétraction, Z-hop
-  if (m.flexible) {
-    for (const k of ACCEL_KEYS) {
-      const v = get(k);
-      if (v !== undefined && v > FLEX_MAX_ACCEL) {
-        w.push({ id: `accel:${k}`, level: 'attention', title: `${pre}accélération élevée pour un TPU`, message: `${v} mm/s² : au-delà de ${FLEX_MAX_ACCEL} mm/s², la pression varie dans le filament souple (sous-extrusion dans les angles).`, keys: [k] });
-      }
+  // Garde-fou accélérations : limite du filament (TPU) et limite de la machine.
+  const accLimit = m.flexible ? FLEX_MAX_ACCEL : Infinity;
+  for (const k of ACCEL_KEYS) {
+    const v = get(k);
+    if (v === undefined) continue;
+    if (v > accLimit) {
+      w.push({
+        id: `accel:${k}`, level: 'attention', title: `${pre}${paramName(k)} trop forte pour un ${m.id}`,
+        message: `${paramName(k)} (${k}) : ${v} mm/s². Limite du filament : ${accLimit} mm/s² (au-delà, la pression varie dans le filament souple : sous-extrusion dans les angles). Correction proposée : ${accLimit} mm/s².`,
+        keys: [k], fix: [{ key: k, value: accLimit }],
+      });
+    } else if (v > p.limits.maxAcceleration) {
+      w.push({
+        id: `accel:${k}`, level: 'attention', title: `${pre}${paramName(k)} au-delà de la machine`,
+        message: `${paramName(k)} (${k}) : ${v} mm/s². La ${p.model} est limitée à ${p.limits.maxAcceleration} mm/s² : le firmware plafonnera, et l’estimation de durée sera fausse. Correction proposée : ${p.limits.maxAcceleration} mm/s².`,
+        keys: [k], fix: [{ key: k, value: p.limits.maxAcceleration }],
+      });
     }
+  }
+
+  // Matériaux flexibles : rétraction, Z-hop
+  if (m.flexible) {
     const r = get('filament_retraction_length');
     const limit = ctx.input.printer.extruder === 'direct' ? 1.5 : 3;
     if (r !== undefined && r > limit) {
