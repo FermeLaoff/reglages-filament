@@ -4,7 +4,7 @@
  * avec une justification réelle, et exporté dans le preset processus.
  */
 import { describe, expect, it } from 'vitest';
-import { params } from '../src/data';
+import { horsPerimetre, params } from '../src/data';
 import { generate } from '../src/engine';
 import { exportFilamentPreset, exportProcessPreset } from '../src/export/orca';
 import { kobraS1, MATERIALS, OBJECTIVES, tpu95Input } from './helpers';
@@ -207,5 +207,53 @@ describe('préchauffage et notes du filament', () => {
     expect(n[0]).toMatch(/Séchage/);
     const t = exportFilamentPreset(generate(tpu95Input())).json.filament_notes as string[];
     expect(t[0]).toMatch(/colle en bâton/);
+  });
+});
+
+describe('lot 5 : Autres, Multi-matériaux, hors périmètre — couverture totale', () => {
+  const hors = new Set(horsPerimetre.flatMap((g) => g.keys.map((h) => h.key)));
+  const aliases = new Set(params.flatMap((p) => p.exportAliases ?? []));
+
+  for (const { id, filamentId } of MATERIALS) {
+    it(`${filamentId} : chaque paramètre du catalogue est une règle, un défaut justifié ou hors périmètre, et il est exporté`, () => {
+      const r = generate({ printer: kobraS1(), filament: { filamentId, material: id }, objective: 'equilibre', layerHeight: 0.2 });
+      const fil = exportFilamentPreset(r).json;
+      const pro = exportProcessPreset(r).json;
+      for (const p of params) {
+        const json = p.kind === 'filament' ? fil : pro;
+        if (hors.has(p.key) || aliases.has(p.key)) { expect(json[p.key], `export ${p.key}`).toBeDefined(); continue; }
+        const s = r.settings.find((x) => x.key === p.key);
+        expect(s, p.key).toBeDefined();
+        expect(s!.reason, p.key).not.toMatch(/^Valeur Standard/);
+        expect(s!.reason.length, p.key).toBeGreaterThan(20);
+        expect(json[p.key], `export ${p.key}`).toBeDefined();
+      }
+    });
+  }
+
+  it('les conditions de dépendance restent des chaînes vides, comme dans le profil système', () => {
+    const j = exportFilamentPreset(generate(tpu95Input())).json;
+    expect(j.compatible_printers_condition).toBe('');
+    expect(j.compatible_prints_condition).toBe('');
+    expect(j.filament_cooling_moves).toEqual(['0']);
+  });
+
+  it('ASA sur imprimante ouverte : paravent ; capot fermé : pas de paravent', () => {
+    const open = generate({ printer: { ...kobraS1(), enclosure: 'ouverte' }, filament: { filamentId: 'generic-asa', material: 'ASA' }, objective: 'equilibre', layerHeight: 0.2 });
+    expect(open.settings.find((s) => s.key === 'draft_shield')!.value).toBe('enabled');
+    const closed = generate({ printer: kobraS1(), filament: { filamentId: 'generic-asa', material: 'ASA' }, objective: 'equilibre', layerHeight: 0.2 });
+    expect(closed.settings.find((s) => s.key === 'draft_shield')!.value).toBe('disabled');
+  });
+
+  it('les réglages de sortie G-code suivent le profil Standard de chaque imprimante', () => {
+    const r = generate({ ...tpu95Input(), printer: { ...kobraS1(), printerId: 'bambu-lab-p1s' } });
+    expect(r.settings.find((s) => s.key === 'exclude_object')!.value).toBe(false);
+    expect(generate(tpu95Input()).settings.find((s) => s.key === 'exclude_object')!.value).toBe(true);
+  });
+
+  it('les notes du processus rappellent le filament et l’objectif', () => {
+    const n = String(generate(tpu95Input()).settings.find((s) => s.key === 'notes')!.value);
+    expect(n).toMatch(/PolyFlex TPU95/);
+    expect(n).toMatch(/Équilibr/);
   });
 });

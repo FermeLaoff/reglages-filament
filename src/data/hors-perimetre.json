@@ -1,0 +1,95 @@
+[
+  {
+    "id": "mmu",
+    "title": "Changeur de filament de type Prusa MMU",
+    "reason": "Ces réglages pilotent un changeur qui ressort le filament de la buse en le pilonnant et en le refroidissant. L’ACE Pro et l’AMS coupent le filament au-dessus de la buse : ces réglages n’ont aucun effet. Exportés avec la valeur du profil système Anycubic 2.0.0.7.",
+    "keys": [
+      {
+        "key": "filament_loading_speed_start",
+        "value": "0"
+      },
+      {
+        "key": "filament_loading_speed",
+        "value": "0"
+      },
+      {
+        "key": "filament_unloading_speed_start",
+        "value": "0"
+      },
+      {
+        "key": "filament_unloading_speed",
+        "value": "0"
+      },
+      {
+        "key": "filament_toolchange_delay",
+        "value": "0"
+      },
+      {
+        "key": "filament_cooling_moves",
+        "value": "0"
+      },
+      {
+        "key": "filament_cooling_initial_speed",
+        "value": "0"
+      },
+      {
+        "key": "filament_cooling_final_speed",
+        "value": "0"
+      },
+      {
+        "key": "filament_stamping_loading_speed",
+        "value": "0"
+      },
+      {
+        "key": "filament_stamping_distance",
+        "value": "0"
+      },
+      {
+        "key": "filament_ramming_parameters",
+        "value": "120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6"
+      }
+    ]
+  },
+  {
+    "id": "multitool",
+    "title": "Imprimantes à plusieurs têtes",
+    "reason": "Ces réglages ne servent qu’aux imprimantes qui changent de tête d’impression. La Kobra S1 n’a qu’une buse. Exportés avec la valeur du profil système Anycubic 2.0.0.7.",
+    "keys": [
+      {
+        "key": "filament_multitool_ramming",
+        "value": "0"
+      },
+      {
+        "key": "filament_multitool_ramming_volume",
+        "value": "0"
+      },
+      {
+        "key": "filament_multitool_ramming_flow",
+        "value": "0"
+      }
+    ]
+  },
+  {
+    "id": "dependances",
+    "title": "Dépendances",
+    "reason": "La compatibilité du preset est déjà fixée par la liste des imprimantes compatibles, que l’outil remplit. Une condition en plus pourrait masquer le preset dans le slicer : elle reste vide, comme dans le profil système.",
+    "keys": [
+      {
+        "key": "compatible_printers_condition",
+        "value": "",
+        "plain": true
+      },
+      {
+        "key": "compatible_prints_condition",
+        "value": "",
+        "plain": true
+      }
+    ]
+  },
+  {
+    "id": "developpeur",
+    "title": "Mode développeur",
+    "reason": "Les réglages visibles seulement en mode développeur ne concernent pas la matière. L’outil ne les exporte pas : le slicer garde ceux du profil système.",
+    "keys": []
+  }
+]

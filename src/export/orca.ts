@@ -9,7 +9,7 @@
  * Le preset hérite du profil système Anycubic : tout ce que l'outil ne règle pas
  * (G-code de filament, etc.) vient du parent, comme pour un preset créé dans le slicer.
  */
-import { paramByKey, referenceProcesses } from '../data';
+import { horsPerimetre, paramByKey, referenceProcesses } from '../data';
 import type { GenerationResult, Setting } from '../engine';
 
 export interface ExportedPreset {
@@ -92,6 +92,10 @@ export function exportFilamentPreset(result: GenerationResult): ExportedPreset {
   const parent = ctx.printer.orca.filamentInherits?.[ctx.material.id] ?? '';
   const json: Record<string, unknown> = {};
   for (const [k, v] of settingsEntries(result, 'filament')) json[k] = Array.isArray(v) ? v : [v];
+  // Réglages hors périmètre : exportés à la valeur du profil système, pour que le preset reste complet.
+  for (const g of horsPerimetre) {
+    for (const h of g.keys) if (!(h.key in json)) json[h.key] = h.plain ? h.value : [h.value];
+  }
   Object.assign(json, {
     compatible_printers: [names.printerName],
     filament_settings_id: [names.filament],

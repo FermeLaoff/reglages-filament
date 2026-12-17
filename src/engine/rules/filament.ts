@@ -290,6 +290,12 @@ export function filamentCompleteRules(ctx: ResolvedContext, b: SettingsBuilder):
     }
   }
 
+  // --- Multi-matériaux › Tour d'essuyage (sert avec l'ACE Pro)
+  b.def('filament_minimal_purge_on_wipe_tower', 15,
+    m.flexible
+      ? 'Purge minimale dans la tour, valeur du profil système Anycubic. Sans effet ici : le TPU ne passe jamais par l’ACE Pro.'
+      : 'Purge minimale dans la tour après un changement de filament avec l’ACE Pro, valeur du profil système Anycubic : la buse est bien amorcée avant de revenir sur la pièce.');
+
   // --- Avancé › G-code
   if (m.enclosure === 'recommandee' && ctx.input.printer.enclosure === 'fermee') {
     b.set('filament_start_gcode', preheatGcode(m.id, PREHEAT_MINUTES),

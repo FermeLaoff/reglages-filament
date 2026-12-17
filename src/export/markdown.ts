@@ -5,7 +5,7 @@ import { compareWithReference, type GenerationResult, type Setting } from '../en
 import { formatValue, SOURCE_LABEL } from '../ui/format';
 import { exportFilamentPreset, exportProcessPreset } from './orca';
 
-const TABS = ['Filament', 'Qualité', 'Solidité', 'Vitesse', 'Supports', 'Autres'] as const;
+const TABS = ['Filament', 'Qualité', 'Solidité', 'Vitesse', 'Supports', 'Multi-matériaux', 'Autres'] as const;
 const LEVEL = { danger: 'À corriger', attention: 'À surveiller', info: 'Bon à savoir' } as const;
 const esc = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
@@ -82,6 +82,7 @@ export function toSummary(result: GenerationResult): string {
   const byKey = new Map<string, Setting>(result.settings.map((s) => [s.key, s]));
   const lines = [`Réglages ${result.context.filamentLabel}`, ...header(result), ''];
   for (const tab of TABS) {
+    if (!KEY_SUMMARY[tab]) continue;
     const parts = KEY_SUMMARY[tab].filter(([k]) => byKey.has(k)).map(([k, l]) => {
       const st = byKey.get(k)!;
       return `${l} ${formatValue(st, st.value)}`;

@@ -13,6 +13,7 @@ import type {
   ParamMeta,
   PrinterData,
 } from '../engine/types';
+import horsPerimetreJson from './hors-perimetre.json';
 import objectivesJson from './objectives.json';
 import paramsJson from './slicer-params.json';
 
@@ -63,3 +64,10 @@ export const getObjective = (id: ObjectiveId): ObjectiveData => {
   return o;
 };
 export const paramByKey: Record<string, ParamMeta> = Object.fromEntries(params.map((p) => [p.key, p]));
+
+/** Réglages hors périmètre : sans effet avec les imprimantes gérées, documentés et exportés à la valeur du profil système. */
+export interface HorsPerimetreGroup {
+  id: string; title: string; reason: string;
+  keys: { key: string; value: string; plain?: boolean }[];
+}
+export const horsPerimetre = horsPerimetreJson as HorsPerimetreGroup[];

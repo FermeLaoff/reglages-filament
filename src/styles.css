@@ -439,3 +439,11 @@ textarea { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(-
 .fix { margin-left: .5rem; padding: .15rem .6rem; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: var(--heat, #f2a541); font: inherit; font-size: .85em; cursor: pointer; }
 .fix:hover, .fix:focus-visible { background: color-mix(in srgb, var(--heat, #f2a541) 18%, transparent); }
 .wgroup li .fix { margin-left: 0; margin-right: .6rem; }
+
+/* Encadré « Hors périmètre » */
+.hors-perimetre { margin-top: 1.5rem; padding: .8rem 1rem; border: 1px dashed var(--line, #33414e); border-radius: 8px; color: var(--muted, #9aa7b2); }
+.hors-perimetre summary { cursor: pointer; font-weight: 600; color: var(--ink, #e6edf3); }
+.hors-perimetre h4 { margin: 1rem 0 .3rem; color: var(--ink, #e6edf3); font-size: 1rem; }
+.hors-perimetre p { max-width: 75ch; margin: .3rem 0; }
+.hors-perimetre ul { margin: .3rem 0 0; padding-left: 1.1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: .2rem 1.5rem; }
+.hors-perimetre li code { display: inline-block; font-size: .8em; color: var(--muted, #9aa7b2); background: transparent; padding: 0; }

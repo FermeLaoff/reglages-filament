@@ -14,6 +14,7 @@ for f in glob.glob(os.path.join(SRC, 'resources/profiles/Anycubic/**/*.json'), r
     except Exception: pass
 for f in glob.glob(os.path.join(HERE, '..', 'src/data/reference/exemple-*.json')):
     known |= set(json.load(open(f)).keys())
+hors = {h['key']: g for g in json.load(open(os.path.join(HERE, '..', 'src/data/hors-perimetre.json'))) for h in g['keys']}
 rows = []
 for p in cat:
     k = p['key']; s = settings.get(k)
@@ -22,6 +23,9 @@ for p in cat:
     elif k in alias_of and alias_of[k] in settings:
         s = dict(settings[alias_of[k]], reason=f"Même valeur que « {alias_of[k]} » : " + settings[alias_of[k]]['reason'])
         st = 'règle' if s['basis'] == 'regle' else 'défaut justifié'
+    elif k in hors:
+        st = 'hors périmètre'
+        s = dict(value=next(h['value'] for h in hors[k]['keys'] if h['key'] == k), reason=hors[k]['title'] + ' : ' + hors[k]['reason'])
     else:
         st = 'absent'
     rows.append(dict(kind=p['kind'], tab=p['tab'], section=p['section'], key=k, label=p['label'], type=p['type'], unit=p.get('unit') or '',
@@ -32,11 +36,11 @@ from collections import OrderedDict
 agg = OrderedDict()
 for r in rows:
     t = ('Filament · ' + r['section'].split(' › ')[0]) if r['kind'] == 'filament' else 'Processus · ' + r['tab']
-    a = agg.setdefault(t, {'total': 0, 'règle': 0, 'défaut justifié': 0, 'figé': 0, 'absent': 0})
+    a = agg.setdefault(t, {'total': 0, 'règle': 0, 'défaut justifié': 0, 'figé': 0, 'hors périmètre': 0, 'absent': 0})
     a['total'] += 1; a[r['status']] += 1
-tot = {k: sum(a[k] for a in agg.values()) for k in ['total', 'règle', 'défaut justifié', 'figé', 'absent']}
+tot = {k: sum(a[k] for a in agg.values()) for k in ['total', 'règle', 'défaut justifié', 'figé', 'hors périmètre', 'absent']}
 for t, a in agg.items():
-    print(f"{t:42s} {a['total']:3d} | règle {a['règle']:3d} | défaut {a['défaut justifié']:3d} | figé {a['figé']:3d} | absent {a['absent']:3d} | {100*(a['règle']+a['défaut justifié'])/a['total']:5.1f}% couverts")
-print(tot, f"{100*(tot['règle']+tot['défaut justifié'])/tot['total']:.1f}%")
+    print(f"{t:42s} {a['total']:3d} | règle {a['règle']:3d} | défaut {a['défaut justifié']:3d} | figé {a['figé']:3d} | hors {a['hors périmètre']:3d} | absent {a['absent']:3d} | {100*(a['règle']+a['défaut justifié'])/max(1, a['total']-a['hors périmètre']):5.1f}% des pertinents")
+print(tot, f"{100*(tot['règle']+tot['défaut justifié'])/(tot['total']-tot['hors périmètre']):.1f}% des paramètres pertinents")
 print('non vérifiés contre 2.0.0.7:', {t: [r['key'] for r in rows if not r['verified'] and r['tab'] == t] for t in ('Qualité','Solidité','Supports')})
 json.dump({'tabs': agg, 'total': tot}, open(os.path.join(os.path.dirname(sys.argv[1]), 'coverage-summary.json'), 'w'), ensure_ascii=False)

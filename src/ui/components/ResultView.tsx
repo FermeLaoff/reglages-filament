@@ -2,6 +2,7 @@
  * Étape 4 : résultat en onglets (comme dans Anycubic Slicer Next), alertes en direct, comparaison.
  */
 import { useMemo, useState } from 'react';
+import { horsPerimetre, paramByKey } from '../../data';
 import type { GenerationResult, Setting, SettingValue, TabId, Warning } from '../../engine';
 import { ComparisonView } from './ComparisonView';
 import { SettingRow } from './SettingRow';
@@ -160,6 +161,27 @@ export function ResultView({
           </>
         )}
       </div>
+      <HorsPerimetre />
     </div>
+  );
+}
+
+/** Encadré « Hors périmètre » : réglages sans effet avec les imprimantes gérées, et pourquoi. */
+function HorsPerimetre() {
+  const count = horsPerimetre.reduce((n, g) => n + g.keys.length, 0);
+  return (
+    <details className="hors-perimetre">
+      <summary>Hors périmètre : {count} réglages sans effet ici, et pourquoi</summary>
+      <p>Ces réglages ne s’appliquent ni à l’ACE Pro ni aux imprimantes gérées par l’outil. Ils sont tout de même exportés avec la valeur du profil système, pour que le preset reste complet.</p>
+      {horsPerimetre.map((g) => (
+        <section key={g.id}>
+          <h4>{g.title}</h4>
+          <p>{g.reason}</p>
+          {g.keys.length > 0 && (
+            <ul>{g.keys.map((h) => <li key={h.key}><span>{paramByKey[h.key]?.label ?? h.key}</span> <code>{h.key}</code></li>)}</ul>
+          )}
+        </section>
+      ))}
+    </details>
   );
 }
